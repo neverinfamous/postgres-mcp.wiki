@@ -1,0 +1,282 @@
+# Troubleshooting
+
+Common issues and solutions when using postgres-mcp.
+
+---
+
+## Connection Issues
+
+### Cannot Connect to PostgreSQL
+
+**Symptoms:**
+- "Connection refused" errors
+- Timeout on database connection
+
+**Solutions:**
+
+1. **Verify PostgreSQL is running:**
+   ```bash
+   psql -h localhost -U your_user -d your_database
+   ```
+
+2. **Check connection string format:**
+   ```bash
+   postgres://user:password@host:5432/database
+   ```
+
+3. **Docker users:** Use `host.docker.internal` instead of `localhost`:
+   ```json
+   {
+     "env": {
+       "POSTGRES_HOST": "host.docker.internal"
+     }
+   }
+   ```
+
+4. **Check firewall rules:** Ensure port 5432 is accessible.
+
+5. **Check pg_hba.conf:** Ensure your host is allowed to connect.
+
+---
+
+### Cloud Provider Connection Failures
+
+**AWS RDS:**
+- Use the full endpoint: `your-instance.xxxx.us-east-1.rds.amazonaws.com`
+- Ensure security group allows inbound traffic on port 5432
+
+**Supabase:**
+- Use pooler connection string for best performance
+- Enable SSL: `?sslmode=require`
+
+**Neon:**
+- Use the full endpoint with project ID
+- SSL is required: `?sslmode=require`
+
+---
+
+## Tool Filtering Issues
+
+### "Too many tools" Error
+
+**Symptoms:**
+- IDE shows tool limit warning
+- Some tools not appearing
+
+**Solutions:**
+
+Use a restrictive preset:
+
+```bash
+# Most restrictive general-purpose preset
+--tool-filter essential   # 46 tools
+
+# Or extension-only
+--tool-filter ext-ai      # 25 tools
+```
+
+See [Tool-Filtering](Tool-Filtering) for all options.
+
+---
+
+### Extension Tools Not Working
+
+**Symptoms:**
+- Extension tools return "extension not found"
+- Tools fail with permission errors
+
+**Solutions:**
+
+1. **Verify extension is installed:**
+   ```sql
+   SELECT * FROM pg_extension WHERE extname = 'pgvector';
+   ```
+
+2. **Install missing extension:**
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS vector;
+   ```
+
+3. **Check for shared_preload_libraries** (pg_cron, pg_stat_kcache):
+   - Edit `postgresql.conf`
+   - Add: `shared_preload_libraries = 'pg_cron'`
+   - Restart PostgreSQL
+
+---
+
+## OAuth Issues
+
+### Token Validation Failures
+
+**Symptoms:**
+- "Invalid token" errors
+- 401 Unauthorized responses
+
+**Solutions:**
+
+1. **Check token expiration:** Tokens may have expired.
+
+2. **Verify audience claim:**
+   - Token must contain the correct `aud` claim
+   - Keycloak: Add Audience mapper to client
+
+3. **Check issuer URL:**
+   - Must exactly match `OAUTH_ISSUER`
+   - Include trailing `/` if your provider requires it
+
+4. **Clock skew:** Increase tolerance:
+   ```bash
+   OAUTH_CLOCK_TOLERANCE=60
+   ```
+
+---
+
+### Missing Scopes
+
+**Symptoms:**
+- "Insufficient scope" errors
+- Code Mode "admin required" errors
+
+**Solutions:**
+
+1. **Request appropriate scopes** during token acquisition
+2. **Configure client scopes** in your OAuth provider
+3. For Code Mode, ensure token has `admin` scope
+
+---
+
+## Code Mode Issues
+
+### Rate Limit Exceeded
+
+**Symptoms:**
+- "Rate limit exceeded" error after many executions
+
+**Solutions:**
+
+- Wait 1 minute for rate limit reset (60 executions/minute)
+- Batch multiple operations into single Code Mode calls
+- Use individual tools for infrequent operations
+
+---
+
+### Code Execution Errors
+
+**Symptoms:**
+- Code Mode returns execution errors
+- JavaScript syntax errors
+
+**Solutions:**
+
+1. **Check syntax:** Use async/await properly
+   ```javascript
+   // Correct
+   const result = await pg.query('SELECT 1');
+   return result.rows;
+   
+   // Incorrect - missing await
+   const result = pg.query('SELECT 1');
+   ```
+
+2. **Avoid blocked operations:**
+   - No `require()`
+   - No `process` access
+   - No `eval()`
+   - No filesystem or network access
+
+3. **Return a value:** Code must return something
+   ```javascript
+   // Always return a value
+   return { success: true, data: rows };
+   ```
+
+---
+
+## Performance Issues
+
+### Slow Queries
+
+**Solutions:**
+
+1. **Check query plan:**
+   ```bash
+   Use pg_explain tool with ANALYZE option
+   ```
+
+2. **Add missing indexes:**
+   - Check `postgres://indexes` resource for unused index warnings
+   - Use `pg_index_recommendations` for suggestions
+
+3. **Update statistics:**
+   ```sql
+   ANALYZE table_name;
+   ```
+
+4. **Increase cache TTL** for stable schemas:
+   ```bash
+   METADATA_CACHE_TTL_MS=300000  # 5 minutes
+   ```
+
+---
+
+### Connection Pool Exhaustion
+
+**Symptoms:**
+- "Connection pool exhausted" errors
+- Timeouts waiting for connections
+
+**Solutions:**
+
+1. **Check pool status:**
+   - Read `postgres://pool` resource
+
+2. **Close long-running transactions:**
+   - Check `postgres://activity` for long queries
+   - Use `pg_cancel_query` if needed
+
+3. **Increase pool size** (if available connections exist)
+
+---
+
+## Logging and Debugging
+
+### Enable Debug Logging
+
+```bash
+LOG_LEVEL=debug
+```
+
+This reveals:
+- Connection attempts
+- Query execution details
+- OAuth validation steps
+- Tool resolution
+
+### Check Server Status
+
+```bash
+# Test CLI
+node dist/cli.js info
+node dist/cli.js list-tools
+
+# Health endpoint (HTTP mode)
+curl http://localhost:3000/health
+```
+
+---
+
+## Getting Help
+
+If you're still stuck:
+
+1. **Search the Wiki:** [AI-Powered Wiki Search](https://search.adamic.tech)
+2. **Check GitHub Issues:** [Open Issues](https://github.com/neverinfamous/postgresql-mcp/issues)
+3. **File a Bug Report:** Include logs with `LOG_LEVEL=debug`
+
+---
+
+## Related
+
+- **[Quick-Start](Quick-Start)** - Installation and configuration
+- **[OAuth-and-Security](OAuth-and-Security)** - Authentication setup
+- **[Tool-Filtering](Tool-Filtering)** - Reducing tool count

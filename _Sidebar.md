@@ -1,0 +1,38 @@
+# PostgreSQL MCP Server
+
+**[🏠 Home](Home)**
+
+---
+
+### 🚀 Getting Started
+- [Quick Start](Quick-Start)
+- [Tool Filtering](Tool-Filtering)
+- [Code Mode](Code-Mode)
+
+---
+
+### 🔌 Extensions
+- [Extension Overview](Extension-Overview)
+- [Vector & AI (pgvector, pgcrypto)](Vector-and-AI-Extensions)
+- [Spatial & Hierarchy (PostGIS, ltree)](Spatial-and-Hierarchy-Extensions)
+- [Scheduling & Partitioning](Scheduling-and-Partitioning-Extensions)
+
+---
+
+### 🤖 AI Integration
+- [Resources & Prompts](Resources-and-Prompts)
+
+---
+
+### 🔐 Enterprise
+- [OAuth & Security](OAuth-and-Security)
+- [Troubleshooting](Troubleshooting)
+
+---
+
+### 🔗 External Links
+- [🔍 AI Wiki Search](https://search.adamic.tech)
+- [GitHub Repository](https://github.com/neverinfamous/postgresql-mcp)
+- [Docker Hub](https://hub.docker.com/r/writenotenow/postgres-mcp)
+- [npm Package](https://www.npmjs.com/package/@neverinfamous/postgres-mcp)
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/postgres-mcp)

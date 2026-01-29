@@ -1,0 +1,108 @@
+# PostgreSQL MCP Server Wiki
+
+*Last Updated: January 29, 2026 - Production/Stable v1.0.3*
+
+[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgresql-mcp)
+![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgresql-mcp)
+[![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/postgres-mcp)](https://hub.docker.com/r/writenotenow/postgres-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+![Status](https://img.shields.io/badge/status-Production%2FStable-brightgreen)
+
+---
+
+> 🤖 **Can't find what you're looking for?** Try our [**AI-Powered Wiki Search**](https://search.adamic.tech) - Ask questions in natural language and get instant answers with source attribution.
+
+---
+
+## 🔍 Overview
+
+The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features connection pooling, HTTP/SSE transport, OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
+
+**204 specialized tools** · **20 resources** · **19 AI-powered prompts**
+
+---
+
+## 📋 Wiki Navigation
+
+### 🚀 Getting Started
+- **[Quick-Start](Quick-Start)** - Installation, configuration, and first queries
+- **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 15 presets
+- **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
+
+### 🔌 PostgreSQL Extensions
+- **[Extension-Overview](Extension-Overview)** - Supported extensions and detection
+- **[Vector-and-AI-Extensions](Vector-and-AI-Extensions)** - pgvector (16 tools) + pgcrypto (10 tools)
+- **[Spatial-and-Hierarchy-Extensions](Spatial-and-Hierarchy-Extensions)** - PostGIS (16 tools) + ltree (9 tools)
+- **[Scheduling-and-Partitioning-Extensions](Scheduling-and-Partitioning-Extensions)** - pg_cron, pg_partman, pg_stat_kcache, citext
+
+### 🤖 AI Integration
+- **[Resources-and-Prompts](Resources-and-Prompts)** - 20 MCP resources + 19 guided prompts
+
+### 🔐 Enterprise Features
+- **[OAuth-and-Security](OAuth-and-Security)** - OAuth 2.1, scopes, supply chain security
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+
+---
+
+## ⭐ Key Capabilities
+
+| Category | Count | Highlights |
+|----------|-------|------------|
+| **Tools** | 204 | Full SQL, JSONB, transactions, performance analysis |
+| **Resources** | 20 | Real-time database state snapshots |
+| **Prompts** | 19 | Guided workflows for complex DBA tasks |
+| **Extensions** | 8 | pgvector, PostGIS, pg_cron, pg_partman, and more |
+
+### Tool Groups (20)
+
+| Group | Tools | Description |
+|-------|-------|-------------|
+| `core` | 21 | Read/write queries, tables, indexes |
+| `transactions` | 8 | BEGIN, COMMIT, ROLLBACK, savepoints |
+| `jsonb` | 20 | JSONB manipulation and queries |
+| `text` | 14 | Full-text search, fuzzy matching |
+| `performance` | 21 | EXPLAIN, query analysis, optimization |
+| `admin` | 11 | VACUUM, ANALYZE, REINDEX |
+| `monitoring` | 12 | Database sizes, connections, status |
+| `backup` | 10 | pg_dump, COPY, restore |
+| `schema` | 13 | Schemas, views, sequences, functions |
+| `partitioning` | 7 | Native partition management |
+| `stats` | 9 | Statistical analysis |
+| `vector` | 16 | pgvector (AI/ML similarity search) |
+| `postgis` | 16 | PostGIS (geospatial) |
+| `cron` | 9 | pg_cron (job scheduling) |
+| `partman` | 11 | pg_partman (auto-partitioning) |
+| `kcache` | 8 | pg_stat_kcache (OS-level stats) |
+| `citext` | 7 | citext (case-insensitive text) |
+| `ltree` | 9 | ltree (hierarchical data) |
+| `pgcrypto` | 10 | pgcrypto (encryption, UUIDs) |
+| `codemode` | 1 | Code Mode (sandboxed execution) |
+
+---
+
+## 🎛️ Quick Start: Tool Filtering
+
+AI IDEs have tool limits. Use presets to stay within bounds:
+
+```bash
+# Recommended starting point (58 tools)
+--tool-filter starter
+
+# AI/ML workloads with pgvector (48 tools)
+--tool-filter ai-vector
+
+# Geospatial workloads (42 tools)
+--tool-filter geo
+```
+
+See **[Tool-Filtering](Tool-Filtering)** for all 15 presets and customization options.
+
+---
+
+## 📚 Additional Resources
+
+- **[GitHub Repository](https://github.com/neverinfamous/postgresql-mcp)** - Source code & issues
+- **[Docker Hub](https://hub.docker.com/r/writenotenow/postgres-mcp)** - Container images
+- **[npm Package](https://www.npmjs.com/package/@neverinfamous/postgres-mcp)** - Node.js distribution
+- **[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/postgres-mcp)** - Official listing
+- **[🔍 AI-Powered Wiki Search](https://search.adamic.tech)** - Natural language documentation search

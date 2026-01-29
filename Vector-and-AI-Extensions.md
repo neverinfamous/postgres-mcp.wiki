@@ -1,0 +1,174 @@
+# Vector and AI Extensions
+
+postgres-mcp provides comprehensive support for AI/ML workloads through **pgvector** (16 tools) and **pgcrypto** (10 tools).
+
+---
+
+## pgvector (16 Tools)
+
+pgvector enables vector similarity search for AI/ML applications including semantic search, recommendation systems, and RAG (Retrieval Augmented Generation).
+
+### Installation
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+```
+
+### Key Tools
+
+| Tool | Description |
+|------|-------------|
+| `pg_vector_create_table` | Create table with vector column |
+| `pg_vector_insert` | Insert vector embeddings |
+| `pg_vector_search` | Similarity search with cosine/L2/inner product |
+| `pg_vector_create_index` | Create IVFFlat or HNSW index |
+| `pg_vector_index_status` | Check index build progress |
+| `pg_vector_performance` | Analyze query performance |
+| `pg_vector_aggregate` | Aggregate vector operations |
+| `pg_vector_embed` | Semantic operations on embeddings |
+| `pg_vector_validate` | Validate vector dimensions |
+
+### Index Types
+
+| Type | Best For | Trade-offs |
+|------|----------|------------|
+| **IVFFlat** | Large datasets, batch updates | Faster build, requires training |
+| **HNSW** | Real-time search, high recall | Slower build, better accuracy |
+
+### Example: Create Vector Table
+
+```sql
+-- Create table with 1536-dimension vectors (OpenAI embeddings)
+CREATE TABLE documents (
+  id SERIAL PRIMARY KEY,
+  content TEXT,
+  embedding vector(1536)
+);
+
+-- Create HNSW index for fast search
+CREATE INDEX ON documents 
+USING hnsw (embedding vector_cosine_ops);
+```
+
+### Example: Similarity Search
+
+```sql
+-- Find 10 most similar documents
+SELECT id, content, 
+       embedding <=> '[0.1, 0.2, ...]' AS distance
+FROM documents
+ORDER BY embedding <=> '[0.1, 0.2, ...]'
+LIMIT 10;
+```
+
+### Distance Operators
+
+| Operator | Function | Use Case |
+|----------|----------|----------|
+| `<->` | L2 distance | General purpose |
+| `<=>` | Cosine distance | Normalized vectors |
+| `<#>` | Inner product | Maximum inner product |
+
+---
+
+## pgcrypto (10 Tools)
+
+pgcrypto provides cryptographic functions for hashing, encryption, and UUID generation.
+
+### Installation
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+```
+
+### Key Tools
+
+| Tool | Description |
+|------|-------------|
+| `pg_crypto_hash` | Generate cryptographic hashes (SHA-256, etc.) |
+| `pg_crypto_hmac` | Generate HMAC signatures |
+| `pg_crypto_encrypt` | Encrypt data with AES/3DES |
+| `pg_crypto_decrypt` | Decrypt encrypted data |
+| `pg_crypto_gen_random_bytes` | Generate random bytes |
+| `pg_crypto_gen_random_uuid` | Generate UUIDv4 |
+| `pg_crypto_crypt` | Password hashing with bcrypt/scrypt |
+| `pg_crypto_gen_salt` | Generate salt for password hashing |
+
+### Example: Password Hashing
+
+```sql
+-- Hash password with bcrypt
+SELECT crypt('my_password', gen_salt('bf', 10));
+
+-- Verify password
+SELECT (crypt('my_password', stored_hash) = stored_hash) AS valid;
+```
+
+### Example: Data Encryption
+
+```sql
+-- Encrypt sensitive data
+SELECT encrypt('secret data', 'encryption_key', 'aes');
+
+-- Decrypt data
+SELECT decrypt(encrypted_column, 'encryption_key', 'aes');
+```
+
+### Supported Algorithms
+
+| Category | Algorithms |
+|----------|------------|
+| **Hashing** | MD5, SHA-1, SHA-256, SHA-384, SHA-512 |
+| **Encryption** | AES, 3DES, Blowfish |
+| **Password** | bcrypt, scrypt, crypt |
+
+---
+
+## Tool Filtering for AI Workloads
+
+### Preset: `ai-vector` (48 tools)
+
+Includes Core + pgvector + transactions + partitioning:
+
+```bash
+--tool-filter ai-vector
+```
+
+### Preset: `ext-ai` (25 tools)
+
+Extension-only bundle for pgvector + pgcrypto:
+
+```bash
+--tool-filter ext-ai
+```
+
+### Custom: pgvector Only
+
+```bash
+--tool-filter vector
+```
+
+---
+
+## Related Resources
+
+| Resource | URI | Description |
+|----------|-----|-------------|
+| Vector Status | `postgres://vector` | pgvector columns, indexes, recommendations |
+| Crypto Status | `postgres://crypto` | pgcrypto availability, security tips |
+
+---
+
+## Related Prompts
+
+| Prompt | Description |
+|--------|-------------|
+| `pg_setup_pgvector` | Complete pgvector setup guide |
+| `pg_setup_pgcrypto` | Complete pgcrypto setup guide |
+
+---
+
+## Related
+
+- **[Extension-Overview](Extension-Overview)** - All supported extensions
+- **[Tool-Filtering](Tool-Filtering)** - Filter configuration

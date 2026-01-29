@@ -1,0 +1,204 @@
+# Spatial and Hierarchy Extensions
+
+postgres-mcp provides comprehensive support for geospatial and hierarchical data through **PostGIS** (16 tools) and **ltree** (9 tools).
+
+---
+
+## PostGIS (16 Tools)
+
+PostGIS transforms PostgreSQL into a spatial database with support for geographic objects, spatial queries, and GIS operations.
+
+### Installation
+
+```sql
+CREATE EXTENSION IF NOT EXISTS postgis;
+```
+
+### Key Tools
+
+| Tool | Description |
+|------|-------------|
+| `pg_postgis_create_table` | Create table with geometry/geography column |
+| `pg_postgis_insert` | Insert spatial data |
+| `pg_postgis_query` | Spatial queries with ST_* functions |
+| `pg_postgis_create_index` | Create GiST spatial index |
+| `pg_postgis_distance` | Calculate distances between geometries |
+| `pg_postgis_contains` | Test spatial containment |
+| `pg_postgis_intersects` | Test spatial intersection |
+| `pg_postgis_buffer` | Create buffer zones |
+| `pg_postgis_transform` | Transform coordinate systems |
+| `pg_postgis_geometry_info` | Analyze geometry properties |
+
+### Geometry vs Geography
+
+| Type | Best For | Distance Units |
+|------|----------|----------------|
+| **geometry** | Flat/projected data, local areas | Projection units (meters, feet) |
+| **geography** | Global data, spherical Earth | Meters (always) |
+
+### Example: Create Spatial Table
+
+```sql
+-- Create table with geography column
+CREATE TABLE locations (
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  location geography(POINT, 4326)
+);
+
+-- Create spatial index
+CREATE INDEX ON locations USING GIST (location);
+```
+
+### Example: Find Nearby Points
+
+```sql
+-- Find locations within 1000 meters
+SELECT name, ST_Distance(location, ST_MakePoint(-73.99, 40.73)::geography) AS distance
+FROM locations
+WHERE ST_DWithin(location, ST_MakePoint(-73.99, 40.73)::geography, 1000)
+ORDER BY distance;
+```
+
+### Common Spatial Functions
+
+| Function | Description |
+|----------|-------------|
+| `ST_Distance` | Distance between geometries |
+| `ST_DWithin` | Test if within distance |
+| `ST_Contains` | Test containment |
+| `ST_Intersects` | Test intersection |
+| `ST_Buffer` | Create buffer zone |
+| `ST_Transform` | Change coordinate system |
+| `ST_AsGeoJSON` | Export as GeoJSON |
+
+---
+
+## ltree (9 Tools)
+
+ltree provides a data type for hierarchical tree-like structures, ideal for categories, organizational hierarchies, and file paths.
+
+### Installation
+
+```sql
+CREATE EXTENSION IF NOT EXISTS ltree;
+```
+
+### Key Tools
+
+| Tool | Description |
+|------|-------------|
+| `pg_ltree_create_table` | Create table with ltree column |
+| `pg_ltree_insert` | Insert hierarchical data |
+| `pg_ltree_query` | Query tree structure |
+| `pg_ltree_ancestors` | Find all ancestors |
+| `pg_ltree_descendants` | Find all descendants |
+| `pg_ltree_common_ancestor` | Find common ancestor |
+| `pg_ltree_path_depth` | Calculate path depth |
+| `pg_ltree_create_index` | Create GiST index for tree queries |
+
+### Path Syntax
+
+ltree paths use dot notation:
+
+```
+Top.Science.Astronomy
+Top.Science.Biology
+Top.Collections.Pictures.Astronomy
+```
+
+### Example: Create Hierarchy Table
+
+```sql
+-- Create categories table
+CREATE TABLE categories (
+  id SERIAL PRIMARY KEY,
+  path ltree,
+  name TEXT
+);
+
+-- Create index for fast tree queries
+CREATE INDEX ON categories USING GIST (path);
+```
+
+### Example: Query Hierarchy
+
+```sql
+-- Find all descendants of 'Top.Science'
+SELECT * FROM categories
+WHERE path <@ 'Top.Science';
+
+-- Find ancestors of a node
+SELECT * FROM categories
+WHERE 'Top.Science.Astronomy' <@ path;
+
+-- Find items matching pattern
+SELECT * FROM categories
+WHERE path ~ '*.Astronomy';
+```
+
+### ltree Operators
+
+| Operator | Description |
+|----------|-------------|
+| `<@` | Is left a descendant of right? |
+| `@>` | Is left an ancestor of right? |
+| `~` | Match against lquery pattern |
+| `?` | Match against ltxtquery |
+| `\|\|` | Concatenate paths |
+
+---
+
+## Tool Filtering for Spatial Workloads
+
+### Preset: `geo` (42 tools)
+
+Includes Core + PostGIS + transactions:
+
+```bash
+--tool-filter geo
+```
+
+### Preset: `ext-geo` (24 tools)
+
+Extension-only bundle for PostGIS + ltree:
+
+```bash
+--tool-filter ext-geo
+```
+
+### Custom: PostGIS Only
+
+```bash
+--tool-filter postgis
+```
+
+### Custom: ltree Only
+
+```bash
+--tool-filter ltree
+```
+
+---
+
+## Related Resources
+
+| Resource | URI | Description |
+|----------|-----|-------------|
+| PostGIS Status | `postgres://postgis` | Spatial columns, index status |
+
+---
+
+## Related Prompts
+
+| Prompt | Description |
+|--------|-------------|
+| `pg_setup_postgis` | Complete PostGIS setup guide |
+| `pg_setup_ltree` | Complete ltree setup guide |
+
+---
+
+## Related
+
+- **[Extension-Overview](Extension-Overview)** - All supported extensions
+- **[Tool-Filtering](Tool-Filtering)** - Filter configuration
