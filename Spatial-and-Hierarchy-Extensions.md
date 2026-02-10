@@ -151,7 +151,7 @@ WHERE path ~ '*.Astronomy';
 
 ## Tool Filtering for Spatial Workloads
 
-### Preset: `geo` (42 tools)
+### Preset: `geo` (43 tools)
 
 Includes Core + PostGIS + transactions:
 

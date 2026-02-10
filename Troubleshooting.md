@@ -69,7 +69,7 @@ Use a restrictive preset:
 
 ```bash
 # Most restrictive general-purpose preset
---tool-filter essential   # 46 tools
+--tool-filter essential   # 47 tools
 
 # Or extension-only
 --tool-filter ext-ai      # 26 tools

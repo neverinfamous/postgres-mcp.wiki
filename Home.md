@@ -18,7 +18,7 @@
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features connection pooling, HTTP/SSE transport, OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**205 specialized tools** · **20 resources** · **19 AI-powered prompts**
+**206 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
 ---
 
@@ -48,7 +48,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 | Category | Count | Highlights |
 |----------|-------|------------|
-| **Tools** | 204 | Full SQL, JSONB, transactions, performance analysis |
+| **Tools** | 206 | Full SQL, JSONB, transactions, performance analysis |
 | **Resources** | 20 | Real-time database state snapshots |
 | **Prompts** | 19 | Guided workflows for complex DBA tasks |
 | **Extensions** | 8 | pgvector, PostGIS, pg_cron, pg_partman, and more |
@@ -68,7 +68,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `schema` | 13 | Schemas, views, sequences, functions |
 | `partitioning` | 7 | Native partition management |
 | `stats` | 9 | Statistical analysis |
-| `vector` | 16 | pgvector (AI/ML similarity search) |
+| `vector` | 17 | pgvector (AI/ML similarity search) |
 | `postgis` | 16 | PostGIS (geospatial) |
 | `cron` | 9 | pg_cron (job scheduling) |
 | `partman` | 11 | pg_partman (auto-partitioning) |
@@ -85,13 +85,13 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 AI IDEs have tool limits. Use presets to stay within bounds:
 
 ```bash
-# Recommended starting point (58 tools)
+# Recommended starting point (59 tools)
 --tool-filter starter
 
-# AI/ML workloads with pgvector (49 tools)
+# AI/ML workloads with pgvector (50 tools)
 --tool-filter ai-vector
 
-# Geospatial workloads (42 tools)
+# Geospatial workloads (43 tools)
 --tool-filter geo
 ```
 
