@@ -126,7 +126,7 @@ SELECT decrypt(encrypted_column, 'encryption_key', 'aes');
 
 ## Tool Filtering for AI Workloads
 
-### Preset: `ai-vector` (48 tools)
+### Preset: `ai-vector` (49 tools)
 
 Includes Core + pgvector + transactions + partitioning:
 
@@ -134,7 +134,7 @@ Includes Core + pgvector + transactions + partitioning:
 --tool-filter ai-vector
 ```
 
-### Preset: `ext-ai` (25 tools)
+### Preset: `ext-ai` (26 tools)
 
 Extension-only bundle for pgvector + pgcrypto:
 

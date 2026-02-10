@@ -72,7 +72,7 @@ Use a restrictive preset:
 --tool-filter essential   # 46 tools
 
 # Or extension-only
---tool-filter ext-ai      # 25 tools
+--tool-filter ext-ai      # 26 tools
 ```
 
 See [Tool-Filtering](Tool-Filtering) for all options.

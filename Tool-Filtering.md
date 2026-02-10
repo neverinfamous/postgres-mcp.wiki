@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 204 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 205 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
@@ -34,7 +34,7 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default.
 | `essential` | 46 | Minimal footprint | Core, transactions, JSONB |
 | `dev-power` | 53 | Power Developer | Core, transactions, schema, stats, partitioning |
 | `ai-data` | 59 | AI Data Analyst | Core, JSONB, text, transactions |
-| `ai-vector` | 48 | AI/ML with pgvector | Core, vector, transactions, partitioning |
+| `ai-vector` | 49 | AI/ML with pgvector | Core, vector, transactions, partitioning |
 | `dba-monitor` | 58 | DBA Monitoring | Core, monitoring, performance, transactions |
 | `dba-manage` | 57 | DBA Management | Core, admin, backup, partitioning, schema |
 | `dba-stats` | 56 | DBA Stats/Security | Core, admin, monitoring, transactions, stats |
@@ -100,7 +100,7 @@ All groups include Code Mode by default.
 }
 ```
 
-### AI/ML with Vector Search (48 tools)
+### AI/ML with Vector Search (49 tools)
 
 ```json
 {

@@ -1,6 +1,6 @@
 # Extension Overview
 
-postgres-mcp supports 8 PostgreSQL extensions, providing 86 specialized tools for advanced database operations.
+postgres-mcp supports 8 PostgreSQL extensions, providing 87 specialized tools for advanced database operations.
 
 ---
 
@@ -36,8 +36,8 @@ postgres-mcp automatically detects installed extensions. Tools for missing exten
 Use the `ai-vector` preset or `ext-ai` extension bundle:
 
 ```bash
---tool-filter ai-vector    # 48 tools: Core + pgvector + transactions
---tool-filter ext-ai       # 25 tools: pgvector + pgcrypto only
+--tool-filter ai-vector    # 49 tools: Core + pgvector + transactions
+--tool-filter ext-ai       # 26 tools: pgvector + pgcrypto only
 ```
 
 ### Geospatial Applications
