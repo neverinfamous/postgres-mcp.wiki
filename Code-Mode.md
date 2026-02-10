@@ -204,6 +204,16 @@ return {
 
 ---
 
+## Maximizing Token Efficiency
+
+Code Mode is included in all presets by default, but your AI agent may not always choose it over individual tool calls. For maximum token savings, add a rule like this to your agent's prompt or system configuration:
+
+> _"When using postgres-mcp, prefer `pg_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_
+
+This ensures the agent batches multiple operations into a single `pg_execute_code` call — reducing token usage by 70-90% compared to making many individual tool calls.
+
+---
+
 ## Related
 
 - **[Tool-Filtering](Tool-Filtering)** - Configure tool presets
