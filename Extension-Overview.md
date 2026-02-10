@@ -1,6 +1,6 @@
 # Extension Overview
 
-postgres-mcp supports 8 PostgreSQL extensions, providing 79 specialized tools for advanced database operations.
+postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools for advanced database operations.
 
 ---
 
