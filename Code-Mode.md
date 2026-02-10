@@ -29,12 +29,10 @@ const tables = await pg.query(`
 
 const results = [];
 for (const t of tables.rows) {
-  const count = await pg.query(
-    `SELECT COUNT(*) as cnt FROM ${t.tablename}`
-  );
+  const count = await pg.query(`SELECT COUNT(*) as cnt FROM ${t.tablename}`);
   results.push({
     table: t.tablename,
-    rows: count.rows[0].cnt
+    rows: count.rows[0].cnt,
   });
 }
 
@@ -45,39 +43,90 @@ return results;
 
 ## Available API
 
-Inside Code Mode, you have access to:
+Inside Code Mode, every tool is accessible through the `pg` API using the pattern `pg.{group}.{method}()`.
 
-### `pg.query(sql, params?)`
+### API Groups
 
-Execute a parameterized query:
+| Group             | Methods                                                                                      | Example                                          |
+| ----------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `pg.core`         | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc. | `pg.core.readQuery({sql: "SELECT..."})`          |
+| `pg.jsonb`        | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                   | `pg.jsonb.extract({table, column, path})`        |
+| `pg.text`         | `search`, `fuzzy`, `headline`, `rank`, etc.                                                  | `pg.text.search({table, columns, query})`        |
+| `pg.transactions` | `begin`, `commit`, `rollback`, `savepoint`, `execute`                                        | `pg.transactions.execute({statements})`          |
+| `pg.performance`  | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                      | `pg.performance.explain({sql})`                  |
+| `pg.admin`        | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                        | `pg.admin.analyze({table})`                      |
+| `pg.monitoring`   | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                        | `pg.monitoring.databaseSize()`                   |
+| `pg.backup`       | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                  | `pg.backup.copyExport({table})`                  |
+| `pg.schema`       | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                            | `pg.schema.listViews()`                          |
+| `pg.stats`        | `descriptive`, `percentiles`, `correlation`, `timeSeries`, etc.                              | `pg.stats.descriptive({table, column})`          |
+| `pg.partitioning` | `createPartition`, `listPartitions`, etc.                                                    | `pg.partitioning.listPartitions({table})`        |
+| `pg.vector`       | `search`, `createIndex`, `embed`, `distance`, etc.                                           | `pg.vector.search({table, column, vector})`      |
+| `pg.postgis`      | `distance`, `buffer`, `pointInPolygon`, etc.                                                 | `pg.postgis.distance({table, column, lat, lng})` |
+| `pg.cron`         | `schedule`, `unschedule`, `listJobs`, etc.                                                   | `pg.cron.listJobs()`                             |
+| `pg.partman`      | `createParent`, `runMaintenance`, etc.                                                       | `pg.partman.showConfig()`                        |
+| `pg.kcache`       | `queryStats`, `reset`, `topCpu`, `topIo`, etc.                                               | `pg.kcache.queryStats()`                         |
+| `pg.citext`       | `convertColumn`, `listColumns`, `analyzeCandidates`, etc.                                    | `pg.citext.analyzeCandidates()`                  |
+| `pg.ltree`        | `query`, `subpath`, `lca`, `match`, etc.                                                     | `pg.ltree.query({table, column, path})`          |
+| `pg.pgcrypto`     | `hash`, `encrypt`, `decrypt`, `genRandomUuid`, etc.                                          | `pg.pgcrypto.hash({data, algorithm})`            |
 
-```javascript
-const result = await pg.query(
-  'SELECT * FROM users WHERE id = $1',
-  [userId]
-);
-return result.rows;
+### Naming Convention
+
+Tool names map to API methods by dropping the group prefix:
+
+```
+pg_jsonb_extract  →  pg.jsonb.extract()
+pg_vector_search  →  pg.vector.search()
+pg_text_search    →  pg.text.search()
 ```
 
-### `pg.execute(sql, params?)`
+### Top-Level Aliases
 
-Execute a statement (INSERT, UPDATE, DELETE):
+Common core tools are available directly on `pg` for convenience:
 
 ```javascript
-await pg.execute(
-  'UPDATE users SET last_login = NOW() WHERE id = $1',
-  [userId]
-);
+pg.readQuery("SELECT..."); // pg.core.readQuery()
+pg.listTables(); // pg.core.listTables()
+pg.describeTable({ table }); // pg.core.describeTable()
+pg.exists("users", "id=1"); // pg.core.exists() — positional args work
+pg.createIndex("users", ["email"]);
+```
+
+### Low-Level Primitives
+
+For raw SQL when no typed method exists:
+
+```javascript
+// Read queries
+const result = await pg.query("SELECT * FROM users WHERE id = $1", [userId]);
+return result.rows;
+
+// Write queries
+await pg.execute("UPDATE users SET last_login = NOW() WHERE id = $1", [userId]);
 return { success: true };
 ```
+
+### Discovery
+
+Use `pg.help()` to list all available groups and methods:
+
+```javascript
+const api = pg.help(); // Returns {group: methods[]} mapping
+const coreApi = pg.core.help(); // Group-specific methods and examples
+```
+
+### Format Auto-Resolution
+
+- **Schema.Table**: `'public.users'` auto-parses to `{schema: 'public', table: 'users'}`
+- **JSONB Paths**: Both `'a.b.c'` (string) and `['a','b','c']` (array) work
+- **Aliases**: `query`/`sql`, `table`/`tableName`, etc. resolve automatically
 
 ---
 
 ## Isolation Modes
 
-| Mode | Isolation | Recommendation |
-|------|-----------|----------------|
-| `vm` | Same process | ✅ **Default, recommended** |
+| Mode     | Isolation          | Recommendation                  |
+| -------- | ------------------ | ------------------------------- |
+| `vm`     | Same process       | ✅ **Default, recommended**     |
 | `worker` | Separate V8 thread | ⚠️ Not recommended (incomplete) |
 
 The `vm` mode is fully functional and requires no configuration.
@@ -121,7 +170,7 @@ If you don't have admin access or prefer individual tool calls:
 
 For optimal Code Mode usage in AntiGravity, manually provide the contents of [`src/constants/ServerInstructions.ts`](https://github.com/neverinfamous/postgresql-mcp/blob/master/src/constants/ServerInstructions.ts) to the agent in your prompt or user rules.
 
-This ensures the AI understands the `pg.query()` and `pg.execute()` APIs available in Code Mode.
+This ensures the AI understands the full `pg.{group}.{method}()` API, response structures, and tool-specific gotchas available in Code Mode.
 
 ---
 
@@ -137,19 +186,19 @@ const stats = await pg.query(`
   LIMIT 10
 `);
 
-const analysis = stats.rows.map(row => ({
+const analysis = stats.rows.map((row) => ({
   table: row.relname,
   liveRows: row.n_live_tup,
   deadRows: row.n_dead_tup,
   bloatRatio: row.n_dead_tup / (row.n_live_tup + row.n_dead_tup + 1),
   needsVacuum: row.n_dead_tup > 1000,
   lastVacuum: row.last_vacuum,
-  lastAnalyze: row.last_analyze
+  lastAnalyze: row.last_analyze,
 }));
 
 return {
-  summary: `Found ${analysis.filter(a => a.needsVacuum).length} tables needing vacuum`,
-  tables: analysis
+  summary: `Found ${analysis.filter((a) => a.needsVacuum).length} tables needing vacuum`,
+  tables: analysis,
 };
 ```
 

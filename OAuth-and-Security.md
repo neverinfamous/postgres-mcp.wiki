@@ -24,17 +24,17 @@ node dist/cli.js \
 
 **Environment Variables (Required):**
 
-| Variable | Description |
-|----------|-------------|
-| `OAUTH_ENABLED` | Enable OAuth (`true`) |
-| `OAUTH_ISSUER` | OAuth provider URL |
+| Variable         | Description             |
+| ---------------- | ----------------------- |
+| `OAUTH_ENABLED`  | Enable OAuth (`true`)   |
+| `OAUTH_ISSUER`   | OAuth provider URL      |
 | `OAUTH_AUDIENCE` | Expected audience claim |
 
 **Environment Variables (Optional - auto-discovered):**
 
-| Variable | Description |
-|----------|-------------|
-| `OAUTH_JWKS_URI` | JSON Web Key Set endpoint |
+| Variable                | Description                          |
+| ----------------------- | ------------------------------------ |
+| `OAUTH_JWKS_URI`        | JSON Web Key Set endpoint            |
 | `OAUTH_CLOCK_TOLERANCE` | Token clock skew tolerance (seconds) |
 
 ---
@@ -45,20 +45,20 @@ Access control is managed through OAuth scopes in the token:
 
 ### Access Level Scopes
 
-| Scope | Access Level |
-|-------|--------------|
-| `read` | Read-only queries (SELECT, EXPLAIN) |
+| Scope   | Access Level                                     |
+| ------- | ------------------------------------------------ |
+| `read`  | Read-only queries (SELECT, EXPLAIN)              |
 | `write` | Read + write operations (INSERT, UPDATE, DELETE) |
-| `admin` | Full administrative access (includes Code Mode) |
-| `full` | Grants all access |
+| `admin` | Full administrative access (includes Code Mode)  |
+| `full`  | Grants all access                                |
 
 ### Resource-Level Scopes
 
-| Scope Pattern | Description |
-|---------------|-------------|
-| `db:{name}` | Access to specific database |
-| `schema:{name}` | Access to specific schema |
-| `table:{schema}:{table}` | Access to specific table |
+| Scope Pattern            | Description                 |
+| ------------------------ | --------------------------- |
+| `db:{name}`              | Access to specific database |
+| `schema:{name}`          | Access to specific schema   |
+| `table:{schema}:{table}` | Access to specific table    |
 
 ### Example Token Scopes
 
@@ -86,11 +86,11 @@ See [Code-Mode](Code-Mode) for full documentation.
 
 This implementation follows current OAuth standards:
 
-| RFC | Description |
-|-----|-------------|
-| **RFC 9728** | OAuth 2.0 Protected Resource Metadata |
+| RFC          | Description                             |
+| ------------ | --------------------------------------- |
+| **RFC 9728** | OAuth 2.0 Protected Resource Metadata   |
 | **RFC 8414** | OAuth 2.0 Authorization Server Metadata |
-| **RFC 7591** | OAuth 2.0 Dynamic Client Registration |
+| **RFC 7591** | OAuth 2.0 Dynamic Client Registration   |
 
 The server exposes metadata at `/.well-known/oauth-protected-resource`.
 
@@ -105,6 +105,7 @@ When using Keycloak as your OAuth provider:
 3. **Important:** Add an Audience mapper to include the correct `aud` claim
 
 **Adding Audience Mapper:**
+
 1. Go to Client → Client Scopes → Dedicated Scope
 2. Add Mapper → Audience
 3. Set the audience value to match `OAUTH_AUDIENCE`
@@ -117,12 +118,12 @@ When using Keycloak as your OAuth provider:
 
 Docker images include security features:
 
-| Feature | Description |
-|---------|-------------|
+| Feature              | Description                          |
+| -------------------- | ------------------------------------ |
 | **Build Provenance** | Cryptographic proof of build process |
-| **SBOM** | Software Bill of Materials |
-| **Attestations** | Verifiable build integrity |
-| **Non-root** | Runs as non-privileged user |
+| **SBOM**             | Software Bill of Materials           |
+| **Attestations**     | Verifiable build integrity           |
+| **Non-root**         | Runs as non-privileged user          |
 
 ### SHA-Pinned Images
 

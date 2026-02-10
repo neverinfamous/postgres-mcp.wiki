@@ -16,31 +16,31 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_postgis_create_extension` | Enable PostGIS extension |
-| `pg_geometry_column` | Add geometry/geography column |
-| `pg_point_in_polygon` | Test if point is within polygon |
-| `pg_distance` | Calculate distances between geometries |
-| `pg_buffer` | Create buffer zones |
-| `pg_intersection` | Compute geometry intersections |
-| `pg_bounding_box` | Calculate bounding boxes |
-| `pg_spatial_index` | Create GiST spatial index |
-| `pg_geocode` | Geocoding operations |
-| `pg_geo_transform` | Transform coordinate systems (SRID auto-detection) |
-| `pg_geo_index_optimize` | Optimize spatial indexes |
-| `pg_geo_cluster` | Spatial clustering |
-| `pg_geometry_buffer` | Advanced geometry buffering |
-| `pg_geometry_intersection` | Advanced intersection operations |
-| `pg_geometry_transform` | Geometry coordinate transforms |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| Tool                          | Description                                        |
+| ----------------------------- | -------------------------------------------------- |
+| `pg_postgis_create_extension` | Enable PostGIS extension                           |
+| `pg_geometry_column`          | Add geometry/geography column                      |
+| `pg_point_in_polygon`         | Test if point is within polygon                    |
+| `pg_distance`                 | Calculate distances between geometries             |
+| `pg_buffer`                   | Create buffer zones                                |
+| `pg_intersection`             | Compute geometry intersections                     |
+| `pg_bounding_box`             | Calculate bounding boxes                           |
+| `pg_spatial_index`            | Create GiST spatial index                          |
+| `pg_geocode`                  | Geocoding operations                               |
+| `pg_geo_transform`            | Transform coordinate systems (SRID auto-detection) |
+| `pg_geo_index_optimize`       | Optimize spatial indexes                           |
+| `pg_geo_cluster`              | Spatial clustering                                 |
+| `pg_geometry_buffer`          | Advanced geometry buffering                        |
+| `pg_geometry_intersection`    | Advanced intersection operations                   |
+| `pg_geometry_transform`       | Geometry coordinate transforms                     |
+| `pg_execute_code`             | Code Mode (sandboxed execution)                    |
 
 ### Geometry vs Geography
 
-| Type | Best For | Distance Units |
-|------|----------|----------------|
-| **geometry** | Flat/projected data, local areas | Projection units (meters, feet) |
-| **geography** | Global data, spherical Earth | Meters (always) |
+| Type          | Best For                         | Distance Units                  |
+| ------------- | -------------------------------- | ------------------------------- |
+| **geometry**  | Flat/projected data, local areas | Projection units (meters, feet) |
+| **geography** | Global data, spherical Earth     | Meters (always)                 |
 
 ### Example: Create Spatial Table
 
@@ -68,15 +68,15 @@ ORDER BY distance;
 
 ### Common Spatial Functions
 
-| Function | Description |
-|----------|-------------|
-| `ST_Distance` | Distance between geometries |
-| `ST_DWithin` | Test if within distance |
-| `ST_Contains` | Test containment |
-| `ST_Intersects` | Test intersection |
-| `ST_Buffer` | Create buffer zone |
-| `ST_Transform` | Change coordinate system |
-| `ST_AsGeoJSON` | Export as GeoJSON |
+| Function        | Description                 |
+| --------------- | --------------------------- |
+| `ST_Distance`   | Distance between geometries |
+| `ST_DWithin`    | Test if within distance     |
+| `ST_Contains`   | Test containment            |
+| `ST_Intersects` | Test intersection           |
+| `ST_Buffer`     | Create buffer zone          |
+| `ST_Transform`  | Change coordinate system    |
+| `ST_AsGeoJSON`  | Export as GeoJSON           |
 
 ---
 
@@ -92,17 +92,17 @@ CREATE EXTENSION IF NOT EXISTS ltree;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_ltree_create_extension` | Enable ltree extension |
-| `pg_ltree_query` | Query tree structure |
-| `pg_ltree_subpath` | Extract subpath from ltree |
-| `pg_ltree_lca` | Find lowest common ancestor |
-| `pg_ltree_match` | Match against lquery/ltxtquery patterns |
-| `pg_ltree_list_columns` | List ltree columns in database |
-| `pg_ltree_convert_column` | Convert column to ltree type |
-| `pg_ltree_create_index` | Create GiST index for tree queries |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| Tool                        | Description                             |
+| --------------------------- | --------------------------------------- |
+| `pg_ltree_create_extension` | Enable ltree extension                  |
+| `pg_ltree_query`            | Query tree structure                    |
+| `pg_ltree_subpath`          | Extract subpath from ltree              |
+| `pg_ltree_lca`              | Find lowest common ancestor             |
+| `pg_ltree_match`            | Match against lquery/ltxtquery patterns |
+| `pg_ltree_list_columns`     | List ltree columns in database          |
+| `pg_ltree_convert_column`   | Convert column to ltree type            |
+| `pg_ltree_create_index`     | Create GiST index for tree queries      |
+| `pg_execute_code`           | Code Mode (sandboxed execution)         |
 
 ### Path Syntax
 
@@ -146,13 +146,13 @@ WHERE path ~ '*.Astronomy';
 
 ### ltree Operators
 
-| Operator | Description |
-|----------|-------------|
-| `<@` | Is left a descendant of right? |
-| `@>` | Is left an ancestor of right? |
-| `~` | Match against lquery pattern |
-| `?` | Match against ltxtquery |
-| `\|\|` | Concatenate paths |
+| Operator | Description                    |
+| -------- | ------------------------------ |
+| `<@`     | Is left a descendant of right? |
+| `@>`     | Is left an ancestor of right?  |
+| `~`      | Match against lquery pattern   |
+| `?`      | Match against ltxtquery        |
+| `\|\|`   | Concatenate paths              |
 
 ---
 
@@ -190,18 +190,18 @@ Extension-only bundle for PostGIS + ltree:
 
 ## Related Resources
 
-| Resource | URI | Description |
-|----------|-----|-------------|
+| Resource       | URI                  | Description                   |
+| -------------- | -------------------- | ----------------------------- |
 | PostGIS Status | `postgres://postgis` | Spatial columns, index status |
 
 ---
 
 ## Related Prompts
 
-| Prompt | Description |
-|--------|-------------|
+| Prompt             | Description                  |
+| ------------------ | ---------------------------- |
 | `pg_setup_postgis` | Complete PostGIS setup guide |
-| `pg_setup_ltree` | Complete ltree setup guide |
+| `pg_setup_ltree`   | Complete ltree setup guide   |
 
 ---
 

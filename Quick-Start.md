@@ -81,14 +81,22 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
     "postgres-mcp": {
       "command": "docker",
       "args": [
-        "run", "--rm", "-i",
-        "-e", "POSTGRES_HOST",
-        "-e", "POSTGRES_PORT",
-        "-e", "POSTGRES_USER",
-        "-e", "POSTGRES_PASSWORD",
-        "-e", "POSTGRES_DATABASE",
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "POSTGRES_HOST",
+        "-e",
+        "POSTGRES_PORT",
+        "-e",
+        "POSTGRES_USER",
+        "-e",
+        "POSTGRES_PASSWORD",
+        "-e",
+        "POSTGRES_DATABASE",
         "writenotenow/postgres-mcp:latest",
-        "--tool-filter", "starter"
+        "--tool-filter",
+        "starter"
       ],
       "env": {
         "POSTGRES_HOST": "host.docker.internal",
@@ -116,34 +124,34 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 
 ### Environment Variables
 
-| Variable | Description |
-|----------|-------------|
-| `POSTGRES_HOST` | Database hostname |
-| `POSTGRES_PORT` | Database port (default: 5432) |
-| `POSTGRES_USER` | Username |
-| `POSTGRES_PASSWORD` | Password |
-| `POSTGRES_DATABASE` | Database name |
-| `POSTGRES_URL` | Full connection URL (alternative) |
+| Variable            | Description                       |
+| ------------------- | --------------------------------- |
+| `POSTGRES_HOST`     | Database hostname                 |
+| `POSTGRES_PORT`     | Database port (default: 5432)     |
+| `POSTGRES_USER`     | Username                          |
+| `POSTGRES_PASSWORD` | Password                          |
+| `POSTGRES_DATABASE` | Database name                     |
+| `POSTGRES_URL`      | Full connection URL (alternative) |
 
 ---
 
 ## Common Connection Scenarios
 
-| Scenario | Host to Use | Example |
-|----------|-------------|---------|
-| PostgreSQL on host machine | `localhost` | `postgres://user:pass@localhost:5432/db` |
-| PostgreSQL in Docker | Container name | `postgres://user:pass@postgres-container:5432/db` |
-| From Docker to host | `host.docker.internal` | `postgres://user:pass@host.docker.internal:5432/db` |
+| Scenario                   | Host to Use            | Example                                             |
+| -------------------------- | ---------------------- | --------------------------------------------------- |
+| PostgreSQL on host machine | `localhost`            | `postgres://user:pass@localhost:5432/db`            |
+| PostgreSQL in Docker       | Container name         | `postgres://user:pass@postgres-container:5432/db`   |
+| From Docker to host        | `host.docker.internal` | `postgres://user:pass@host.docker.internal:5432/db` |
 
 ### Cloud Providers
 
-| Provider | Example Hostname |
-|----------|------------------|
-| AWS RDS | `your-instance.xxxx.us-east-1.rds.amazonaws.com` |
-| Google Cloud SQL | `project:region:instance` (via Cloud SQL Proxy) |
-| Azure PostgreSQL | `your-server.postgres.database.azure.com` |
-| Supabase | `db.xxxx.supabase.co` |
-| Neon | `ep-xxx.us-east-1.aws.neon.tech` |
+| Provider         | Example Hostname                                 |
+| ---------------- | ------------------------------------------------ |
+| AWS RDS          | `your-instance.xxxx.us-east-1.rds.amazonaws.com` |
+| Google Cloud SQL | `project:region:instance` (via Cloud SQL Proxy)  |
+| Azure PostgreSQL | `your-server.postgres.database.azure.com`        |
+| Supabase         | `db.xxxx.supabase.co`                            |
+| Neon             | `ep-xxx.us-east-1.aws.neon.tech`                 |
 
 ---
 

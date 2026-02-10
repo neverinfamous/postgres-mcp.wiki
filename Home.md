@@ -1,6 +1,6 @@
 # PostgreSQL MCP Server Wiki
 
-*Last Updated: February 10, 2026 - Production/Stable v1.1.0*
+_Last Updated: February 10, 2026 - Production/Stable v1.1.0_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgresql-mcp)
 ![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgresql-mcp)
@@ -25,20 +25,24 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 ## 📋 Wiki Navigation
 
 ### 🚀 Getting Started
+
 - **[Quick-Start](Quick-Start)** - Installation, configuration, and first queries
 - **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 15 presets
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
 
 ### 🔌 PostgreSQL Extensions
+
 - **[Extension-Overview](Extension-Overview)** - Supported extensions and detection
 - **[Vector-and-AI-Extensions](Vector-and-AI-Extensions)** - pgvector (17 tools) + pgcrypto (10 tools)
 - **[Spatial-and-Hierarchy-Extensions](Spatial-and-Hierarchy-Extensions)** - PostGIS (16 tools) + ltree (9 tools)
 - **[Scheduling-and-Partitioning-Extensions](Scheduling-and-Partitioning-Extensions)** - pg_cron, pg_partman, pg_stat_kcache, citext
 
 ### 🤖 AI Integration
+
 - **[Resources-and-Prompts](Resources-and-Prompts)** - 20 MCP resources + 19 guided prompts
 
 ### 🔐 Enterprise Features
+
 - **[OAuth-and-Security](OAuth-and-Security)** - OAuth 2.1, scopes, supply chain security
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
@@ -46,37 +50,37 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ## ⭐ Key Capabilities
 
-| Category | Count | Highlights |
-|----------|-------|------------|
-| **Tools** | 206 | Full SQL, JSONB, transactions, performance analysis |
-| **Resources** | 20 | Real-time database state snapshots |
-| **Prompts** | 19 | Guided workflows for complex DBA tasks |
-| **Extensions** | 8 | pgvector, PostGIS, pg_cron, pg_partman, and more |
+| Category       | Count | Highlights                                          |
+| -------------- | ----- | --------------------------------------------------- |
+| **Tools**      | 206   | Full SQL, JSONB, transactions, performance analysis |
+| **Resources**  | 20    | Real-time database state snapshots                  |
+| **Prompts**    | 19    | Guided workflows for complex DBA tasks              |
+| **Extensions** | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more    |
 
 ### Tool Groups (20)
 
-| Group | Tools | Description |
-|-------|-------|-------------|
-| `core` | 21 | Read/write queries, tables, indexes |
-| `transactions` | 8 | BEGIN, COMMIT, ROLLBACK, savepoints |
-| `jsonb` | 20 | JSONB manipulation and queries |
-| `text` | 14 | Full-text search, fuzzy matching |
-| `performance` | 21 | EXPLAIN, query analysis, optimization |
-| `admin` | 11 | VACUUM, ANALYZE, REINDEX |
-| `monitoring` | 12 | Database sizes, connections, status |
-| `backup` | 10 | pg_dump, COPY, restore |
-| `schema` | 13 | Schemas, views, sequences, functions |
-| `partitioning` | 7 | Native partition management |
-| `stats` | 9 | Statistical analysis |
-| `vector` | 17 | pgvector (AI/ML similarity search) |
-| `postgis` | 16 | PostGIS (geospatial) |
-| `cron` | 9 | pg_cron (job scheduling) |
-| `partman` | 11 | pg_partman (auto-partitioning) |
-| `kcache` | 8 | pg_stat_kcache (OS-level stats) |
-| `citext` | 7 | citext (case-insensitive text) |
-| `ltree` | 9 | ltree (hierarchical data) |
-| `pgcrypto` | 10 | pgcrypto (encryption, UUIDs) |
-| `codemode` | 1 | Code Mode (sandboxed execution) |
+| Group          | Tools | Description                           |
+| -------------- | ----- | ------------------------------------- |
+| `core`         | 21    | Read/write queries, tables, indexes   |
+| `transactions` | 8     | BEGIN, COMMIT, ROLLBACK, savepoints   |
+| `jsonb`        | 20    | JSONB manipulation and queries        |
+| `text`         | 14    | Full-text search, fuzzy matching      |
+| `performance`  | 21    | EXPLAIN, query analysis, optimization |
+| `admin`        | 11    | VACUUM, ANALYZE, REINDEX              |
+| `monitoring`   | 12    | Database sizes, connections, status   |
+| `backup`       | 10    | pg_dump, COPY, restore                |
+| `schema`       | 13    | Schemas, views, sequences, functions  |
+| `partitioning` | 7     | Native partition management           |
+| `stats`        | 9     | Statistical analysis                  |
+| `vector`       | 17    | pgvector (AI/ML similarity search)    |
+| `postgis`      | 16    | PostGIS (geospatial)                  |
+| `cron`         | 9     | pg_cron (job scheduling)              |
+| `partman`      | 11    | pg_partman (auto-partitioning)        |
+| `kcache`       | 8     | pg_stat_kcache (OS-level stats)       |
+| `citext`       | 7     | citext (case-insensitive text)        |
+| `ltree`        | 9     | ltree (hierarchical data)             |
+| `pgcrypto`     | 10    | pgcrypto (encryption, UUIDs)          |
+| `codemode`     | 1     | Code Mode (sandboxed execution)       |
 
 ---
 

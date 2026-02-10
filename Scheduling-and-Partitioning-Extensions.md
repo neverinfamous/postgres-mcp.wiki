@@ -19,17 +19,17 @@ CREATE EXTENSION IF NOT EXISTS pg_cron;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_cron_create_extension` | Enable pg_cron extension |
-| `pg_cron_schedule` | Create a scheduled job |
+| Tool                           | Description                       |
+| ------------------------------ | --------------------------------- |
+| `pg_cron_create_extension`     | Enable pg_cron extension          |
+| `pg_cron_schedule`             | Create a scheduled job            |
 | `pg_cron_schedule_in_database` | Schedule job in specific database |
-| `pg_cron_unschedule` | Remove a scheduled job |
-| `pg_cron_alter_job` | Modify an existing job |
-| `pg_cron_list_jobs` | List all scheduled jobs |
-| `pg_cron_job_run_details` | View job execution history |
-| `pg_cron_cleanup_history` | Clean up job run history |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| `pg_cron_unschedule`           | Remove a scheduled job            |
+| `pg_cron_alter_job`            | Modify an existing job            |
+| `pg_cron_list_jobs`            | List all scheduled jobs           |
+| `pg_cron_job_run_details`      | View job execution history        |
+| `pg_cron_cleanup_history`      | Clean up job run history          |
+| `pg_execute_code`              | Code Mode (sandboxed execution)   |
 
 ### Cron Syntax
 
@@ -50,7 +50,7 @@ CREATE EXTENSION IF NOT EXISTS pg_cron;
 SELECT cron.schedule('nightly_vacuum', '0 3 * * *', 'VACUUM ANALYZE');
 
 -- Delete old data every Sunday
-SELECT cron.schedule('weekly_cleanup', '0 0 * * 0', 
+SELECT cron.schedule('weekly_cleanup', '0 0 * * 0',
   'DELETE FROM logs WHERE created_at < NOW() - INTERVAL ''30 days''');
 ```
 
@@ -68,19 +68,19 @@ CREATE EXTENSION IF NOT EXISTS pg_partman;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_partman_create_extension` | Enable pg_partman extension |
-| `pg_partman_create_parent` | Create parent partition table |
-| `pg_partman_run_maintenance` | Run partition maintenance |
-| `pg_partman_show_partitions` | List partitions for a table |
-| `pg_partman_show_config` | View partition configuration |
-| `pg_partman_check_default` | Check default partition for data |
-| `pg_partman_partition_data` | Move data into child partitions |
-| `pg_partman_set_retention` | Configure retention policies |
-| `pg_partman_undo_partition` | Undo partitioning |
-| `pg_partman_analyze_partition_health` | Analyze partition health |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| Tool                                  | Description                      |
+| ------------------------------------- | -------------------------------- |
+| `pg_partman_create_extension`         | Enable pg_partman extension      |
+| `pg_partman_create_parent`            | Create parent partition table    |
+| `pg_partman_run_maintenance`          | Run partition maintenance        |
+| `pg_partman_show_partitions`          | List partitions for a table      |
+| `pg_partman_show_config`              | View partition configuration     |
+| `pg_partman_check_default`            | Check default partition for data |
+| `pg_partman_partition_data`           | Move data into child partitions  |
+| `pg_partman_set_retention`            | Configure retention policies     |
+| `pg_partman_undo_partition`           | Undo partitioning                |
+| `pg_partman_analyze_partition_health` | Analyze partition health         |
+| `pg_execute_code`                     | Code Mode (sandboxed execution)  |
 
 ### Example: Time-Based Partitioning
 
@@ -130,21 +130,21 @@ CREATE EXTENSION IF NOT EXISTS pg_stat_kcache;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_kcache_create_extension` | Enable pg_stat_kcache extension |
-| `pg_kcache_query_stats` | Query-level CPU/IO statistics |
-| `pg_kcache_top_cpu` | Queries by CPU usage |
-| `pg_kcache_top_io` | Queries by I/O usage |
-| `pg_kcache_database_stats` | Database-level resource stats |
-| `pg_kcache_resource_analysis` | Resource usage analysis |
-| `pg_kcache_reset` | Reset statistics |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| Tool                          | Description                     |
+| ----------------------------- | ------------------------------- |
+| `pg_kcache_create_extension`  | Enable pg_stat_kcache extension |
+| `pg_kcache_query_stats`       | Query-level CPU/IO statistics   |
+| `pg_kcache_top_cpu`           | Queries by CPU usage            |
+| `pg_kcache_top_io`            | Queries by I/O usage            |
+| `pg_kcache_database_stats`    | Database-level resource stats   |
+| `pg_kcache_resource_analysis` | Resource usage analysis         |
+| `pg_kcache_reset`             | Reset statistics                |
+| `pg_execute_code`             | Code Mode (sandboxed execution) |
 
 ### Example: Find CPU-Intensive Queries
 
 ```sql
-SELECT query, 
+SELECT query,
        total_cpu_user + total_cpu_system AS total_cpu,
        calls,
        (total_cpu_user + total_cpu_system) / calls AS avg_cpu_per_call
@@ -168,15 +168,15 @@ CREATE EXTENSION IF NOT EXISTS citext;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_citext_create_extension` | Enable citext extension |
-| `pg_citext_convert_column` | Convert text column to citext |
-| `pg_citext_list_columns` | List citext columns in database |
+| Tool                           | Description                      |
+| ------------------------------ | -------------------------------- |
+| `pg_citext_create_extension`   | Enable citext extension          |
+| `pg_citext_convert_column`     | Convert text column to citext    |
+| `pg_citext_list_columns`       | List citext columns in database  |
 | `pg_citext_analyze_candidates` | Find columns suitable for citext |
-| `pg_citext_compare` | Compare case-insensitive values |
-| `pg_citext_schema_advisor` | Schema migration recommendations |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| `pg_citext_compare`            | Compare case-insensitive values  |
+| `pg_citext_schema_advisor`     | Schema migration recommendations |
+| `pg_execute_code`              | Code Mode (sandboxed execution)  |
 
 ### Example: Case-Insensitive Email
 
@@ -234,22 +234,22 @@ Extension-only bundle for pg_stat_kcache + performance:
 
 ## Related Resources
 
-| Resource | URI | Description |
-|----------|-----|-------------|
-| Cron Status | `postgres://cron` | Job status, execution history |
+| Resource       | URI                  | Description                     |
+| -------------- | -------------------- | ------------------------------- |
+| Cron Status    | `postgres://cron`    | Job status, execution history   |
 | Partman Status | `postgres://partman` | Partition configuration, health |
-| Kcache Status | `postgres://kcache` | CPU/IO metrics summary |
+| Kcache Status  | `postgres://kcache`  | CPU/IO metrics summary          |
 
 ---
 
 ## Related Prompts
 
-| Prompt | Description |
-|--------|-------------|
-| `pg_setup_pgcron` | Complete pg_cron setup guide |
-| `pg_setup_partman` | Complete pg_partman setup guide |
-| `pg_setup_kcache` | Complete pg_stat_kcache setup guide |
-| `pg_setup_citext` | Complete citext setup guide |
+| Prompt             | Description                         |
+| ------------------ | ----------------------------------- |
+| `pg_setup_pgcron`  | Complete pg_cron setup guide        |
+| `pg_setup_partman` | Complete pg_partman setup guide     |
+| `pg_setup_kcache`  | Complete pg_stat_kcache setup guide |
+| `pg_setup_citext`  | Complete citext setup guide         |
 
 ---
 

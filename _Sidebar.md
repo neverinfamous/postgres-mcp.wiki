@@ -5,6 +5,7 @@
 ---
 
 ### 🚀 Getting Started
+
 - [Quick Start](Quick-Start)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
@@ -12,6 +13,7 @@
 ---
 
 ### 🔌 Extensions
+
 - [Extension Overview](Extension-Overview)
 - [Vector & AI (pgvector, pgcrypto)](Vector-and-AI-Extensions)
 - [Spatial & Hierarchy (PostGIS, ltree)](Spatial-and-Hierarchy-Extensions)
@@ -20,17 +22,20 @@
 ---
 
 ### 🤖 AI Integration
+
 - [Resources & Prompts](Resources-and-Prompts)
 
 ---
 
 ### 🔐 Enterprise
+
 - [OAuth & Security](OAuth-and-Security)
 - [Troubleshooting](Troubleshooting)
 
 ---
 
 ### 🔗 External Links
+
 - [🔍 AI Wiki Search](https://search.adamic.tech)
 - [GitHub Repository](https://github.com/neverinfamous/postgresql-mcp)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/postgres-mcp)

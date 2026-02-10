@@ -9,22 +9,26 @@ Common issues and solutions when using postgres-mcp.
 ### Cannot Connect to PostgreSQL
 
 **Symptoms:**
+
 - "Connection refused" errors
 - Timeout on database connection
 
 **Solutions:**
 
 1. **Verify PostgreSQL is running:**
+
    ```bash
    psql -h localhost -U your_user -d your_database
    ```
 
 2. **Check connection string format:**
+
    ```bash
    postgres://user:password@host:5432/database
    ```
 
 3. **Docker users:** Use `host.docker.internal` instead of `localhost`:
+
    ```json
    {
      "env": {
@@ -42,14 +46,17 @@ Common issues and solutions when using postgres-mcp.
 ### Cloud Provider Connection Failures
 
 **AWS RDS:**
+
 - Use the full endpoint: `your-instance.xxxx.us-east-1.rds.amazonaws.com`
 - Ensure security group allows inbound traffic on port 5432
 
 **Supabase:**
+
 - Use pooler connection string for best performance
 - Enable SSL: `?sslmode=require`
 
 **Neon:**
+
 - Use the full endpoint with project ID
 - SSL is required: `?sslmode=require`
 
@@ -60,6 +67,7 @@ Common issues and solutions when using postgres-mcp.
 ### "Too many tools" Error
 
 **Symptoms:**
+
 - IDE shows tool limit warning
 - Some tools not appearing
 
@@ -82,17 +90,20 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 ### Extension Tools Not Working
 
 **Symptoms:**
+
 - Extension tools return "extension not found"
 - Tools fail with permission errors
 
 **Solutions:**
 
 1. **Verify extension is installed:**
+
    ```sql
    SELECT * FROM pg_extension WHERE extname = 'pgvector';
    ```
 
 2. **Install missing extension:**
+
    ```sql
    CREATE EXTENSION IF NOT EXISTS vector;
    ```
@@ -109,6 +120,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 ### Token Validation Failures
 
 **Symptoms:**
+
 - "Invalid token" errors
 - 401 Unauthorized responses
 
@@ -134,6 +146,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 ### Missing Scopes
 
 **Symptoms:**
+
 - "Insufficient scope" errors
 - Code Mode "admin required" errors
 
@@ -150,6 +163,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 ### Rate Limit Exceeded
 
 **Symptoms:**
+
 - "Rate limit exceeded" error after many executions
 
 **Solutions:**
@@ -163,19 +177,21 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 ### Code Execution Errors
 
 **Symptoms:**
+
 - Code Mode returns execution errors
 - JavaScript syntax errors
 
 **Solutions:**
 
 1. **Check syntax:** Use async/await properly
+
    ```javascript
    // Correct
-   const result = await pg.query('SELECT 1');
+   const result = await pg.query("SELECT 1");
    return result.rows;
-   
+
    // Incorrect - missing await
-   const result = pg.query('SELECT 1');
+   const result = pg.query("SELECT 1");
    ```
 
 2. **Avoid blocked operations:**
@@ -199,6 +215,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 **Solutions:**
 
 1. **Check query plan:**
+
    ```bash
    Use pg_explain tool with ANALYZE option
    ```
@@ -208,6 +225,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
    - Use `pg_index_recommendations` for suggestions
 
 3. **Update statistics:**
+
    ```sql
    ANALYZE table_name;
    ```
@@ -222,6 +240,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 ### Connection Pool Exhaustion
 
 **Symptoms:**
+
 - "Connection pool exhausted" errors
 - Timeouts waiting for connections
 
@@ -232,7 +251,7 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 
 2. **Close long-running transactions:**
    - Check `postgres://activity` for long queries
-   - Use `pg_cancel_query` if needed
+   - Use `pg_cancel_backend` if needed
 
 3. **Increase pool size** (if available connections exist)
 
@@ -247,6 +266,7 @@ LOG_LEVEL=debug
 ```
 
 This reveals:
+
 - Connection attempts
 - Query execution details
 - OAuth validation steps

@@ -16,32 +16,32 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_vector_create_extension` | Enable pgvector extension |
-| `pg_vector_add_column` | Add a vector column to a table |
-| `pg_vector_insert` | Insert vector embeddings |
-| `pg_vector_batch_insert` | Efficiently insert multiple vectors |
-| `pg_vector_search` | Similarity search with cosine/L2/inner product |
-| `pg_vector_create_index` | Create IVFFlat or HNSW index |
-| `pg_vector_distance` | Calculate distance between two vectors |
-| `pg_vector_normalize` | Normalize a vector to unit length |
-| `pg_vector_aggregate` | Calculate average vector |
-| `pg_vector_cluster` | K-means clustering on vectors |
-| `pg_vector_index_optimize` | Recommend optimal index parameters |
-| `pg_hybrid_search` | Combined vector + full-text search |
-| `pg_vector_performance` | Analyze vector search performance |
-| `pg_vector_dimension_reduce` | Reduce vector dimensions |
-| `pg_vector_embed` | Generate text embeddings (demo) |
-| `pg_vector_validate` | Validate vector dimensions |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| Tool                         | Description                                    |
+| ---------------------------- | ---------------------------------------------- |
+| `pg_vector_create_extension` | Enable pgvector extension                      |
+| `pg_vector_add_column`       | Add a vector column to a table                 |
+| `pg_vector_insert`           | Insert vector embeddings                       |
+| `pg_vector_batch_insert`     | Efficiently insert multiple vectors            |
+| `pg_vector_search`           | Similarity search with cosine/L2/inner product |
+| `pg_vector_create_index`     | Create IVFFlat or HNSW index                   |
+| `pg_vector_distance`         | Calculate distance between two vectors         |
+| `pg_vector_normalize`        | Normalize a vector to unit length              |
+| `pg_vector_aggregate`        | Calculate average vector                       |
+| `pg_vector_cluster`          | K-means clustering on vectors                  |
+| `pg_vector_index_optimize`   | Recommend optimal index parameters             |
+| `pg_hybrid_search`           | Combined vector + full-text search             |
+| `pg_vector_performance`      | Analyze vector search performance              |
+| `pg_vector_dimension_reduce` | Reduce vector dimensions                       |
+| `pg_vector_embed`            | Generate text embeddings (demo)                |
+| `pg_vector_validate`         | Validate vector dimensions                     |
+| `pg_execute_code`            | Code Mode (sandboxed execution)                |
 
 ### Index Types
 
-| Type | Best For | Trade-offs |
-|------|----------|------------|
+| Type        | Best For                      | Trade-offs                      |
+| ----------- | ----------------------------- | ------------------------------- |
 | **IVFFlat** | Large datasets, batch updates | Faster build, requires training |
-| **HNSW** | Real-time search, high recall | Slower build, better accuracy |
+| **HNSW**    | Real-time search, high recall | Slower build, better accuracy   |
 
 ### Example: Create Vector Table
 
@@ -54,7 +54,7 @@ CREATE TABLE documents (
 );
 
 -- Create HNSW index for fast search
-CREATE INDEX ON documents 
+CREATE INDEX ON documents
 USING hnsw (embedding vector_cosine_ops);
 ```
 
@@ -62,7 +62,7 @@ USING hnsw (embedding vector_cosine_ops);
 
 ```sql
 -- Find 10 most similar documents
-SELECT id, content, 
+SELECT id, content,
        embedding <=> '[0.1, 0.2, ...]' AS distance
 FROM documents
 ORDER BY embedding <=> '[0.1, 0.2, ...]'
@@ -71,11 +71,11 @@ LIMIT 10;
 
 ### Distance Operators
 
-| Operator | Function | Use Case |
-|----------|----------|----------|
-| `<->` | L2 distance | General purpose |
-| `<=>` | Cosine distance | Normalized vectors |
-| `<#>` | Inner product | Maximum inner product |
+| Operator | Function        | Use Case              |
+| -------- | --------------- | --------------------- |
+| `<->`    | L2 distance     | General purpose       |
+| `<=>`    | Cosine distance | Normalized vectors    |
+| `<#>`    | Inner product   | Maximum inner product |
 
 ---
 
@@ -91,18 +91,18 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 ### Tools
 
-| Tool | Description |
-|------|-------------|
-| `pg_pgcrypto_create_extension` | Enable pgcrypto extension |
-| `pg_pgcrypto_hash` | Generate cryptographic hashes (SHA-256, etc.) |
-| `pg_pgcrypto_hmac` | Generate HMAC signatures |
-| `pg_pgcrypto_encrypt` | Encrypt data with AES/3DES |
-| `pg_pgcrypto_decrypt` | Decrypt encrypted data |
-| `pg_pgcrypto_gen_random_uuid` | Generate UUIDv4 |
-| `pg_pgcrypto_gen_random_bytes` | Generate random bytes |
-| `pg_pgcrypto_gen_salt` | Generate salt for password hashing |
-| `pg_pgcrypto_crypt` | Password hashing with bcrypt/scrypt |
-| `pg_execute_code` | Code Mode (sandboxed execution) |
+| Tool                           | Description                                   |
+| ------------------------------ | --------------------------------------------- |
+| `pg_pgcrypto_create_extension` | Enable pgcrypto extension                     |
+| `pg_pgcrypto_hash`             | Generate cryptographic hashes (SHA-256, etc.) |
+| `pg_pgcrypto_hmac`             | Generate HMAC signatures                      |
+| `pg_pgcrypto_encrypt`          | Encrypt data with AES/3DES                    |
+| `pg_pgcrypto_decrypt`          | Decrypt encrypted data                        |
+| `pg_pgcrypto_gen_random_uuid`  | Generate UUIDv4                               |
+| `pg_pgcrypto_gen_random_bytes` | Generate random bytes                         |
+| `pg_pgcrypto_gen_salt`         | Generate salt for password hashing            |
+| `pg_pgcrypto_crypt`            | Password hashing with bcrypt/scrypt           |
+| `pg_execute_code`              | Code Mode (sandboxed execution)               |
 
 ### Example: Password Hashing
 
@@ -126,11 +126,11 @@ SELECT decrypt(encrypted_column, 'encryption_key', 'aes');
 
 ### Supported Algorithms
 
-| Category | Algorithms |
-|----------|------------|
-| **Hashing** | MD5, SHA-1, SHA-256, SHA-384, SHA-512 |
-| **Encryption** | AES, 3DES, Blowfish |
-| **Password** | bcrypt, scrypt, crypt |
+| Category       | Algorithms                            |
+| -------------- | ------------------------------------- |
+| **Hashing**    | MD5, SHA-1, SHA-256, SHA-384, SHA-512 |
+| **Encryption** | AES, 3DES, Blowfish                   |
+| **Password**   | bcrypt, scrypt, crypt                 |
 
 ---
 
@@ -162,17 +162,17 @@ Extension-only bundle for pgvector + pgcrypto:
 
 ## Related Resources
 
-| Resource | URI | Description |
-|----------|-----|-------------|
+| Resource      | URI                 | Description                                |
+| ------------- | ------------------- | ------------------------------------------ |
 | Vector Status | `postgres://vector` | pgvector columns, indexes, recommendations |
-| Crypto Status | `postgres://crypto` | pgcrypto availability, security tips |
+| Crypto Status | `postgres://crypto` | pgcrypto availability, security tips       |
 
 ---
 
 ## Related Prompts
 
-| Prompt | Description |
-|--------|-------------|
+| Prompt              | Description                   |
+| ------------------- | ----------------------------- |
 | `pg_setup_pgvector` | Complete pgvector setup guide |
 | `pg_setup_pgcrypto` | Complete pgcrypto setup guide |
 

@@ -6,16 +6,16 @@ postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools fo
 
 ## Supported Extensions
 
-| Extension | Tools | Purpose | Documentation |
-|-----------|-------|---------|---------------|
-| **pgvector** | 17 | AI/ML vector similarity search | [Vector & AI Extensions](Vector-and-AI-Extensions) |
-| **pgcrypto** | 10 | Encryption, hashing, UUIDs | [Vector & AI Extensions](Vector-and-AI-Extensions) |
-| **PostGIS** | 16 | Geospatial operations | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions) |
-| **ltree** | 9 | Hierarchical tree data | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions) |
-| **pg_cron** | 9 | Job scheduling | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
-| **pg_partman** | 11 | Automated partition management | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
-| **pg_stat_kcache** | 8 | OS-level CPU/memory/IO stats | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
-| **citext** | 7 | Case-insensitive text | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| Extension          | Tools | Purpose                        | Documentation                                                                  |
+| ------------------ | ----- | ------------------------------ | ------------------------------------------------------------------------------ |
+| **pgvector**       | 17    | AI/ML vector similarity search | [Vector & AI Extensions](Vector-and-AI-Extensions)                             |
+| **pgcrypto**       | 10    | Encryption, hashing, UUIDs     | [Vector & AI Extensions](Vector-and-AI-Extensions)                             |
+| **PostGIS**        | 16    | Geospatial operations          | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions)             |
+| **ltree**          | 9     | Hierarchical tree data         | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions)             |
+| **pg_cron**        | 9     | Job scheduling                 | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **pg_partman**     | 11    | Automated partition management | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **pg_stat_kcache** | 8     | OS-level CPU/memory/IO stats   | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **citext**         | 7     | Case-insensitive text          | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
 
 ---
 
@@ -100,14 +100,14 @@ CREATE EXTENSION IF NOT EXISTS citext;
 
 Each extension has an associated MCP Resource for real-time status:
 
-| Resource URI | Description |
-|--------------|-------------|
-| `postgres://vector` | pgvector columns, indexes, recommendations |
-| `postgres://postgis` | PostGIS spatial columns, index status |
-| `postgres://cron` | pg_cron job status, execution history |
-| `postgres://partman` | pg_partman partition configuration, health |
-| `postgres://kcache` | pg_stat_kcache CPU/IO metrics summary |
-| `postgres://crypto` | pgcrypto availability, security recommendations |
+| Resource URI         | Description                                     |
+| -------------------- | ----------------------------------------------- |
+| `postgres://vector`  | pgvector columns, indexes, recommendations      |
+| `postgres://postgis` | PostGIS spatial columns, index status           |
+| `postgres://cron`    | pg_cron job status, execution history           |
+| `postgres://partman` | pg_partman partition configuration, health      |
+| `postgres://kcache`  | pg_stat_kcache CPU/IO metrics summary           |
+| `postgres://crypto`  | pgcrypto availability, security recommendations |
 
 See [Resources-and-Prompts](Resources-and-Prompts) for the complete resource list.
 
