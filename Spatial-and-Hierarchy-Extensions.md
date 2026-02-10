@@ -14,20 +14,26 @@ PostGIS transforms PostgreSQL into a spatial database with support for geographi
 CREATE EXTENSION IF NOT EXISTS postgis;
 ```
 
-### Key Tools
+### Tools
 
 | Tool | Description |
 |------|-------------|
-| `pg_postgis_create_table` | Create table with geometry/geography column |
-| `pg_postgis_insert` | Insert spatial data |
-| `pg_postgis_query` | Spatial queries with ST_* functions |
-| `pg_postgis_create_index` | Create GiST spatial index |
-| `pg_postgis_distance` | Calculate distances between geometries |
-| `pg_postgis_contains` | Test spatial containment |
-| `pg_postgis_intersects` | Test spatial intersection |
-| `pg_postgis_buffer` | Create buffer zones |
-| `pg_postgis_transform` | Transform coordinate systems |
-| `pg_postgis_geometry_info` | Analyze geometry properties |
+| `pg_postgis_create_extension` | Enable PostGIS extension |
+| `pg_geometry_column` | Add geometry/geography column |
+| `pg_point_in_polygon` | Test if point is within polygon |
+| `pg_distance` | Calculate distances between geometries |
+| `pg_buffer` | Create buffer zones |
+| `pg_intersection` | Compute geometry intersections |
+| `pg_bounding_box` | Calculate bounding boxes |
+| `pg_spatial_index` | Create GiST spatial index |
+| `pg_geocode` | Geocoding operations |
+| `pg_geo_transform` | Transform coordinate systems (SRID auto-detection) |
+| `pg_geo_index_optimize` | Optimize spatial indexes |
+| `pg_geo_cluster` | Spatial clustering |
+| `pg_geometry_buffer` | Advanced geometry buffering |
+| `pg_geometry_intersection` | Advanced intersection operations |
+| `pg_geometry_transform` | Geometry coordinate transforms |
+| `pg_execute_code` | Code Mode (sandboxed execution) |
 
 ### Geometry vs Geography
 
@@ -84,18 +90,19 @@ ltree provides a data type for hierarchical tree-like structures, ideal for cate
 CREATE EXTENSION IF NOT EXISTS ltree;
 ```
 
-### Key Tools
+### Tools
 
 | Tool | Description |
 |------|-------------|
-| `pg_ltree_create_table` | Create table with ltree column |
-| `pg_ltree_insert` | Insert hierarchical data |
+| `pg_ltree_create_extension` | Enable ltree extension |
 | `pg_ltree_query` | Query tree structure |
-| `pg_ltree_ancestors` | Find all ancestors |
-| `pg_ltree_descendants` | Find all descendants |
-| `pg_ltree_common_ancestor` | Find common ancestor |
-| `pg_ltree_path_depth` | Calculate path depth |
+| `pg_ltree_subpath` | Extract subpath from ltree |
+| `pg_ltree_lca` | Find lowest common ancestor |
+| `pg_ltree_match` | Match against lquery/ltxtquery patterns |
+| `pg_ltree_list_columns` | List ltree columns in database |
+| `pg_ltree_convert_column` | Convert column to ltree type |
 | `pg_ltree_create_index` | Create GiST index for tree queries |
+| `pg_execute_code` | Code Mode (sandboxed execution) |
 
 ### Path Syntax
 

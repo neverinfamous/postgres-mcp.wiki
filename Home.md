@@ -1,6 +1,6 @@
 # PostgreSQL MCP Server Wiki
 
-*Last Updated: January 29, 2026 - Production/Stable v1.0.3*
+*Last Updated: February 10, 2026 - Production/Stable v1.1.0*
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgresql-mcp)
 ![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgresql-mcp)

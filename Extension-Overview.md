@@ -1,6 +1,6 @@
 # Extension Overview
 
-postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools for advanced database operations.
+postgres-mcp supports 8 PostgreSQL extensions, providing 79 specialized tools for advanced database operations.
 
 ---
 
@@ -8,7 +8,7 @@ postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools fo
 
 | Extension | Tools | Purpose | Documentation |
 |-----------|-------|---------|---------------|
-| **pgvector** | 16 | AI/ML vector similarity search | [Vector & AI Extensions](Vector-and-AI-Extensions) |
+| **pgvector** | 17 | AI/ML vector similarity search | [Vector & AI Extensions](Vector-and-AI-Extensions) |
 | **pgcrypto** | 10 | Encryption, hashing, UUIDs | [Vector & AI Extensions](Vector-and-AI-Extensions) |
 | **PostGIS** | 16 | Geospatial operations | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions) |
 | **ltree** | 9 | Hierarchical tree data | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions) |

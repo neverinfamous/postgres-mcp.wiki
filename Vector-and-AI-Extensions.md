@@ -1,10 +1,10 @@
 # Vector and AI Extensions
 
-postgres-mcp provides comprehensive support for AI/ML workloads through **pgvector** (16 tools) and **pgcrypto** (10 tools).
+postgres-mcp provides comprehensive support for AI/ML workloads through **pgvector** (17 tools) and **pgcrypto** (10 tools).
 
 ---
 
-## pgvector (16 Tools)
+## pgvector (17 Tools)
 
 pgvector enables vector similarity search for AI/ML applications including semantic search, recommendation systems, and RAG (Retrieval Augmented Generation).
 
@@ -14,19 +14,27 @@ pgvector enables vector similarity search for AI/ML applications including seman
 CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
-### Key Tools
+### Tools
 
 | Tool | Description |
 |------|-------------|
-| `pg_vector_create_table` | Create table with vector column |
+| `pg_vector_create_extension` | Enable pgvector extension |
+| `pg_vector_add_column` | Add a vector column to a table |
 | `pg_vector_insert` | Insert vector embeddings |
+| `pg_vector_batch_insert` | Efficiently insert multiple vectors |
 | `pg_vector_search` | Similarity search with cosine/L2/inner product |
 | `pg_vector_create_index` | Create IVFFlat or HNSW index |
-| `pg_vector_index_status` | Check index build progress |
-| `pg_vector_performance` | Analyze query performance |
-| `pg_vector_aggregate` | Aggregate vector operations |
-| `pg_vector_embed` | Semantic operations on embeddings |
+| `pg_vector_distance` | Calculate distance between two vectors |
+| `pg_vector_normalize` | Normalize a vector to unit length |
+| `pg_vector_aggregate` | Calculate average vector |
+| `pg_vector_cluster` | K-means clustering on vectors |
+| `pg_vector_index_optimize` | Recommend optimal index parameters |
+| `pg_hybrid_search` | Combined vector + full-text search |
+| `pg_vector_performance` | Analyze vector search performance |
+| `pg_vector_dimension_reduce` | Reduce vector dimensions |
+| `pg_vector_embed` | Generate text embeddings (demo) |
 | `pg_vector_validate` | Validate vector dimensions |
+| `pg_execute_code` | Code Mode (sandboxed execution) |
 
 ### Index Types
 
@@ -81,18 +89,20 @@ pgcrypto provides cryptographic functions for hashing, encryption, and UUID gene
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 ```
 
-### Key Tools
+### Tools
 
 | Tool | Description |
 |------|-------------|
-| `pg_crypto_hash` | Generate cryptographic hashes (SHA-256, etc.) |
-| `pg_crypto_hmac` | Generate HMAC signatures |
-| `pg_crypto_encrypt` | Encrypt data with AES/3DES |
-| `pg_crypto_decrypt` | Decrypt encrypted data |
-| `pg_crypto_gen_random_bytes` | Generate random bytes |
-| `pg_crypto_gen_random_uuid` | Generate UUIDv4 |
-| `pg_crypto_crypt` | Password hashing with bcrypt/scrypt |
-| `pg_crypto_gen_salt` | Generate salt for password hashing |
+| `pg_pgcrypto_create_extension` | Enable pgcrypto extension |
+| `pg_pgcrypto_hash` | Generate cryptographic hashes (SHA-256, etc.) |
+| `pg_pgcrypto_hmac` | Generate HMAC signatures |
+| `pg_pgcrypto_encrypt` | Encrypt data with AES/3DES |
+| `pg_pgcrypto_decrypt` | Decrypt encrypted data |
+| `pg_pgcrypto_gen_random_uuid` | Generate UUIDv4 |
+| `pg_pgcrypto_gen_random_bytes` | Generate random bytes |
+| `pg_pgcrypto_gen_salt` | Generate salt for password hashing |
+| `pg_pgcrypto_crypt` | Password hashing with bcrypt/scrypt |
+| `pg_execute_code` | Code Mode (sandboxed execution) |
 
 ### Example: Password Hashing
 
