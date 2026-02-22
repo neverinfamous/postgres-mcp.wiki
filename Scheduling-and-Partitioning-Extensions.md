@@ -1,10 +1,10 @@
 # Scheduling and Partitioning Extensions
 
-postgres-mcp provides comprehensive support for automation and performance monitoring through **pg_cron** (9 tools), **pg_partman** (11 tools), **pg_stat_kcache** (8 tools), and **citext** (7 tools).
+postgres-mcp provides comprehensive support for automation and performance monitoring through **pg_cron** (8 tools), **pg_partman** (10 tools), **pg_stat_kcache** (7 tools), and **citext** (6 tools).
 
 ---
 
-## pg_cron (9 Tools)
+## pg_cron (8 Tools)
 
 pg_cron enables job scheduling directly within PostgreSQL using familiar cron syntax.
 
@@ -29,7 +29,6 @@ CREATE EXTENSION IF NOT EXISTS pg_cron;
 | `pg_cron_list_jobs`            | List all scheduled jobs           |
 | `pg_cron_job_run_details`      | View job execution history        |
 | `pg_cron_cleanup_history`      | Clean up job run history          |
-| `pg_execute_code`              | Code Mode (sandboxed execution)   |
 
 ### Cron Syntax
 
@@ -56,7 +55,7 @@ SELECT cron.schedule('weekly_cleanup', '0 0 * * 0',
 
 ---
 
-## pg_partman (11 Tools)
+## pg_partman (10 Tools)
 
 pg_partman automates partition management for time-series and ID-based data.
 
@@ -80,7 +79,6 @@ CREATE EXTENSION IF NOT EXISTS pg_partman;
 | `pg_partman_set_retention`            | Configure retention policies     |
 | `pg_partman_undo_partition`           | Undo partitioning                |
 | `pg_partman_analyze_partition_health` | Analyze partition health         |
-| `pg_execute_code`                     | Code Mode (sandboxed execution)  |
 
 ### Example: Time-Based Partitioning
 
@@ -114,7 +112,7 @@ SELECT partman.run_maintenance();
 
 ---
 
-## pg_stat_kcache (8 Tools)
+## pg_stat_kcache (7 Tools)
 
 pg_stat_kcache provides OS-level statistics for CPU and I/O usage per query.
 
@@ -139,7 +137,6 @@ CREATE EXTENSION IF NOT EXISTS pg_stat_kcache;
 | `pg_kcache_database_stats`    | Database-level resource stats   |
 | `pg_kcache_resource_analysis` | Resource usage analysis         |
 | `pg_kcache_reset`             | Reset statistics                |
-| `pg_execute_code`             | Code Mode (sandboxed execution) |
 
 ### Example: Find CPU-Intensive Queries
 
@@ -156,7 +153,7 @@ LIMIT 10;
 
 ---
 
-## citext (7 Tools)
+## citext (6 Tools)
 
 citext provides case-insensitive text storage and comparison.
 
@@ -176,7 +173,6 @@ CREATE EXTENSION IF NOT EXISTS citext;
 | `pg_citext_analyze_candidates` | Find columns suitable for citext |
 | `pg_citext_compare`            | Compare case-insensitive values  |
 | `pg_citext_schema_advisor`     | Schema migration recommendations |
-| `pg_execute_code`              | Code Mode (sandboxed execution)  |
 
 ### Example: Case-Insensitive Email
 

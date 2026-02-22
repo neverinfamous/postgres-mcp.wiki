@@ -1,6 +1,6 @@
 # PostgreSQL MCP Server Wiki
 
-_Last Updated: February 10, 2026 - Production/Stable v1.1.0_
+_Last Updated: February 22, 2026 - Production/Stable v1.2.0_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgresql-mcp)
 ![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgresql-mcp)
@@ -33,8 +33,8 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 ### 🔌 PostgreSQL Extensions
 
 - **[Extension-Overview](Extension-Overview)** - Supported extensions and detection
-- **[Vector-and-AI-Extensions](Vector-and-AI-Extensions)** - pgvector (17 tools) + pgcrypto (10 tools)
-- **[Spatial-and-Hierarchy-Extensions](Spatial-and-Hierarchy-Extensions)** - PostGIS (16 tools) + ltree (9 tools)
+- **[Vector-and-AI-Extensions](Vector-and-AI-Extensions)** - pgvector (16 tools) + pgcrypto (9 tools)
+- **[Spatial-and-Hierarchy-Extensions](Spatial-and-Hierarchy-Extensions)** - PostGIS (15 tools) + ltree (8 tools)
 - **[Scheduling-and-Partitioning-Extensions](Scheduling-and-Partitioning-Extensions)** - pg_cron, pg_partman, pg_stat_kcache, citext
 
 ### 🤖 AI Integration

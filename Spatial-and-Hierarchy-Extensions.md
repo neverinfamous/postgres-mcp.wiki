@@ -1,10 +1,10 @@
 # Spatial and Hierarchy Extensions
 
-postgres-mcp provides comprehensive support for geospatial and hierarchical data through **PostGIS** (16 tools) and **ltree** (9 tools).
+postgres-mcp provides comprehensive support for geospatial and hierarchical data through **PostGIS** (15 tools) and **ltree** (8 tools).
 
 ---
 
-## PostGIS (16 Tools)
+## PostGIS (15 Tools)
 
 PostGIS transforms PostgreSQL into a spatial database with support for geographic objects, spatial queries, and GIS operations.
 
@@ -33,7 +33,6 @@ CREATE EXTENSION IF NOT EXISTS postgis;
 | `pg_geometry_buffer`          | Advanced geometry buffering                        |
 | `pg_geometry_intersection`    | Advanced intersection operations                   |
 | `pg_geometry_transform`       | Geometry coordinate transforms                     |
-| `pg_execute_code`             | Code Mode (sandboxed execution)                    |
 
 ### Geometry vs Geography
 
@@ -80,7 +79,7 @@ ORDER BY distance;
 
 ---
 
-## ltree (9 Tools)
+## ltree (8 Tools)
 
 ltree provides a data type for hierarchical tree-like structures, ideal for categories, organizational hierarchies, and file paths.
 
@@ -102,7 +101,6 @@ CREATE EXTENSION IF NOT EXISTS ltree;
 | `pg_ltree_list_columns`     | List ltree columns in database          |
 | `pg_ltree_convert_column`   | Convert column to ltree type            |
 | `pg_ltree_create_index`     | Create GiST index for tree queries      |
-| `pg_execute_code`           | Code Mode (sandboxed execution)         |
 
 ### Path Syntax
 

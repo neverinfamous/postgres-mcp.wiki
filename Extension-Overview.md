@@ -1,6 +1,6 @@
 # Extension Overview
 
-postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools for advanced database operations.
+postgres-mcp supports 8 PostgreSQL extensions, providing 79 specialized tools for advanced database operations.
 
 ---
 
@@ -8,14 +8,14 @@ postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools fo
 
 | Extension          | Tools | Purpose                        | Documentation                                                                  |
 | ------------------ | ----- | ------------------------------ | ------------------------------------------------------------------------------ |
-| **pgvector**       | 17    | AI/ML vector similarity search | [Vector & AI Extensions](Vector-and-AI-Extensions)                             |
-| **pgcrypto**       | 10    | Encryption, hashing, UUIDs     | [Vector & AI Extensions](Vector-and-AI-Extensions)                             |
-| **PostGIS**        | 16    | Geospatial operations          | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions)             |
-| **ltree**          | 9     | Hierarchical tree data         | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions)             |
-| **pg_cron**        | 9     | Job scheduling                 | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
-| **pg_partman**     | 11    | Automated partition management | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
-| **pg_stat_kcache** | 8     | OS-level CPU/memory/IO stats   | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
-| **citext**         | 7     | Case-insensitive text          | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **pgvector**       | 16    | AI/ML vector similarity search | [Vector & AI Extensions](Vector-and-AI-Extensions)                             |
+| **pgcrypto**       | 9     | Encryption, hashing, UUIDs     | [Vector & AI Extensions](Vector-and-AI-Extensions)                             |
+| **PostGIS**        | 15    | Geospatial operations          | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions)             |
+| **ltree**          | 8     | Hierarchical tree data         | [Spatial & Hierarchy Extensions](Spatial-and-Hierarchy-Extensions)             |
+| **pg_cron**        | 8     | Job scheduling                 | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **pg_partman**     | 10    | Automated partition management | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **pg_stat_kcache** | 7     | OS-level CPU/memory/IO stats   | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
+| **citext**         | 6     | Case-insensitive text          | [Scheduling & Partitioning Extensions](Scheduling-and-Partitioning-Extensions) |
 
 ---
 

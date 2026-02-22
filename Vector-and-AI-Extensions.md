@@ -1,10 +1,10 @@
 # Vector and AI Extensions
 
-postgres-mcp provides comprehensive support for AI/ML workloads through **pgvector** (17 tools) and **pgcrypto** (10 tools).
+postgres-mcp provides comprehensive support for AI/ML workloads through **pgvector** (16 tools) and **pgcrypto** (9 tools).
 
 ---
 
-## pgvector (17 Tools)
+## pgvector (16 Tools)
 
 pgvector enables vector similarity search for AI/ML applications including semantic search, recommendation systems, and RAG (Retrieval Augmented Generation).
 
@@ -34,7 +34,6 @@ CREATE EXTENSION IF NOT EXISTS vector;
 | `pg_vector_dimension_reduce` | Reduce vector dimensions                       |
 | `pg_vector_embed`            | Generate text embeddings (demo)                |
 | `pg_vector_validate`         | Validate vector dimensions                     |
-| `pg_execute_code`            | Code Mode (sandboxed execution)                |
 
 ### Index Types
 
@@ -79,7 +78,7 @@ LIMIT 10;
 
 ---
 
-## pgcrypto (10 Tools)
+## pgcrypto (9 Tools)
 
 pgcrypto provides cryptographic functions for hashing, encryption, and UUID generation.
 
@@ -102,7 +101,6 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 | `pg_pgcrypto_gen_random_bytes` | Generate random bytes                         |
 | `pg_pgcrypto_gen_salt`         | Generate salt for password hashing            |
 | `pg_pgcrypto_crypt`            | Password hashing with bcrypt/scrypt           |
-| `pg_execute_code`              | Code Mode (sandboxed execution)               |
 
 ### Example: Password Hashing
 
