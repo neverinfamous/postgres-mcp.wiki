@@ -52,7 +52,7 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 | `pg.core`         | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc. | `pg.core.readQuery({sql: "SELECT..."})`          |
 | `pg.jsonb`        | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                   | `pg.jsonb.extract({table, column, path})`        |
 | `pg.text`         | `search`, `fuzzy`, `headline`, `rank`, etc.                                                  | `pg.text.search({table, columns, query})`        |
-| `pg.transactions` | `begin`, `commit`, `rollback`, `savepoint`, `execute`                                        | `pg.transactions.execute({statements})`          |
+| `pg.transactions` | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`               | `pg.transactions.execute({statements})`          |
 | `pg.performance`  | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                      | `pg.performance.explain({sql})`                  |
 | `pg.admin`        | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                        | `pg.admin.analyze({table})`                      |
 | `pg.monitoring`   | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                        | `pg.monitoring.databaseSize()`                   |
