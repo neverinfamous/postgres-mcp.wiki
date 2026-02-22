@@ -4,6 +4,38 @@ Common issues and solutions when using postgres-mcp.
 
 ---
 
+## Understanding Error Responses
+
+Every postgres-mcp tool returns a structured response — never a raw exception. This makes errors deterministic and parseable for both humans and AI agents.
+
+### Success Response
+
+```json
+{
+  "success": true,
+  "data": "..."
+}
+```
+
+### Error Response
+
+```json
+{
+  "success": false,
+  "error": "Table 'public.nonexistent' not found",
+  "suggestion": "Check table name spelling or run pg_list_tables"
+}
+```
+
+### What This Means
+
+- **No raw exceptions** — You will never see an unstructured MCP error from a tool call
+- **No silent failures** — Empty results for nonexistent objects return explicit errors instead of `{count: 0}`
+- **Actionable context** — Error messages include the object name, schema, and often a `suggestion` field
+- **Consistent contract** — The same `{success, error}` shape across all 206 tools
+
+---
+
 ## Connection Issues
 
 ### Cannot Connect to PostgreSQL

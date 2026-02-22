@@ -23,9 +23,9 @@ postgres-mcp supports 8 PostgreSQL extensions, providing 80 specialized tools fo
 
 postgres-mcp automatically detects installed extensions. Tools for missing extensions will:
 
-1. **Return informative errors** - Clear message about missing extension
-2. **Suggest installation** - Guidance on how to install the extension
-3. **Not crash** - Graceful degradation without breaking the server
+1. **Return structured errors** — `{success: false, error: "...", suggestion: "..."}` with clear context
+2. **Suggest installation** — Actionable guidance on how to install the extension
+3. **Never throw exceptions** — Graceful degradation; agents always receive a parseable response
 
 ---
 
