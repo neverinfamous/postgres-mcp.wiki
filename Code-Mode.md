@@ -1,18 +1,24 @@
 # Code Mode
 
-Code Mode (`pg_execute_code`) enables 70-90% token reduction by executing JavaScript code in a sandboxed environment with direct database access.
+Code Mode (`pg_execute_code`) dramatically reduces token usage (70–90%) and is included by default in all presets.
+
+Code executes in a **sandboxed VM context** with multiple layers of security. All `pg.*` API calls execute against the database within the sandbox, providing:
+
+- **Static code validation** — blocked patterns include `require()`, `process`, `eval()`, and filesystem access
+- **Rate limiting** — 60 executions per minute per client
+- **Hard timeouts** — configurable execution limit (default 30s)
+- **Full API access** — all 20 tool groups are available via `pg.*` (e.g., `pg.core.readQuery()`, `pg.jsonb.extract()`)
+- **Requires `admin` OAuth scope** — execution is logged for audit
 
 ---
 
-## Overview
+## When to Use
 
-Instead of making multiple individual tool calls, Code Mode lets you write a single JavaScript snippet that:
-
-- Executes multiple queries in sequence
-- Processes and transforms results
-- Returns structured output
-
-This dramatically reduces token usage in multi-step database operations.
+Prefer Code Mode when a task requires:
+- **3+ sequential tool calls** — batch them into one execution
+- **Conditional branching** — make decisions based on query results
+- **Data transformation** — process and aggregate across multiple tables
+- **Complex orchestrations** — loops, error handling, and multi-step workflows
 
 ---
 
@@ -141,6 +147,65 @@ Code Mode enforces strict security:
 
 ---
 
+## Token Savings
+
+Code Mode replaces multiple sequential tool calls with a single execution:
+
+| Approach | Tool Calls | Typical Tokens |
+|----------|-----------|----------------|
+| Individual tools | 5-10+ calls | ~5,000-15,000 |
+| Code Mode | 1 call | ~500-1,500 |
+
+> [!TIP]
+> **Maximize Token Savings:** Instruct your AI agent to prefer Code Mode over individual tool calls:
+>
+> _"When using postgres-mcp, prefer `pg_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_
+>
+> For maximum savings, use `--tool-filter codemode` to run with Code Mode as your only tool. See the section below for configuration.
+
+> [!NOTE]
+> **AntiGravity Users:** Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, manually provide the contents of [`ServerInstructions.ts`](https://github.com/neverinfamous/postgresql-mcp/blob/master/src/constants/ServerInstructions.ts) to the agent in your prompt or user rules.
+
+---
+
+## Included by Default
+
+Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-power`, and every other shortcut.
+
+---
+
+## ⚡ Code Mode Only (Maximum Token Savings)
+
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 206 tools' worth of capability through the `pg.*` API:
+
+```json
+{
+  "mcpServers": {
+    "postgres-mcp": {
+      "command": "node",
+      "args": [
+        "/path/to/postgres-mcp/dist/cli.js",
+        "--transport",
+        "stdio",
+        "--tool-filter",
+        "codemode"
+      ],
+      "env": {
+        "POSTGRES_HOST": "localhost",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_USER": "your_user",
+        "POSTGRES_PASSWORD": "your_password",
+        "POSTGRES_DATABASE": "your_database"
+      }
+    }
+  }
+}
+```
+
+This exposes just `pg_execute_code`. The agent writes JavaScript against the typed `pg.*` SDK — composing queries, chaining operations across all 20 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
+
+---
+
 ## Disabling Code Mode
 
 If you don't have admin access or prefer individual tool calls:
@@ -193,17 +258,8 @@ return {
 
 ---
 
-## Maximizing Token Efficiency
+## See Also
 
-Code Mode is included in all presets by default, but your AI agent may not always choose it over individual tool calls. For maximum token savings, add a rule like this to your agent's prompt or system configuration:
-
-> _"When using postgres-mcp, prefer `pg_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_
-
-This ensures the agent batches multiple operations into a single `pg_execute_code` call — reducing token usage by 70-90% compared to making many individual tool calls.
-
----
-
-## Related
-
-- **[Tool-Filtering](Tool-Filtering)** - Configure tool presets
-- **[OAuth-and-Security](OAuth-and-Security)** - Admin scope requirements
+- **[Tool-Filtering](Tool-Filtering)** — Presets and custom tool filtering
+- **[OAuth-and-Security](OAuth-and-Security)** — Admin scope requirements
+- **[Quick-Start](Quick-Start)** — Installation and first steps

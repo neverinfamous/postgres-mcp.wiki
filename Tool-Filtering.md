@@ -26,7 +26,7 @@ The `--tool-filter` argument accepts **shortcuts**, **groups**, or **tool names*
 
 ## Shortcuts (Predefined Bundles)
 
-All shortcuts include **Code Mode** (`pg_execute_code`) by default.
+All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also run with **only Code Mode** via `--tool-filter codemode` — see [Code-Mode](Code-Mode) for details.
 
 | Shortcut       | Tools  | Use Case                 | Includes                                               |
 | -------------- | ------ | ------------------------ | ------------------------------------------------------ |
@@ -45,6 +45,7 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default.
 | `ext-geo`      | 24     | Extension: Spatial       | PostGIS, ltree                                         |
 | `ext-schedule` | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
 | `ext-perf`     | 28     | Extension: Perf/Analysis | pg_stat_kcache, performance                            |
+| `codemode`     | 1      | Code Mode Only           | codemode (single tool, full API access)                |
 
 ---
 

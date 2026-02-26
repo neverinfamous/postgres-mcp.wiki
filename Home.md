@@ -98,6 +98,9 @@ AI IDEs have tool limits. Use presets to stay within bounds:
 
 # Geospatial workloads (43 tools)
 --tool-filter geo
+
+# Maximum token savings: Code Mode only (1 tool)
+--tool-filter codemode
 ```
 
 See **[Tool-Filtering](Tool-Filtering)** for all 15 presets and customization options.
