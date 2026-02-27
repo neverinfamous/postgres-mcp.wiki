@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 206 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 212 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
@@ -32,11 +32,11 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 | -------------- | ------ | ------------------------ | ------------------------------------------------------ |
 | `starter`      | **59** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
 | `essential`    | 47     | Minimal footprint        | Core, transactions, JSONB                              |
-| `dev-power`    | 54     | Power Developer          | Core, transactions, schema, stats, partitioning        |
+| `dev-power`    | 60     | Power Developer          | Core, transactions, schema, stats, partitioning, introspection |
 | `ai-data`      | 60     | AI Data Analyst          | Core, JSONB, text, transactions                        |
 | `ai-vector`    | 50     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
 | `dba-monitor`  | 59     | DBA Monitoring           | Core, monitoring, performance, transactions            |
-| `dba-manage`   | 58     | DBA Management           | Core, admin, backup, partitioning, schema              |
+| `dba-manage`   | 64     | DBA Management           | Core, admin, backup, partitioning, schema, introspection |
 | `dba-stats`    | 57     | DBA Stats/Security       | Core, admin, monitoring, transactions, stats           |
 | `geo`          | 43     | Geospatial Workloads     | Core, PostGIS, transactions                            |
 | `base-core`    | 59     | Base Building Block      | Core, JSONB, transactions, schema                      |
@@ -49,32 +49,33 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 
 ---
 
-## Tool Groups (20 Available)
+## Tool Groups (21 Available)
 
 All groups include Code Mode by default.
 
-| Group          | Tools | Description                                                 |
-| -------------- | ----- | ----------------------------------------------------------- |
-| `core`         | 21    | Read/write queries, tables, indexes, convenience/drop tools |
-| `transactions` | 8     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
-| `jsonb`        | 20    | JSONB manipulation and queries                              |
-| `text`         | 14    | Full-text search, fuzzy matching                            |
-| `performance`  | 21    | EXPLAIN, query analysis, optimization                       |
-| `admin`        | 11    | VACUUM, ANALYZE, REINDEX                                    |
-| `monitoring`   | 12    | Database sizes, connections, status                         |
-| `backup`       | 10    | pg_dump, COPY, restore                                      |
-| `schema`       | 13    | Schemas, views, sequences, functions, triggers              |
-| `partitioning` | 7     | Native partition management                                 |
-| `stats`        | 9     | Statistical analysis                                        |
-| `vector`       | 17    | pgvector (AI/ML similarity search)                          |
-| `postgis`      | 16    | PostGIS (geospatial)                                        |
-| `cron`         | 9     | pg_cron (job scheduling)                                    |
-| `partman`      | 11    | pg_partman (auto-partitioning)                              |
-| `kcache`       | 8     | pg_stat_kcache (OS-level stats)                             |
-| `citext`       | 7     | citext (case-insensitive text)                              |
-| `ltree`        | 9     | ltree (hierarchical data)                                   |
-| `pgcrypto`     | 10    | pgcrypto (encryption, UUIDs)                                |
-| `codemode`     | 1     | Code Mode (sandboxed code execution)                        |
+| Group            | Tools | Description                                                 |
+| ---------------- | ----- | ----------------------------------------------------------- |
+| `core`           | 21    | Read/write queries, tables, indexes, convenience/drop tools |
+| `transactions`   | 8     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
+| `jsonb`          | 20    | JSONB manipulation and queries                              |
+| `text`           | 14    | Full-text search, fuzzy matching                            |
+| `performance`    | 21    | EXPLAIN, query analysis, optimization                       |
+| `admin`          | 11    | VACUUM, ANALYZE, REINDEX                                    |
+| `monitoring`     | 12    | Database sizes, connections, status                         |
+| `backup`         | 10    | pg_dump, COPY, restore                                      |
+| `schema`         | 13    | Schemas, views, sequences, functions, triggers              |
+| `introspection`  | 7     | Dependency graphs, cascade simulation, migration risks      |
+| `partitioning`   | 7     | Native partition management                                 |
+| `stats`          | 9     | Statistical analysis                                        |
+| `vector`         | 17    | pgvector (AI/ML similarity search)                          |
+| `postgis`        | 16    | PostGIS (geospatial)                                        |
+| `cron`           | 9     | pg_cron (job scheduling)                                    |
+| `partman`        | 11    | pg_partman (auto-partitioning)                              |
+| `kcache`         | 8     | pg_stat_kcache (OS-level stats)                             |
+| `citext`         | 7     | citext (case-insensitive text)                              |
+| `ltree`          | 9     | ltree (hierarchical data)                                   |
+| `pgcrypto`       | 10    | pgcrypto (encryption, UUIDs)                                |
+| `codemode`       | 1     | Code Mode (sandboxed code execution)                        |
 
 ---
 
