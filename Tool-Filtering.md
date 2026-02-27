@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 212 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 217 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
