@@ -1,6 +1,6 @@
 # Code Mode
 
-**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 217 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
+**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 227 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **sandboxed VM context** with multiple layers of security. All `pg.*` API calls execute against the database within the sandbox, providing:
 
@@ -15,6 +15,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 ## When to Use
 
 Prefer Code Mode when a task requires:
+
 - **3+ sequential tool calls** — batch them into one execution
 - **Conditional branching** — make decisions based on query results
 - **Data transformation** — process and aggregate across multiple tables
@@ -53,28 +54,28 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 
 ### API Groups
 
-| Group             | Methods                                                                                      | Example                                          |
-| ----------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `pg.core`         | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc. | `pg.core.readQuery({sql: "SELECT..."})`          |
-| `pg.jsonb`        | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                   | `pg.jsonb.extract({table, column, path})`        |
-| `pg.text`         | `search`, `fuzzy`, `headline`, `rank`, etc.                                                  | `pg.text.search({table, columns, query})`        |
-| `pg.transactions` | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`               | `pg.transactions.execute({statements})`          |
-| `pg.performance`  | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                      | `pg.performance.explain({sql})`                  |
-| `pg.admin`        | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                        | `pg.admin.analyze({table})`                      |
-| `pg.monitoring`   | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                        | `pg.monitoring.databaseSize()`                   |
-| `pg.backup`       | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                  | `pg.backup.copyExport({table})`                  |
-| `pg.schema`         | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                            | `pg.schema.listViews()`                          |
-| `pg.introspection`  | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, etc.             | `pg.introspection.dependencyGraph({schema})`     |
-| `pg.stats`          | `descriptive`, `percentiles`, `correlation`, `timeSeries`, etc.                              | `pg.stats.descriptive({table, column})`          |
-| `pg.partitioning` | `createPartition`, `listPartitions`, etc.                                                    | `pg.partitioning.listPartitions({table})`        |
-| `pg.vector`       | `search`, `createIndex`, `embed`, `distance`, etc.                                           | `pg.vector.search({table, column, vector})`      |
-| `pg.postgis`      | `distance`, `buffer`, `pointInPolygon`, etc.                                                 | `pg.postgis.distance({table, column, lat, lng})` |
-| `pg.cron`         | `schedule`, `unschedule`, `listJobs`, etc.                                                   | `pg.cron.listJobs()`                             |
-| `pg.partman`      | `createParent`, `runMaintenance`, etc.                                                       | `pg.partman.showConfig()`                        |
-| `pg.kcache`       | `queryStats`, `reset`, `topCpu`, `topIo`, etc.                                               | `pg.kcache.queryStats()`                         |
-| `pg.citext`       | `convertColumn`, `listColumns`, `analyzeCandidates`, etc.                                    | `pg.citext.analyzeCandidates()`                  |
-| `pg.ltree`        | `query`, `subpath`, `lca`, `match`, etc.                                                     | `pg.ltree.query({table, column, path})`          |
-| `pg.pgcrypto`     | `hash`, `encrypt`, `decrypt`, `genRandomUuid`, etc.                                          | `pg.pgcrypto.hash({data, algorithm})`            |
+| Group              | Methods                                                                                      | Example                                          |
+| ------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `pg.core`          | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc. | `pg.core.readQuery({sql: "SELECT..."})`          |
+| `pg.jsonb`         | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                   | `pg.jsonb.extract({table, column, path})`        |
+| `pg.text`          | `search`, `fuzzy`, `headline`, `rank`, etc.                                                  | `pg.text.search({table, columns, query})`        |
+| `pg.transactions`  | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`               | `pg.transactions.execute({statements})`          |
+| `pg.performance`   | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                      | `pg.performance.explain({sql})`                  |
+| `pg.admin`         | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                        | `pg.admin.analyze({table})`                      |
+| `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                        | `pg.monitoring.databaseSize()`                   |
+| `pg.backup`        | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                  | `pg.backup.copyExport({table})`                  |
+| `pg.schema`        | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                            | `pg.schema.listViews()`                          |
+| `pg.introspection` | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, etc.             | `pg.introspection.dependencyGraph({schema})`     |
+| `pg.stats`         | `descriptive`, `percentiles`, `correlation`, `timeSeries`, etc.                              | `pg.stats.descriptive({table, column})`          |
+| `pg.partitioning`  | `createPartition`, `listPartitions`, etc.                                                    | `pg.partitioning.listPartitions({table})`        |
+| `pg.vector`        | `search`, `createIndex`, `embed`, `distance`, etc.                                           | `pg.vector.search({table, column, vector})`      |
+| `pg.postgis`       | `distance`, `buffer`, `pointInPolygon`, etc.                                                 | `pg.postgis.distance({table, column, lat, lng})` |
+| `pg.cron`          | `schedule`, `unschedule`, `listJobs`, etc.                                                   | `pg.cron.listJobs()`                             |
+| `pg.partman`       | `createParent`, `runMaintenance`, etc.                                                       | `pg.partman.showConfig()`                        |
+| `pg.kcache`        | `queryStats`, `reset`, `topCpu`, `topIo`, etc.                                               | `pg.kcache.queryStats()`                         |
+| `pg.citext`        | `convertColumn`, `listColumns`, `analyzeCandidates`, etc.                                    | `pg.citext.analyzeCandidates()`                  |
+| `pg.ltree`         | `query`, `subpath`, `lca`, `match`, etc.                                                     | `pg.ltree.query({table, column, path})`          |
+| `pg.pgcrypto`      | `hash`, `encrypt`, `decrypt`, `genRandomUuid`, etc.                                          | `pg.pgcrypto.hash({data, algorithm})`            |
 
 ### Naming Convention
 
@@ -152,10 +153,10 @@ Code Mode enforces strict security:
 
 Code Mode replaces multiple sequential tool calls with a single execution:
 
-| Approach | Tool Calls | Typical Tokens |
-|----------|-----------|----------------|
-| Individual tools | 5-10+ calls | ~5,000-15,000 |
-| Code Mode | 1 call | ~500-1,500 |
+| Approach         | Tool Calls  | Typical Tokens |
+| ---------------- | ----------- | -------------- |
+| Individual tools | 5-10+ calls | ~5,000-15,000  |
+| Code Mode        | 1 call      | ~500-1,500     |
 
 > [!TIP]
 > **Maximize Token Savings:** Instruct your AI agent to prefer Code Mode over individual tool calls:
@@ -171,13 +172,13 @@ Code Mode replaces multiple sequential tool calls with a single execution:
 
 ## Included by Default
 
-Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-power`, and every other shortcut.
+Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-schema`, and every other shortcut.
 
 ---
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 217 tools' worth of capability through the `pg.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 227 tools' worth of capability through the `pg.*` API:
 
 ```json
 {

@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 217 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 227 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
@@ -28,24 +28,25 @@ The `--tool-filter` argument accepts **shortcuts**, **groups**, or **tool names*
 
 All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also run with **only Code Mode** via `--tool-filter codemode` — see [Code-Mode](Code-Mode) for details.
 
-| Shortcut       | Tools  | Use Case                 | Includes                                               |
-| -------------- | ------ | ------------------------ | ------------------------------------------------------ |
-| `starter`      | **59** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
-| `essential`    | 47     | Minimal footprint        | Core, transactions, JSONB                              |
-| `dev-power`    | 60     | Power Developer          | Core, transactions, schema, stats, partitioning, introspection |
-| `ai-data`      | 60     | AI Data Analyst          | Core, JSONB, text, transactions                        |
-| `ai-vector`    | 50     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
-| `dba-monitor`  | 59     | DBA Monitoring           | Core, monitoring, performance, transactions            |
-| `dba-manage`   | 64     | DBA Management           | Core, admin, backup, partitioning, schema, introspection |
-| `dba-stats`    | 57     | DBA Stats/Security       | Core, admin, monitoring, transactions, stats           |
-| `geo`          | 43     | Geospatial Workloads     | Core, PostGIS, transactions                            |
-| `base-core`    | 59     | Base Building Block      | Core, JSONB, transactions, schema                      |
-| `base-ops`     | 51     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
-| `ext-ai`       | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
-| `ext-geo`      | 24     | Extension: Spatial       | PostGIS, ltree                                         |
-| `ext-schedule` | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
-| `ext-perf`     | 28     | Extension: Perf/Analysis | pg_stat_kcache, performance                            |
-| `codemode`     | 1      | Code Mode Only           | codemode (single tool, full API access)                |
+| Shortcut        | Tools  | Use Case                 | Includes                                               |
+| --------------- | ------ | ------------------------ | ------------------------------------------------------ |
+| `starter`       | **59** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
+| `essential`     | 47     | Minimal footprint        | Core, transactions, JSONB                              |
+| `dev-schema`    | 52     | Dev Schema & Migrations  | Core, transactions, schema, introspection              |
+| `dev-analytics` | 42     | Dev Analytics            | Core, transactions, stats, partitioning                |
+| `ai-data`       | 60     | AI Data Analyst          | Core, JSONB, text, transactions                        |
+| `ai-vector`     | 50     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
+| `dba-monitor`   | 59     | DBA Monitoring           | Core, monitoring, performance, transactions            |
+| `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection                            |
+| `dba-infra`     | 46     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
+| `dba-stats`     | 57     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
+| `geo`           | 43     | Geospatial Workloads     | Core, PostGIS, transactions                            |
+| `base-ops`      | 51     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
+| `ext-ai`        | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
+| `ext-geo`       | 24     | Extension: Spatial       | PostGIS, ltree                                         |
+| `ext-schedule`  | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
+| `ext-perf`      | 28     | Extension: Perf/Analysis | pg_stat_kcache, performance                            |
+| `codemode`      | 1      | Code Mode Only           | codemode (single tool, full API access)                |
 
 ---
 
@@ -53,29 +54,29 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 
 All groups include Code Mode by default.
 
-| Group            | Tools | Description                                                 |
-| ---------------- | ----- | ----------------------------------------------------------- |
-| `core`           | 21    | Read/write queries, tables, indexes, convenience/drop tools |
-| `transactions`   | 8     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
-| `jsonb`          | 20    | JSONB manipulation and queries                              |
-| `text`           | 14    | Full-text search, fuzzy matching                            |
-| `performance`    | 21    | EXPLAIN, query analysis, optimization                       |
-| `admin`          | 11    | VACUUM, ANALYZE, REINDEX                                    |
-| `monitoring`     | 12    | Database sizes, connections, status                         |
-| `backup`         | 10    | pg_dump, COPY, restore                                      |
-| `schema`         | 13    | Schemas, views, sequences, functions, triggers              |
-| `introspection`  | 7     | Dependency graphs, cascade simulation, migration risks      |
-| `partitioning`   | 7     | Native partition management                                 |
-| `stats`          | 9     | Statistical analysis                                        |
-| `vector`         | 17    | pgvector (AI/ML similarity search)                          |
-| `postgis`        | 16    | PostGIS (geospatial)                                        |
-| `cron`           | 9     | pg_cron (job scheduling)                                    |
-| `partman`        | 11    | pg_partman (auto-partitioning)                              |
-| `kcache`         | 8     | pg_stat_kcache (OS-level stats)                             |
-| `citext`         | 7     | citext (case-insensitive text)                              |
-| `ltree`          | 9     | ltree (hierarchical data)                                   |
-| `pgcrypto`       | 10    | pgcrypto (encryption, UUIDs)                                |
-| `codemode`       | 1     | Code Mode (sandboxed code execution)                        |
+| Group           | Tools | Description                                                 |
+| --------------- | ----- | ----------------------------------------------------------- |
+| `core`          | 21    | Read/write queries, tables, indexes, convenience/drop tools |
+| `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
+| `jsonb`         | 20    | JSONB manipulation and queries                              |
+| `text`          | 14    | Full-text search, fuzzy matching                            |
+| `performance`   | 21    | EXPLAIN, query analysis, optimization                       |
+| `admin`         | 11    | VACUUM, ANALYZE, REINDEX                                    |
+| `monitoring`    | 12    | Database sizes, connections, status                         |
+| `backup`        | 10    | pg_dump, COPY, restore                                      |
+| `schema`        | 13    | Schemas, views, sequences, functions, triggers              |
+| `introspection` | 13    | Dependency graphs, cascade simulation, migration tracking   |
+| `partitioning`  | 7     | Native partition management                                 |
+| `stats`         | 9     | Statistical analysis                                        |
+| `vector`        | 17    | pgvector (AI/ML similarity search)                          |
+| `postgis`       | 16    | PostGIS (geospatial)                                        |
+| `cron`          | 9     | pg_cron (job scheduling)                                    |
+| `partman`       | 11    | pg_partman (auto-partitioning)                              |
+| `kcache`        | 8     | pg_stat_kcache (OS-level stats)                             |
+| `citext`        | 7     | citext (case-insensitive text)                              |
+| `ltree`         | 9     | ltree (hierarchical data)                                   |
+| `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                |
+| `codemode`      | 1     | Code Mode (sandboxed code execution)                        |
 
 ---
 
