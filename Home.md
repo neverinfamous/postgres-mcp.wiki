@@ -1,6 +1,6 @@
 # PostgreSQL MCP Server Wiki
 
-_Last Updated: February 22, 2026 - Production/Stable v1.2.0_
+_Last Updated: February 28, 2026 - Production/Stable v1.2.0_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgresql-mcp)
 ![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgresql-mcp)
@@ -18,7 +18,7 @@ _Last Updated: February 22, 2026 - Production/Stable v1.2.0_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features deterministic error handling, connection pooling, HTTP/SSE transport, OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**217 specialized tools** · **20 resources** · **19 AI-powered prompts**
+**218 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
 ---
 
@@ -52,13 +52,13 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 | Category        | Count | Highlights                                          |
 | --------------- | ----- | --------------------------------------------------- |
-| **Tools**       | 217   | Full SQL, JSONB, transactions, performance analysis |
+| **Tools**       | 218   | Full SQL, JSONB, transactions, performance analysis |
 | **Resources**   | 20    | Real-time database state snapshots                  |
 | **Prompts**     | 19    | Guided workflows for complex DBA tasks              |
 | **Extensions**  | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more    |
 | **Error Model** | —     | Structured `{success, error}` on every tool         |
 
-### Tool Groups (20)
+### Tool Groups (21)
 
 | Group          | Tools | Description                           |
 | -------------- | ----- | ------------------------------------- |
