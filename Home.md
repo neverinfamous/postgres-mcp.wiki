@@ -107,6 +107,28 @@ See **[Tool-Filtering](Tool-Filtering)** for all 15 presets and customization op
 
 ---
 
+## 🛠️ Development
+
+After cloning the repository:
+
+```bash
+npm install                        # Install dependencies
+npm run lint && npm run typecheck  # Run checks
+npm run bench                      # Run performance benchmarks
+npm test                           # Run full test suite (3000+ tests)
+```
+
+### Benchmarks
+
+The project includes a performance benchmark suite (9 files, 75+ scenarios) powered by [Vitest Bench](https://vitest.dev/guide/features.html#benchmarking). Benchmarks cover schema parsing, handler dispatch, identifier sanitization, auth middleware, connection pooling, Code Mode, logging, and more.
+
+```bash
+npm run bench            # Standard output
+npm run bench:verbose    # Detailed table output
+```
+
+---
+
 ## 📚 Additional Resources
 
 - **[GitHub Repository](https://github.com/neverinfamous/postgresql-mcp)** - Source code & issues
