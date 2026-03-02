@@ -117,8 +117,6 @@ Invoke `pg_database_health_check` to:
 | -------------- | ------------------------------------------------------ |
 | `starter`      | Query, schema, quick-\*, migration, extension-setup    |
 | `dba-monitor`  | All + performance-analysis, health-check, index-tuning |
-| `dba-schema`   | All + backup-strategy                                  |
-| `dba-infra`    | All + backup-strategy                                  |
 | `ai-vector`    | All + setup-pgvector                                   |
 | `geo`          | All + setup-postgis                                    |
 | `ext-schedule` | All + setup-pgcron, setup-partman                      |
