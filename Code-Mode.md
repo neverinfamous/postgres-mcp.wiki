@@ -54,28 +54,28 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 
 ### API Groups
 
-| Group              | Methods                                                                                      | Example                                          |
-| ------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `pg.core`          | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc. | `pg.core.readQuery({sql: "SELECT..."})`          |
-| `pg.jsonb`         | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                   | `pg.jsonb.extract({table, column, path})`        |
-| `pg.text`          | `search`, `fuzzy`, `headline`, `rank`, etc.                                                  | `pg.text.search({table, columns, query})`        |
-| `pg.transactions`  | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`               | `pg.transactions.execute({statements})`          |
-| `pg.performance`   | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                      | `pg.performance.explain({sql})`                  |
-| `pg.admin`         | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                        | `pg.admin.analyze({table})`                      |
-| `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                        | `pg.monitoring.databaseSize()`                   |
-| `pg.backup`        | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                  | `pg.backup.copyExport({table})`                  |
-| `pg.schema`        | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                            | `pg.schema.listViews()`                          |
-| `pg.introspection` | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, etc.             | `pg.introspection.dependencyGraph({schema})`     |
-| `pg.stats`         | `descriptive`, `percentiles`, `correlation`, `timeSeries`, etc.                              | `pg.stats.descriptive({table, column})`          |
-| `pg.partitioning`  | `createPartition`, `listPartitions`, etc.                                                    | `pg.partitioning.listPartitions({table})`        |
-| `pg.vector`        | `search`, `createIndex`, `embed`, `distance`, etc.                                           | `pg.vector.search({table, column, vector})`      |
-| `pg.postgis`       | `distance`, `buffer`, `pointInPolygon`, etc.                                                 | `pg.postgis.distance({table, column, lat, lng})` |
-| `pg.cron`          | `schedule`, `unschedule`, `listJobs`, etc.                                                   | `pg.cron.listJobs()`                             |
-| `pg.partman`       | `createParent`, `runMaintenance`, etc.                                                       | `pg.partman.showConfig()`                        |
-| `pg.kcache`        | `queryStats`, `reset`, `topCpu`, `topIo`, etc.                                               | `pg.kcache.queryStats()`                         |
-| `pg.citext`        | `convertColumn`, `listColumns`, `analyzeCandidates`, etc.                                    | `pg.citext.analyzeCandidates()`                  |
-| `pg.ltree`         | `query`, `subpath`, `lca`, `match`, etc.                                                     | `pg.ltree.query({table, column, path})`          |
-| `pg.pgcrypto`      | `hash`, `encrypt`, `decrypt`, `genRandomUuid`, etc.                                          | `pg.pgcrypto.hash({data, algorithm})`            |
+| Group              | Methods                                                                                                                                | Example                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `pg.core`          | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc.                                           | `pg.core.readQuery({sql: "SELECT..."})`          |
+| `pg.jsonb`         | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                                                             | `pg.jsonb.extract({table, column, path})`        |
+| `pg.text`          | `search`, `fuzzy`, `headline`, `rank`, etc.                                                                                            | `pg.text.search({table, columns, query})`        |
+| `pg.transactions`  | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`                                                         | `pg.transactions.execute({statements})`          |
+| `pg.performance`   | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                                                                | `pg.performance.explain({sql})`                  |
+| `pg.admin`         | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                                                                  | `pg.admin.analyze({table})`                      |
+| `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                                                                  | `pg.monitoring.databaseSize()`                   |
+| `pg.backup`        | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                                                            | `pg.backup.copyExport({table})`                  |
+| `pg.schema`        | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                                                                      | `pg.schema.listViews()`                          |
+| `pg.introspection` | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, `migrationInit`, `migrationRecord`, `migrationApply`, etc. | `pg.introspection.dependencyGraph({schema})`     |
+| `pg.stats`         | `descriptive`, `percentiles`, `correlation`, `timeSeries`, etc.                                                                        | `pg.stats.descriptive({table, column})`          |
+| `pg.partitioning`  | `createPartition`, `listPartitions`, etc.                                                                                              | `pg.partitioning.listPartitions({table})`        |
+| `pg.vector`        | `search`, `createIndex`, `embed`, `distance`, etc.                                                                                     | `pg.vector.search({table, column, vector})`      |
+| `pg.postgis`       | `distance`, `buffer`, `pointInPolygon`, etc.                                                                                           | `pg.postgis.distance({table, column, lat, lng})` |
+| `pg.cron`          | `schedule`, `unschedule`, `listJobs`, etc.                                                                                             | `pg.cron.listJobs()`                             |
+| `pg.partman`       | `createParent`, `runMaintenance`, etc.                                                                                                 | `pg.partman.showConfig()`                        |
+| `pg.kcache`        | `queryStats`, `reset`, `topCpu`, `topIo`, etc.                                                                                         | `pg.kcache.queryStats()`                         |
+| `pg.citext`        | `convertColumn`, `listColumns`, `analyzeCandidates`, etc.                                                                              | `pg.citext.analyzeCandidates()`                  |
+| `pg.ltree`         | `query`, `subpath`, `lca`, `match`, etc.                                                                                               | `pg.ltree.query({table, column, path})`          |
+| `pg.pgcrypto`      | `hash`, `encrypt`, `decrypt`, `genRandomUuid`, etc.                                                                                    | `pg.pgcrypto.hash({data, algorithm})`            |
 
 ### Naming Convention
 

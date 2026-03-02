@@ -16,7 +16,7 @@ _Last Updated: March 2, 2026 - Production/Stable_
 
 ## 🔍 Overview
 
-The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features deterministic error handling, connection pooling, HTTP/SSE transport, OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
+The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features schema introspection and migration tracking, deterministic error handling, connection pooling, HTTP/SSE transport, OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
 **227 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
@@ -50,13 +50,14 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ## ⭐ Key Capabilities
 
-| Category        | Count | Highlights                                          |
-| --------------- | ----- | --------------------------------------------------- |
-| **Tools**       | 227   | Full SQL, JSONB, transactions, performance analysis |
-| **Resources**   | 20    | Real-time database state snapshots                  |
-| **Prompts**     | 19    | Guided workflows for complex DBA tasks              |
-| **Extensions**  | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more    |
-| **Error Model** | —     | Structured `{success, error}` on every tool         |
+| Category          | Count | Highlights                                           |
+| ----------------- | ----- | ---------------------------------------------------- |
+| **Tools**         | 227   | Full SQL, JSONB, transactions, performance analysis  |
+| **Resources**     | 20    | Real-time database state snapshots                   |
+| **Prompts**       | 19    | Guided workflows for complex DBA tasks               |
+| **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
+| **Introspection** | 12    | Cascade simulation, DDL ordering, migration tracking |
+| **Error Model**   | —     | Structured `{success, error}` on every tool          |
 
 ### Tool Groups (21)
 
