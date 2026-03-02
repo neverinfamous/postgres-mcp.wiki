@@ -322,7 +322,7 @@ curl http://localhost:3000/health
 If you're still stuck:
 
 1. **Search the Wiki:** [AI-Powered Wiki Search](https://search.adamic.tech)
-2. **Check GitHub Issues:** [Open Issues](https://github.com/neverinfamous/postgresql-mcp/issues)
+2. **Check GitHub Issues:** [Open Issues](https://github.com/neverinfamous/postgres-mcp/issues)
 3. **File a Bug Report:** Include logs with `LOG_LEVEL=debug`
 
 ---

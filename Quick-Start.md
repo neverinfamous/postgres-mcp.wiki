@@ -17,7 +17,7 @@ Get postgres-mcp running in under 5 minutes.
 ### Option 1: From Source (Recommended for Development)
 
 ```bash
-git clone https://github.com/neverinfamous/postgresql-mcp.git
+git clone https://github.com/neverinfamous/postgres-mcp.git
 cd postgres-mcp
 npm install
 npm run build

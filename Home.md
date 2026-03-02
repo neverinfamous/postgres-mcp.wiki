@@ -2,8 +2,8 @@
 
 _Last Updated: February 28, 2026 - Production/Stable v1.2.0_
 
-[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgresql-mcp)
-![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgresql-mcp)
+[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgres-mcp)
+![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgres-mcp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/postgres-mcp)](https://hub.docker.com/r/writenotenow/postgres-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 ![Status](https://img.shields.io/badge/status-Production%2FStable-brightgreen)
@@ -131,7 +131,7 @@ npm run bench:verbose    # Detailed table output
 
 ## 📚 Additional Resources
 
-- **[GitHub Repository](https://github.com/neverinfamous/postgresql-mcp)** - Source code & issues
+- **[GitHub Repository](https://github.com/neverinfamous/postgres-mcp)** - Source code & issues
 - **[Docker Hub](https://hub.docker.com/r/writenotenow/postgres-mcp)** - Container images
 - **[npm Package](https://www.npmjs.com/package/@neverinfamous/postgres-mcp)** - Node.js distribution
 - **[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/postgres-mcp)** - Official listing

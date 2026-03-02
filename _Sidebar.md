@@ -37,7 +37,7 @@
 ### 🔗 External Links
 
 - [🔍 AI Wiki Search](https://search.adamic.tech)
-- [GitHub Repository](https://github.com/neverinfamous/postgresql-mcp)
+- [GitHub Repository](https://github.com/neverinfamous/postgres-mcp)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/postgres-mcp)
 - [npm Package](https://www.npmjs.com/package/@neverinfamous/postgres-mcp)
 - [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/postgres-mcp)
