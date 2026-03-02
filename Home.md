@@ -1,6 +1,6 @@
 # PostgreSQL MCP Server Wiki
 
-_Last Updated: February 28, 2026 - Production/Stable v1.2.0_
+_Last Updated: March 2, 2026 - Production/Stable_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/postgres--mcp-blue?logo=github)](https://github.com/neverinfamous/postgres-mcp)
 ![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/postgres-mcp)
@@ -18,7 +18,7 @@ _Last Updated: February 28, 2026 - Production/Stable v1.2.0_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features deterministic error handling, connection pooling, HTTP/SSE transport, OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**218 specialized tools** · **20 resources** · **19 AI-powered prompts**
+**227 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
 ---
 
@@ -27,7 +27,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 ### 🚀 Getting Started
 
 - **[Quick-Start](Quick-Start)** - Installation, configuration, and first queries
-- **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 15 presets
+- **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 16 presets
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
 
 ### 🔌 PostgreSQL Extensions
@@ -52,7 +52,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 | Category        | Count | Highlights                                          |
 | --------------- | ----- | --------------------------------------------------- |
-| **Tools**       | 218   | Full SQL, JSONB, transactions, performance analysis |
+| **Tools**       | 227   | Full SQL, JSONB, transactions, performance analysis |
 | **Resources**   | 20    | Real-time database state snapshots                  |
 | **Prompts**     | 19    | Guided workflows for complex DBA tasks              |
 | **Extensions**  | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more    |
@@ -60,28 +60,29 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ### Tool Groups (21)
 
-| Group          | Tools | Description                           |
-| -------------- | ----- | ------------------------------------- |
-| `core`         | 21    | Read/write queries, tables, indexes   |
-| `transactions` | 8     | BEGIN, COMMIT, ROLLBACK, savepoints   |
-| `jsonb`        | 20    | JSONB manipulation and queries        |
-| `text`         | 14    | Full-text search, fuzzy matching      |
-| `performance`  | 21    | EXPLAIN, query analysis, optimization |
-| `admin`        | 11    | VACUUM, ANALYZE, REINDEX              |
-| `monitoring`   | 12    | Database sizes, connections, status   |
-| `backup`       | 10    | pg_dump, COPY, restore                |
-| `schema`       | 13    | Schemas, views, sequences, functions  |
-| `partitioning` | 7     | Native partition management           |
-| `stats`        | 9     | Statistical analysis                  |
-| `vector`       | 17    | pgvector (AI/ML similarity search)    |
-| `postgis`      | 16    | PostGIS (geospatial)                  |
-| `cron`         | 9     | pg_cron (job scheduling)              |
-| `partman`      | 11    | pg_partman (auto-partitioning)        |
-| `kcache`       | 8     | pg_stat_kcache (OS-level stats)       |
-| `citext`       | 7     | citext (case-insensitive text)        |
-| `ltree`        | 9     | ltree (hierarchical data)             |
-| `pgcrypto`     | 10    | pgcrypto (encryption, UUIDs)          |
-| `codemode`     | 1     | Code Mode (sandboxed execution)       |
+| Group           | Tools | Description                           |
+| --------------- | ----- | ------------------------------------- |
+| `core`          | 21    | Read/write queries, tables, indexes   |
+| `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints   |
+| `jsonb`         | 20    | JSONB manipulation and queries        |
+| `text`          | 14    | Full-text search, fuzzy matching      |
+| `performance`   | 21    | EXPLAIN, query analysis, optimization |
+| `admin`         | 11    | VACUUM, ANALYZE, REINDEX              |
+| `monitoring`    | 12    | Database sizes, connections, status   |
+| `backup`        | 10    | pg_dump, COPY, restore                |
+| `schema`        | 13    | Schemas, views, sequences, functions  |
+| `introspection` | 13    | Dependency graphs, cascade simulation |
+| `partitioning`  | 7     | Native partition management           |
+| `stats`         | 9     | Statistical analysis                  |
+| `vector`        | 17    | pgvector (AI/ML similarity search)    |
+| `postgis`       | 16    | PostGIS (geospatial)                  |
+| `cron`          | 9     | pg_cron (job scheduling)              |
+| `partman`       | 11    | pg_partman (auto-partitioning)        |
+| `kcache`        | 8     | pg_stat_kcache (OS-level stats)       |
+| `citext`        | 7     | citext (case-insensitive text)        |
+| `ltree`         | 9     | ltree (hierarchical data)             |
+| `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)          |
+| `codemode`      | 1     | Code Mode (sandboxed execution)       |
 
 ---
 
@@ -103,7 +104,7 @@ AI IDEs have tool limits. Use presets to stay within bounds:
 --tool-filter codemode
 ```
 
-See **[Tool-Filtering](Tool-Filtering)** for all 15 presets and customization options.
+See **[Tool-Filtering](Tool-Filtering)** for all 16 presets and customization options.
 
 ---
 
