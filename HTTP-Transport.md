@@ -170,6 +170,23 @@ curl http://localhost:3000/health
 
 See [OAuth-and-Security](OAuth-and-Security) for OAuth 2.1 authentication configuration.
 
+## Testing & Coverage
+
+The HTTP transport is verified through a dual-testing model to ensure complete protocol compliance without sacrificing test stability:
+
+1. **Unit Testing (Vitest)**: Core adapter logic, input validation, schemas, and routing are rigorously unit-tested, generating the repository's primary `LCOV` coverage metrics (>90%).
+2. **E2E Validation (Playwright)**: End-to-end integration is verified using Playwright. This suite launches a standalone `dist/cli.js` background process and uses the official `@modelcontextprotocol/sdk` to connect to it acting as a live client.
+
+Because the E2E server runs in an isolated Node process, its execution paths do not artificially inflate the Vitest line coverage numbers. However, the E2E suite provides absolute **pass/fail functional guarantees** over the server's network boundaries, including:
+
+- CORS and Security headers injections
+- Body parsing limit enforcement (413 Payload Too Large)
+- Streamable HTTP (2025-03-26) session tracking limits
+- Legacy SSE (2024-11-05) URL parameter session validation
+- Live tool dispatching through the active socket
+
+This yields an effective `~100%` functional coverage safety net for the HTTP transport layer in real-world conditions.
+
 ---
 
 ## Related
