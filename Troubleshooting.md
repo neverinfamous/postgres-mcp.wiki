@@ -317,6 +317,77 @@ curl http://localhost:3000/health
 
 ---
 
+## HTTP Transport Issues
+
+### SSE Connection Not Initializing
+
+**Symptoms:**
+
+- Legacy SSE client connects but never receives tools
+- Python `mcp.client.sse` hangs after connecting
+
+**Solutions:**
+
+1. **Verify the server is running with HTTP transport:**
+
+   ```bash
+   node dist/cli.js --transport http --port 3000
+   ```
+
+2. **Use the correct endpoint:** Legacy SSE clients should connect to `/sse`, not `/mcp`:
+
+   ```python
+   # Correct
+   async with sse_client("http://localhost:3000/sse") as (read, write):
+
+   # Incorrect — /mcp uses Streamable HTTP protocol
+   async with sse_client("http://localhost:3000/mcp") as (read, write):
+   ```
+
+3. **Check health endpoint:** `curl http://localhost:3000/health`
+
+---
+
+### "Parse error: Invalid JSON" on Streamable HTTP
+
+**Symptoms:**
+
+- `POST /mcp` initialize works, but subsequent requests return 400
+- Response: `{"jsonrpc":"2.0","error":{"code":-32700,"message":"Parse error: Invalid JSON"}}`
+
+**Solutions:**
+
+1. **Include the session header** on all requests after initialize:
+
+   ```bash
+   -H "Mcp-Session-Id: <id-from-initialize-response>"
+   ```
+
+2. **Send valid JSON-RPC body** — even notifications need a proper body:
+
+   ```json
+   { "jsonrpc": "2.0", "method": "notifications/initialized" }
+   ```
+
+---
+
+### Session ID Not Found
+
+**Symptoms:**
+
+- 404 on `POST /messages?sessionId=...`
+- 400 on `POST /mcp` with `Mcp-Session-Id` header
+
+**Solutions:**
+
+1. **Session may have expired** — SSE sessions close when the client disconnects
+2. **Re-initialize** — Create a new session by connecting to `GET /sse` or `POST /mcp` without a session header
+3. **Check server logs** — Enable `LOG_LEVEL=debug` to see session lifecycle events
+
+See [HTTP-Transport](HTTP-Transport) for full endpoint documentation.
+
+---
+
 ## Getting Help
 
 If you're still stuck:
@@ -330,5 +401,6 @@ If you're still stuck:
 ## Related
 
 - **[Quick-Start](Quick-Start)** - Installation and configuration
+- **[HTTP-Transport](HTTP-Transport)** - HTTP/SSE endpoint details
 - **[OAuth-and-Security](OAuth-and-Security)** - Authentication setup
 - **[Tool-Filtering](Tool-Filtering)** - Reducing tool count

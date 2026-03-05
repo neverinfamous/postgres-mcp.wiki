@@ -6,7 +6,7 @@ postgres-mcp provides enterprise-grade security through OAuth 2.1 authentication
 
 ## OAuth 2.1 Authentication
 
-When using HTTP/SSE transport, OAuth 2.1 protects your MCP endpoints.
+When using [HTTP transport](HTTP-Transport), OAuth 2.1 protects your MCP endpoints.
 
 ### Configuration
 
@@ -163,6 +163,7 @@ docker pull writenotenow/postgres-mcp@sha256:<manifest-digest>
 
 ## Related
 
+- **[HTTP-Transport](HTTP-Transport)** - HTTP endpoint details
 - **[Code-Mode](Code-Mode)** - Admin scope requirements
 - **[Quick-Start](Quick-Start)** - Basic configuration
 - **[Troubleshooting](Troubleshooting)** - OAuth issues
