@@ -10,6 +10,7 @@
 - [HTTP Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
+- [Performance](Performance)
 
 ---
 
