@@ -1,7 +1,5 @@
 # Performance
 
-**Last Updated March 6, 2026**
-
 postgres-mcp includes a **75+ scenario benchmark suite** across 9 domains, powered by [Vitest Bench](https://vitest.dev/guide/features.html#benchmarking). All benchmarks run against both source (`src/`) and compiled (`dist/`) variants to validate that the build pipeline preserves performance.
 
 ## Running Benchmarks
