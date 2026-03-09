@@ -18,7 +18,7 @@ _Status: Production/Stable_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features schema introspection and migration tracking, deterministic error handling, connection pooling, dual HTTP transport (Streamable HTTP + legacy SSE), OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**228 specialized tools** · **20 resources** · **19 AI-powered prompts**
+**231 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
 ---
 
@@ -53,7 +53,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 | Category          | Count | Highlights                                           |
 | ----------------- | ----- | ---------------------------------------------------- |
-| **Tools**         | 228   | Full SQL, JSONB, transactions, performance analysis  |
+| **Tools**         | 231   | Full SQL, JSONB, transactions, performance analysis  |
 | **Resources**     | 20    | Real-time database state snapshots                   |
 | **Prompts**       | 19    | Guided workflows for complex DBA tasks               |
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
@@ -69,7 +69,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints   |
 | `jsonb`         | 20    | JSONB manipulation and queries        |
 | `text`          | 14    | Full-text search, fuzzy matching      |
-| `performance`   | 21    | EXPLAIN, query analysis, optimization |
+| `performance`   | 24    | EXPLAIN, query analysis, optimization, anomaly detection |
 | `admin`         | 11    | VACUUM, ANALYZE, REINDEX              |
 | `monitoring`    | 12    | Database sizes, connections, status   |
 | `backup`        | 10    | pg_dump, COPY, restore                |

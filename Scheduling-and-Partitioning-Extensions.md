@@ -205,7 +205,7 @@ Extension-only bundle for pg_cron + pg_partman:
 --tool-filter ext-schedule
 ```
 
-### Preset: `ext-perf` (29 tools)
+### Preset: `ext-perf` (32 tools)
 
 Extension-only bundle for pg_stat_kcache + performance:
 
