@@ -245,7 +245,7 @@ Schema migration tracking — initialize, record, apply, rollback, and audit mig
 | Tool | Description |
 | ---- | ----------- |
 | `pg_migration_init` | Initialize or verify the schema version tracking table (`_mcp_schema_versions`). Idempotent — safe to call repeatedly. |
-| `pg_migration_record` | Record a migration in the tracking table. Auto-provisions on first use. Computes SHA-256 hash for idempotency detection. |
+| `pg_migration_record` | Record a migration in the tracking table with status `'recorded'` (metadata only, SQL not executed). Use `pg_migration_apply` to execute SQL and record with status `'applied'`. Auto-provisions on first use. SHA-256 hash for idempotency. |
 | `pg_migration_apply` | Execute migration SQL and record it atomically in a single transaction. On failure, rolls back and records a `failed` entry. |
 | `pg_migration_rollback` | Roll back a specific migration by ID or version. Executes stored `rollback_sql` in a transaction. Use `dryRun: true` to preview. |
 | `pg_migration_history` | Query migration history with optional filtering by status and source system. Returns paginated results ordered by `applied_at` descending. |
