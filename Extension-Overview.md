@@ -64,7 +64,7 @@ Use the `ext-schedule` extension bundle:
 Use the `ext-perf` extension bundle:
 
 ```bash
---tool-filter ext-perf     # 28 tools: pg_stat_kcache + performance
+--tool-filter ext-perf     # 29 tools: pg_stat_kcache + performance
 ```
 
 ---

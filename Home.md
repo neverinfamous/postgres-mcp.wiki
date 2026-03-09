@@ -18,7 +18,7 @@ _Status: Production/Stable_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features schema introspection and migration tracking, deterministic error handling, connection pooling, dual HTTP transport (Streamable HTTP + legacy SSE), OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**227 specialized tools** · **20 resources** · **19 AI-powered prompts**
+**228 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
 ---
 
@@ -53,14 +53,15 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 | Category          | Count | Highlights                                           |
 | ----------------- | ----- | ---------------------------------------------------- |
-| **Tools**         | 227   | Full SQL, JSONB, transactions, performance analysis  |
+| **Tools**         | 228   | Full SQL, JSONB, transactions, performance analysis  |
 | **Resources**     | 20    | Real-time database state snapshots                   |
 | **Prompts**       | 19    | Guided workflows for complex DBA tasks               |
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
-| **Introspection** | 12    | Cascade simulation, DDL ordering, migration tracking |
+| **Introspection** | 6     | Cascade simulation, DDL ordering, schema snapshots   |
+| **Migration**     | 6     | Schema migration tracking and deployment             |
 | **Error Model**   | —     | Structured `{success, error}` on every tool          |
 
-### Tool Groups (21)
+### Tool Groups (22)
 
 | Group           | Tools | Description                           |
 | --------------- | ----- | ------------------------------------- |
@@ -73,7 +74,8 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `monitoring`    | 12    | Database sizes, connections, status   |
 | `backup`        | 10    | pg_dump, COPY, restore                |
 | `schema`        | 13    | Schemas, views, sequences, functions  |
-| `introspection` | 13    | Dependency graphs, cascade simulation |
+| `introspection` | 6     | Dependency graphs, cascade simulation |
+| `migration`     | 6     | Schema migration tracking             |
 | `partitioning`  | 7     | Native partition management           |
 | `stats`         | 9     | Statistical analysis                  |
 | `vector`        | 17    | pgvector (AI/ML similarity search)    |

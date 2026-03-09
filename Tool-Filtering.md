@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 227 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 228 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
@@ -36,7 +36,7 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 | `dev-analytics` | 42     | Dev Analytics            | Core, transactions, stats, partitioning                |
 | `ai-data`       | 60     | AI Data Analyst          | Core, JSONB, text, transactions                        |
 | `ai-vector`     | 50     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
-| `dba-monitor`   | 59     | DBA Monitoring           | Core, monitoring, performance, transactions            |
+| `dba-monitor`   | 60     | DBA Monitoring           | Core, monitoring, performance, transactions            |
 | `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection                            |
 | `dba-infra`     | 46     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
 | `dba-stats`     | 57     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
@@ -45,12 +45,12 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 | `ext-ai`        | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
 | `ext-geo`       | 24     | Extension: Spatial       | PostGIS, ltree                                         |
 | `ext-schedule`  | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
-| `ext-perf`      | 28     | Extension: Perf/Analysis | pg_stat_kcache, performance                            |
+| `ext-perf`      | 29     | Extension: Perf/Analysis | pg_stat_kcache, performance                            |
 | `codemode`      | 1      | Code Mode Only           | codemode (single tool, full API access)                |
 
 ---
 
-## Tool Groups (21 Available)
+## Tool Groups (22 Available)
 
 All groups include Code Mode by default.
 
@@ -65,7 +65,8 @@ All groups include Code Mode by default.
 | `monitoring`    | 12    | Database sizes, connections, status                         |
 | `backup`        | 10    | pg_dump, COPY, restore                                      |
 | `schema`        | 13    | Schemas, views, sequences, functions, triggers              |
-| `introspection` | 13    | Dependency graphs, cascade simulation, migration tracking   |
+| `introspection` | 6     | Dependency graphs, cascade simulation, schema snapshots     |
+| `migration`     | 6     | Schema migration tracking, deployment, status               |
 | `partitioning`  | 7     | Native partition management                                 |
 | `stats`         | 9     | Statistical analysis                                        |
 | `vector`        | 17    | pgvector (AI/ML similarity search)                          |

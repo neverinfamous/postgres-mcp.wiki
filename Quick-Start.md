@@ -175,4 +175,4 @@ node dist/cli.js list-tools
 - **[HTTP-Transport](HTTP-Transport)** - Remote access via Streamable HTTP or legacy SSE
 - **[Code-Mode](Code-Mode)** - Enable 70-90% token reduction
 - **[Extension-Overview](Extension-Overview)** - Explore pgvector, PostGIS, and more
-- **[Home](Home#tool-groups-21)** - Explore introspection tools for schema analysis and migration tracking
+- **[Home](Home#tool-groups-22)** - Explore introspection and migration tools for schema analysis and migration tracking
