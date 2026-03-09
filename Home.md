@@ -30,6 +30,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 - **[HTTP-Transport](HTTP-Transport)** - Streamable HTTP and legacy SSE endpoints for remote access
 - **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 16 presets
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
+- **[Tool-Reference](Tool-Reference)** - Complete reference of all 231 tools by group
 
 ### 🔌 PostgreSQL Extensions
 
