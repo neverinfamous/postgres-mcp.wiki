@@ -18,7 +18,7 @@ _Status: Production/Stable_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features schema introspection and migration tracking, deterministic error handling, connection pooling, dual HTTP transport (Streamable HTTP + legacy SSE), OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**231 specialized tools** · **20 resources** · **19 AI-powered prompts**
+**232 specialized tools** · **20 resources** · **19 AI-powered prompts**
 
 ---
 
@@ -30,7 +30,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 - **[HTTP-Transport](HTTP-Transport)** - Streamable HTTP and legacy SSE endpoints for remote access
 - **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 16 presets
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
-- **[Tool-Reference](Tool-Reference)** - Complete reference of all 231 tools by group
+- **[Tool-Reference](Tool-Reference)** - Complete reference of all 232 tools by group
 
 ### 🔌 PostgreSQL Extensions
 
@@ -54,7 +54,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 | Category          | Count | Highlights                                           |
 | ----------------- | ----- | ---------------------------------------------------- |
-| **Tools**         | 231   | Full SQL, JSONB, transactions, performance analysis  |
+| **Tools**         | 232   | Full SQL, JSONB, transactions, performance analysis  |
 | **Resources**     | 20    | Real-time database state snapshots                   |
 | **Prompts**       | 19    | Guided workflows for complex DBA tasks               |
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
@@ -96,13 +96,13 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 AI IDEs have tool limits. Use presets to stay within bounds:
 
 ```bash
-# Recommended starting point (59 tools)
+# Recommended starting point (60 tools)
 --tool-filter starter
 
-# AI/ML workloads with pgvector (50 tools)
+# AI/ML workloads with pgvector (51 tools)
 --tool-filter ai-vector
 
-# Geospatial workloads (43 tools)
+# Geospatial workloads (44 tools)
 --tool-filter geo
 
 # Maximum token savings: Code Mode only (1 tool)

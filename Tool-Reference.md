@@ -1,6 +1,6 @@
 # Tool Reference
 
-Complete reference of all **231 tools** organized by their 22 tool groups. Each group automatically includes Code Mode (`pg_execute_code`) for token-efficient operations.
+Complete reference of all **232 tools** organized by their 22 tool groups. Each group automatically includes Code Mode (`pg_execute_code`) for token-efficient operations.
 
 > Use [Tool Filtering](Tool-Filtering) to select the groups you need. See [Code Mode](Code-Mode) for the `pg.*` API that exposes every tool below through sandboxed JavaScript.
 
@@ -45,7 +45,7 @@ Read/write queries, table and index management, object discovery, health analysi
 
 ---
 
-## transactions (7 tools + Code Mode)
+## transactions (8 tools + Code Mode)
 
 Transaction control for multi-statement operations with savepoint support.
 
@@ -58,6 +58,7 @@ Transaction control for multi-statement operations with savepoint support.
 | `pg_transaction_release` | Release a savepoint, keeping all changes since it was created. |
 | `pg_transaction_rollback_to` | Rollback to a savepoint, undoing changes made after it. |
 | `pg_transaction_execute` | Execute multiple statements atomically in a single transaction. |
+| `pg_transaction_status` | Check the state of an active managed transaction without modifying it. Returns `active`, `aborted`, or `not_found`. |
 
 ---
 

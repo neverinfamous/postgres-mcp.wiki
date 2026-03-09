@@ -1,6 +1,6 @@
 # Code Mode
 
-**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 231 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
+**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 232 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **sandboxed VM context** with multiple layers of security. All `pg.*` API calls execute against the database within the sandbox, providing:
 
@@ -59,7 +59,7 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 | `pg.core`          | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`, etc.                                           | `pg.core.readQuery({sql: "SELECT..."})`          |
 | `pg.jsonb`         | `extract`, `set`, `insert`, `delete`, `contains`, `pathQuery`, `agg`, etc.                                                             | `pg.jsonb.extract({table, column, path})`        |
 | `pg.text`          | `search`, `fuzzy`, `headline`, `rank`, etc.                                                                                            | `pg.text.search({table, columns, query})`        |
-| `pg.transactions`  | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`                                                         | `pg.transactions.execute({statements})`          |
+| `pg.transactions`  | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`, `status`                                              | `pg.transactions.execute({statements})`          |
 | `pg.performance`   | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                                                                | `pg.performance.explain({sql})`                  |
 | `pg.admin`         | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                                                                  | `pg.admin.analyze({table})`                      |
 | `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                                                                  | `pg.monitoring.databaseSize()`                   |
@@ -179,7 +179,7 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 231 tools' worth of capability through the `pg.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 232 tools' worth of capability through the `pg.*` API:
 
 ```json
 {

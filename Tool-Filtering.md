@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 231 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 232 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
@@ -30,17 +30,17 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 
 | Shortcut        | Tools  | Use Case                 | Includes                                               |
 | --------------- | ------ | ------------------------ | ------------------------------------------------------ |
-| `starter`       | **59** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
-| `essential`     | 47     | Minimal footprint        | Core, transactions, JSONB                              |
-| `dev-schema`    | 52     | Dev Schema & Migrations  | Core, transactions, schema, introspection, migration   |
-| `dev-analytics` | 42     | Dev Analytics            | Core, transactions, stats, partitioning                |
-| `ai-data`       | 60     | AI Data Analyst          | Core, JSONB, text, transactions                        |
-| `ai-vector`     | 50     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
-| `dba-monitor`   | 63     | DBA Monitoring           | Core, monitoring, performance, transactions            |
+| `starter`       | **60** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
+| `essential`     | 48     | Minimal footprint        | Core, transactions, JSONB                              |
+| `dev-schema`    | 53     | Dev Schema & Migrations  | Core, transactions, schema, introspection, migration   |
+| `dev-analytics` | 43     | Dev Analytics            | Core, transactions, stats, partitioning                |
+| `ai-data`       | 61     | AI Data Analyst          | Core, JSONB, text, transactions                        |
+| `ai-vector`     | 51     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
+| `dba-monitor`   | 64     | DBA Monitoring           | Core, monitoring, performance, transactions            |
 | `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection, migration                 |
 | `dba-infra`     | 46     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
-| `dba-stats`     | 57     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
-| `geo`           | 43     | Geospatial Workloads     | Core, PostGIS, transactions                            |
+| `dba-stats`     | 58     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
+| `geo`           | 44     | Geospatial Workloads     | Core, PostGIS, transactions                            |
 | `base-ops`      | 51     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
 | `ext-ai`        | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
 | `ext-geo`       | 24     | Extension: Spatial       | PostGIS, ltree                                         |
@@ -96,7 +96,7 @@ All groups include Code Mode by default.
 
 ## Common Configurations
 
-### General Purpose (59 tools)
+### General Purpose (60 tools)
 
 ```json
 {
@@ -104,7 +104,7 @@ All groups include Code Mode by default.
 }
 ```
 
-### AI/ML with Vector Search (50 tools)
+### AI/ML with Vector Search (51 tools)
 
 ```json
 {
@@ -112,7 +112,7 @@ All groups include Code Mode by default.
 }
 ```
 
-### Geospatial Workloads (43 tools)
+### Geospatial Workloads (44 tools)
 
 ```json
 {
@@ -120,7 +120,7 @@ All groups include Code Mode by default.
 }
 ```
 
-### Starter + Full-Text Search (72 tools)
+### Starter + Full-Text Search (73 tools)
 
 ```json
 {
