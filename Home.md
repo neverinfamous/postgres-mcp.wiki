@@ -69,13 +69,13 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints   |
 | `jsonb`         | 20    | JSONB manipulation and queries        |
 | `text`          | 14    | Full-text search, fuzzy matching      |
-| `performance`   | 24    | EXPLAIN, query analysis, optimization, anomaly detection |
+| `performance`   | 25    | EXPLAIN, query analysis, optimization, anomaly detection |
 | `admin`         | 11    | VACUUM, ANALYZE, REINDEX              |
 | `monitoring`    | 12    | Database sizes, connections, status   |
 | `backup`        | 10    | pg_dump, COPY, restore                |
 | `schema`        | 13    | Schemas, views, sequences, functions  |
-| `introspection` | 6     | Dependency graphs, cascade simulation |
-| `migration`     | 6     | Schema migration tracking             |
+| `introspection` | 7     | Dependency graphs, cascade simulation |
+| `migration`     | 7     | Schema migration tracking             |
 | `partitioning`  | 7     | Native partition management           |
 | `stats`         | 9     | Statistical analysis                  |
 | `vector`        | 17    | pgvector (AI/ML similarity search)    |
@@ -125,7 +125,7 @@ npm test                           # Run full test suite (3000+ tests)
 
 ### Benchmarks
 
-The project includes a performance benchmark suite (9 files, 75+ scenarios) powered by [Vitest Bench](https://vitest.dev/guide/features.html#benchmarking). Benchmarks cover schema parsing, handler dispatch, identifier sanitization, auth middleware, connection pooling, Code Mode, logging, and more.
+The project includes a performance benchmark suite (10 files, 93+ scenarios) powered by [Vitest Bench](https://vitest.dev/guide/features.html#benchmarking). Benchmarks cover schema parsing, handler dispatch, identifier sanitization, auth middleware, connection pooling, Code Mode, logging, introspection/migration parsing, and more.
 
 ```bash
 npm run bench            # Standard output

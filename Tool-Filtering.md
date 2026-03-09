@@ -32,12 +32,12 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 | --------------- | ------ | ------------------------ | ------------------------------------------------------ |
 | `starter`       | **59** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
 | `essential`     | 47     | Minimal footprint        | Core, transactions, JSONB                              |
-| `dev-schema`    | 52     | Dev Schema & Migrations  | Core, transactions, schema, introspection              |
+| `dev-schema`    | 52     | Dev Schema & Migrations  | Core, transactions, schema, introspection, migration   |
 | `dev-analytics` | 42     | Dev Analytics            | Core, transactions, stats, partitioning                |
 | `ai-data`       | 60     | AI Data Analyst          | Core, JSONB, text, transactions                        |
 | `ai-vector`     | 50     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
 | `dba-monitor`   | 63     | DBA Monitoring           | Core, monitoring, performance, transactions            |
-| `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection                            |
+| `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection, migration                 |
 | `dba-infra`     | 46     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
 | `dba-stats`     | 57     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
 | `geo`           | 43     | Geospatial Workloads     | Core, PostGIS, transactions                            |
@@ -60,13 +60,13 @@ All groups include Code Mode by default.
 | `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
 | `jsonb`         | 20    | JSONB manipulation and queries                              |
 | `text`          | 14    | Full-text search, fuzzy matching                            |
-| `performance`   | 24    | EXPLAIN, query analysis, optimization, anomaly detection    |
+| `performance`   | 25    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
 | `admin`         | 11    | VACUUM, ANALYZE, REINDEX                                    |
 | `monitoring`    | 12    | Database sizes, connections, status                         |
 | `backup`        | 10    | pg_dump, COPY, restore                                      |
 | `schema`        | 13    | Schemas, views, sequences, functions, triggers              |
-| `introspection` | 6     | Dependency graphs, cascade simulation, schema snapshots     |
-| `migration`     | 6     | Schema migration tracking, deployment, status               |
+| `introspection` | 7     | Dependency graphs, cascade simulation, schema snapshots     |
+| `migration`     | 7     | Schema migration tracking, deployment, status               |
 | `partitioning`  | 7     | Native partition management                                 |
 | `stats`         | 9     | Statistical analysis                                        |
 | `vector`        | 17    | pgvector (AI/ML similarity search)                          |

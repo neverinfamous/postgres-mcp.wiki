@@ -65,7 +65,7 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 | `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                                                                  | `pg.monitoring.databaseSize()`                   |
 | `pg.backup`        | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                                                            | `pg.backup.copyExport({table})`                  |
 | `pg.schema`        | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                                                                      | `pg.schema.listViews()`                          |
-| `pg.introspection` | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, `constraintAnalysis`, etc. | `pg.introspection.dependencyGraph({schema})`     |
+| `pg.introspection` | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, `constraintAnalysis`, `migrationRisks` | `pg.introspection.dependencyGraph({schema})`     |
 | `pg.migration`     | `init`, `record`, `apply`, `rollback`, `history`, `status`                                             | `pg.migration.status()`                          |
 | `pg.stats`         | `descriptive`, `percentiles`, `correlation`, `timeSeries`, etc.                                                                        | `pg.stats.descriptive({table, column})`          |
 | `pg.partitioning`  | `createPartition`, `listPartitions`, etc.                                                                                              | `pg.partitioning.listPartitions({table})`        |

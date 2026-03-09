@@ -145,7 +145,7 @@ curl http://localhost:3000/health
 }
 ```
 
-**Docker HEALTHCHECK:** When running with `--transport http`, the Docker image uses `curl` to verify the `/health` endpoint (confirming both HTTP server and database connectivity). In stdio mode, it falls back to a Node.js process check.
+**Docker HEALTHCHECK:** When running with `--transport http`, the Docker image uses native `node -e "fetch(...)"` to verify the `/health` endpoint (confirming both HTTP server and database connectivity). In stdio mode, it falls back to a Node.js process check.
 
 ---
 
