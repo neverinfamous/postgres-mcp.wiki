@@ -112,6 +112,23 @@ When using Keycloak as your OAuth provider:
 
 ---
 
+## HTTP Transport Security
+
+When using [HTTP transport](HTTP-Transport), the server applies multiple layers of protection:
+
+| Feature                     | Description                                                                   |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| **7 Security Headers**      | X-Content-Type-Options, X-Frame-Options, CSP, Cache-Control, Referrer-Policy (no-referrer), Permissions-Policy, opt-in HSTS |
+| **Server Timeouts**         | Request (120s), keep-alive (65s), and headers (66s) timeouts prevent slowloris-style DoS |
+| **Rate Limiting**           | 100 requests/minute per IP with Retry-After header on 429 responses           |
+| **Health Check Bypass**     | `/health` always serves regardless of rate-limit state (monitoring-safe)      |
+| **Trust Proxy**             | Opt-in `trustProxy` for correct X-Forwarded-For IP extraction behind reverse proxies |
+| **Wildcard Subdomain CORS** | Pattern-based origin matching (e.g., `*.example.com`)                         |
+| **Body Size Limit**         | Configurable max request body size (default: 1 MB)                            |
+| **Cross-Protocol Guard**    | SSE session IDs rejected on `/mcp` and vice versa                             |
+
+---
+
 ## Supply Chain Security
 
 ### Docker Image Security

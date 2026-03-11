@@ -129,9 +129,9 @@ async with sse_client("http://localhost:3000/sse") as (read, write):
 
 ## Health Endpoint
 
-| Method | Endpoint  | Purpose                                   |
-| ------ | --------- | ----------------------------------------- |
-| `GET`  | `/health` | Returns server and database health status |
+| Method | Endpoint  | Purpose                                          |
+| ------ | --------- | ------------------------------------------------ |
+| `GET`  | `/health` | Health check (bypasses rate limiting, always available for monitoring) |
 
 ```bash
 curl http://localhost:3000/health
@@ -161,12 +161,16 @@ curl http://localhost:3000/health
 
 ### Security Options
 
-| Feature         | Default  | Description                    |
-| --------------- | -------- | ------------------------------ |
-| Rate limiting   | Enabled  | Per-IP request throttling      |
-| Body size limit | 1 MB     | Maximum request body size      |
-| CORS            | Enabled  | Cross-origin request headers   |
-| HSTS            | Disabled | HTTP Strict Transport Security |
+| Feature              | Default  | Description                                                     |
+| -------------------- | -------- | --------------------------------------------------------------- |
+| Rate limiting        | Enabled  | Per-IP request throttling with Retry-After header on 429        |
+| Body size limit      | 1 MB     | Maximum request body size                                       |
+| CORS                 | Enabled  | Cross-origin request headers (supports wildcard subdomains)     |
+| HSTS                 | Disabled | HTTP Strict Transport Security (opt-in via `enableHSTS`)        |
+| Trust proxy          | Disabled | X-Forwarded-For client IP extraction (opt-in via `trustProxy`)  |
+| Server timeouts      | Enabled  | Request (120s), keep-alive (65s), and headers (66s) timeouts    |
+| Security headers     | Enabled  | 7 headers: X-Content-Type-Options, X-Frame-Options, CSP, Cache-Control, Referrer-Policy (no-referrer), Permissions-Policy, opt-in HSTS |
+| Health check bypass  | Enabled  | `/health` always serves regardless of rate-limit state          |
 
 See [OAuth-and-Security](OAuth-and-Security) for OAuth 2.1 authentication configuration.
 
@@ -179,10 +183,14 @@ The HTTP transport is verified through a dual-testing model to ensure complete p
 
 Because the E2E server runs in an isolated Node process, its execution paths do not artificially inflate the Vitest line coverage numbers. However, the E2E suite provides absolute **pass/fail functional guarantees** over the server's network boundaries, including:
 
-- CORS and Security headers injections
+- CORS and security header injection (7 headers)
 - Body parsing limit enforcement (413 Payload Too Large)
 - Streamable HTTP (2025-03-26) session tracking limits
 - Legacy SSE (2024-11-05) URL parameter session validation
+- Rate limiting with Retry-After and health-check bypass
+- HSTS opt-in behavior
+- Referrer-Policy enforcement (no-referrer)
+- trustProxy X-Forwarded-For handling
 - Live tool dispatching through the active socket
 
 This yields an effective `~100%` functional coverage safety net for the HTTP transport layer in real-world conditions.
