@@ -60,7 +60,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
 | **Introspection** | 6     | Cascade simulation, DDL ordering, schema snapshots   |
 | **Migration**     | 6     | Schema migration tracking and deployment             |
-| **Error Model**   | —     | Structured `{success, error}` on every tool          |
+| **Error Model**   | —     | Structured `{success, error, code, category, suggestion}` on every tool |
 
 ### Tool Groups (22)
 
