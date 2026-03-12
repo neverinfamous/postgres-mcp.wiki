@@ -12,6 +12,7 @@ postgres-mcp supports HTTP transport for remote access, web-based clients, and m
 | Remote/networked access                               | `--transport http`              |
 | Web-based MCP clients                                 | `--transport http`              |
 | Multiple concurrent clients                           | `--transport http`              |
+| Serverless/stateless deployments                      | `--transport http --stateless`  |
 | Python `mcp.client.sse` SDK                           | `--transport http` (legacy SSE) |
 
 ---
@@ -34,6 +35,22 @@ docker run --rm -p 3000:3000 \
   -e POSTGRES_URL=postgres://user:pass@host:5432/db \
   writenotenow/postgres-mcp:latest \
   --transport http --port 3000
+```
+
+### With Simple Bearer Auth
+
+```bash
+docker run --rm -p 3000:3000 \
+  -e POSTGRES_URL=postgres://user:pass@host:5432/db \
+  -e MCP_AUTH_TOKEN=my-secret-token \
+  writenotenow/postgres-mcp:latest \
+  --transport http --port 3000
+```
+
+### Stateless Mode
+
+```bash
+node dist/cli.js --transport http --port 3000 --stateless --postgres "postgres://..."
 ```
 
 > **Docker Note:** Use `host.docker.internal` to connect to PostgreSQL running on your host machine.
@@ -64,6 +81,8 @@ Single-endpoint protocol using the `Mcp-Session-Id` header for session managemen
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, tools/call, etc.) |
 | `GET`    | `/mcp`   | SSE stream for server-initiated notifications                |
 | `DELETE` | `/mcp`   | Session termination                                          |
+
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence.
 
 ### Session Lifecycle
 
@@ -193,6 +212,8 @@ Because the E2E server runs in an isolated Node process, its execution paths do 
 - trustProxy X-Forwarded-For handling
 - Live tool dispatching through the active socket
 - Payload contract validation (response shapes for all 22 tool groups)
+- Bearer token authentication (`--auth-token`) with public path exemptions
+- Stateless mode (`--stateless`) endpoint restrictions
 
 This yields an effective `~100%` functional coverage safety net for the HTTP transport layer in real-world conditions.
 

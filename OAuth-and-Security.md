@@ -1,6 +1,34 @@
 # OAuth and Security
 
-postgres-mcp provides enterprise-grade security through OAuth 2.1 authentication, scope-based access control, and supply chain security.
+postgres-mcp provides enterprise-grade security through simple bearer token authentication, OAuth 2.1 authentication, scope-based access control, and supply chain security.
+
+---
+
+## Simple Bearer Token
+
+Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
+
+```bash
+node dist/cli.js --transport http --port 3000 --auth-token my-secret --postgres "postgres://..."
+
+# Or via environment variable
+export MCP_AUTH_TOKEN=my-secret
+node dist/cli.js --transport http --port 3000 --postgres "postgres://..."
+```
+
+**Docker:**
+
+```bash
+docker run --rm -p 3000:3000 \
+  -e POSTGRES_URL=postgres://user:pass@host:5432/db \
+  -e MCP_AUTH_TOKEN=my-secret-token \
+  writenotenow/postgres-mcp:latest \
+  --transport http --port 3000
+```
+
+Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
+
+> **Priority:** When both `--auth-token` and `--oauth-enabled` are set, OAuth 2.1 takes precedence. The bearer token middleware is skipped when OAuth is active.
 
 ---
 
@@ -88,9 +116,9 @@ This implementation follows current OAuth standards:
 
 | RFC          | Description                             |
 | ------------ | --------------------------------------- |
-| **RFC 9728** | OAuth 2.0 Protected Resource Metadata   |
-| **RFC 8414** | OAuth 2.0 Authorization Server Metadata |
-| **RFC 7591** | OAuth 2.0 Dynamic Client Registration   |
+| **RFC 9728** | OAuth 2.1 Protected Resource Metadata   |
+| **RFC 8414** | OAuth 2.1 Authorization Server Metadata |
+| **RFC 7591** | OAuth 2.1 Dynamic Client Registration   |
 
 The server exposes metadata at `/.well-known/oauth-protected-resource`.
 
@@ -167,7 +195,7 @@ docker pull writenotenow/postgres-mcp@sha256:<manifest-digest>
 ### Network Security
 
 - Use **TLS/SSL** for database connections
-- Enable **OAuth** for HTTP transport
+- Enable **OAuth** or **`--auth-token`** for HTTP transport
 - Restrict network access with firewalls
 
 ### Access Control
