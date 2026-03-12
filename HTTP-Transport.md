@@ -192,6 +192,7 @@ Because the E2E server runs in an isolated Node process, its execution paths do 
 - Referrer-Policy enforcement (no-referrer)
 - trustProxy X-Forwarded-For handling
 - Live tool dispatching through the active socket
+- Payload contract validation (response shapes for all 22 tool groups)
 
 This yields an effective `~100%` functional coverage safety net for the HTTP transport layer in real-world conditions.
 
