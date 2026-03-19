@@ -1,6 +1,6 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 232 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 245 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
 ---
 
@@ -33,15 +33,15 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 | `starter`       | **60** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
 | `essential`     | 48     | Minimal footprint        | Core, transactions, JSONB                              |
 | `dev-schema`    | 53     | Dev Schema & Migrations  | Core, transactions, schema, introspection, migration   |
-| `dev-analytics` | 43     | Dev Analytics            | Core, transactions, stats, partitioning                |
+| `dev-analytics` | 54     | Dev Analytics            | Core, transactions, stats, partitioning                |
 | `ai-data`       | 61     | AI Data Analyst          | Core, JSONB, text, transactions                        |
 | `ai-vector`     | 51     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
 | `dba-monitor`   | 64     | DBA Monitoring           | Core, monitoring, performance, transactions            |
 | `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection, migration                 |
 | `dba-infra`     | 46     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
-| `dba-stats`     | 58     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
+| `dba-stats`     | 70     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
 | `geo`           | 44     | Geospatial Workloads     | Core, PostGIS, transactions                            |
-| `base-ops`      | 51     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
+| `base-ops`      | 62     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
 | `ext-ai`        | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
 | `ext-geo`       | 24     | Extension: Spatial       | PostGIS, ltree                                         |
 | `ext-schedule`  | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
@@ -68,7 +68,7 @@ All groups include Code Mode by default.
 | `introspection` | 7     | Dependency graphs, cascade simulation, schema snapshots     |
 | `migration`     | 7     | Schema migration tracking, deployment, status               |
 | `partitioning`  | 7     | Native partition management                                 |
-| `stats`         | 9     | Statistical analysis                                        |
+| `stats`         | 20    | Statistical analysis                                        |
 | `vector`        | 17    | pgvector (AI/ML similarity search)                          |
 | `postgis`       | 16    | PostGIS (geospatial)                                        |
 | `cron`          | 9     | pg_cron (job scheduling)                                    |
