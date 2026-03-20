@@ -30,18 +30,18 @@ All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also
 
 | Shortcut        | Tools  | Use Case                 | Includes                                               |
 | --------------- | ------ | ------------------------ | ------------------------------------------------------ |
-| `starter`       | **60** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
-| `essential`     | 48     | Minimal footprint        | Core, transactions, JSONB                              |
+| `starter`       | **61** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
+| `essential`     | 49     | Minimal footprint        | Core, transactions, JSONB                              |
 | `dev-schema`    | 53     | Dev Schema & Migrations  | Core, transactions, schema, introspection, migration   |
 | `dev-analytics` | 54     | Dev Analytics            | Core, transactions, stats, partitioning                |
-| `ai-data`       | 61     | AI Data Analyst          | Core, JSONB, text, transactions                        |
+| `ai-data`       | 62     | AI Data Analyst          | Core, JSONB, text, transactions                        |
 | `ai-vector`     | 51     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
 | `dba-monitor`   | 64     | DBA Monitoring           | Core, monitoring, performance, transactions            |
 | `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection, migration                 |
-| `dba-infra`     | 46     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
+| `dba-infra`     | 47     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
 | `dba-stats`     | 70     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
 | `geo`           | 44     | Geospatial Workloads     | Core, PostGIS, transactions                            |
-| `base-ops`      | 62     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
+| `base-ops`      | 63     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
 | `ext-ai`        | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
 | `ext-geo`       | 24     | Extension: Spatial       | PostGIS, ltree                                         |
 | `ext-schedule`  | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
@@ -57,11 +57,11 @@ All groups include Code Mode by default.
 | Group           | Tools | Description                                                 |
 | --------------- | ----- | ----------------------------------------------------------- |
 | `core`          | 21    | Read/write queries, tables, indexes, convenience/drop tools |
-| `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
-| `jsonb`         | 20    | JSONB manipulation and queries                              |
+| `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
+| `jsonb`         | 21    | JSONB manipulation, queries, pretty-print                   |
 | `text`          | 14    | Full-text search, fuzzy matching                            |
 | `performance`   | 25    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
-| `admin`         | 11    | VACUUM, ANALYZE, REINDEX                                    |
+| `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights                          |
 | `monitoring`    | 12    | Database sizes, connections, status                         |
 | `backup`        | 10    | pg_dump, COPY, restore                                      |
 | `schema`        | 13    | Schemas, views, sequences, functions, triggers              |
@@ -114,7 +114,7 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ## Common Configurations
 
-### General Purpose (60 tools)
+### General Purpose (61 tools)
 
 ```json
 {

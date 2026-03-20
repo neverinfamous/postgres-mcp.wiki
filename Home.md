@@ -67,11 +67,11 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | Group           | Tools | Description                           |
 | --------------- | ----- | ------------------------------------- |
 | `core`          | 21    | Read/write queries, tables, indexes   |
-| `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints   |
-| `jsonb`         | 20    | JSONB manipulation and queries        |
+| `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints   |
+| `jsonb`         | 21    | JSONB manipulation, queries, pretty-print |
 | `text`          | 14    | Full-text search, fuzzy matching      |
 | `performance`   | 25    | EXPLAIN, query analysis, optimization, anomaly detection |
-| `admin`         | 11    | VACUUM, ANALYZE, REINDEX              |
+| `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights    |
 | `monitoring`    | 12    | Database sizes, connections, status   |
 | `backup`        | 10    | pg_dump, COPY, restore                |
 | `schema`        | 13    | Schemas, views, sequences, functions  |
@@ -96,7 +96,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 AI IDEs have tool limits. Use presets to stay within bounds:
 
 ```bash
-# Recommended starting point (60 tools)
+# Recommended starting point (61 tools)
 --tool-filter starter
 
 # AI/ML workloads with pgvector (51 tools)

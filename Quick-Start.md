@@ -71,7 +71,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 }
 ```
 
-> **Note:** The `starter` preset provides 60 tools including Code Mode. See [Tool-Filtering](Tool-Filtering) for other options.
+> **Note:** The `starter` preset provides 61 tools including Code Mode. See [Tool-Filtering](Tool-Filtering) for other options.
 
 ### Docker Configuration
 
