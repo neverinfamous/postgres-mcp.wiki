@@ -177,8 +177,10 @@ Three MCP tools provide agent access to backup snapshots:
 | Tool                       | Scope   | Description                                   |
 | -------------------------- | ------- | --------------------------------------------- |
 | `pg_audit_list_backups`    | `read`  | List snapshots with optional tool/target filter |
-| `pg_audit_restore_backup`  | `admin` | Restore snapshot DDL+data (supports dry run)  |
-| `pg_audit_diff_backup`     | `read`  | Compare snapshot DDL against live schema       |
+| `pg_audit_restore_backup`  | `admin` | Restore snapshot DDL+data (supports dry run, non-destructive `restoreAs`)  |
+| `pg_audit_diff_backup`     | `read`  | Compare snapshot DDL against live schema; includes `volumeDrift`       |
+
+> **v2.3.0+ features:** `pg_audit_restore_backup` supports `restoreAs: "new_table_name"` for non-destructive side-by-side restore — the original table is untouched and the snapshot is restored under a new name. `pg_audit_diff_backup` now returns `volumeDrift: { rowCountSnapshot, rowCountCurrent, sizeBytesSnapshot, sizeBytesCurrent, summary }` for row count and size drift detection alongside schema diff.
 
 ### Retention
 

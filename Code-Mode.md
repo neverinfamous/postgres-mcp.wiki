@@ -1,6 +1,6 @@
 # Code Mode
 
-**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 245 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
+**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 248 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **sandboxed VM context** with multiple layers of security. All `pg.*` API calls execute against the database within the sandbox, providing:
 
@@ -159,6 +159,8 @@ Code Mode replaces multiple sequential tool calls with a single execution:
 | Individual tools | 5-10+ calls | ~5,000-15,000  |
 | Code Mode        | 1 call      | ~500-1,500     |
 
+> **Burn-rate visibility**: Every tool response includes `_meta.tokenEstimate` in its `content[].text` payload (byte length ÷ 4, rounded). Code Mode responses include `metrics.tokenEstimate` in the returned object instead. Both are injected automatically — zero configuration required.
+
 > [!TIP]
 > **Maximize Token Savings:** Instruct your AI agent to prefer Code Mode over individual tool calls:
 >
@@ -179,7 +181,7 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 245 tools' worth of capability through the `pg.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 248 tools' worth of capability through the `pg.*` API:
 
 ```json
 {
