@@ -110,6 +110,14 @@ See [Code-Mode](Code-Mode) for full documentation.
 
 ---
 
+## Audit Trail
+
+Write and admin tool invocations are logged to a structured JSONL audit trail with OAuth identity, timing, and outcome. Enable with `--audit-log <path>` or `AUDIT_LOG_PATH` (use `stderr` for containers). Use `--audit-redact` to omit tool arguments.
+
+See **[Audit Trail](Audit-Trail)** for full documentation including JSONL format, scope mapping, container mode, and log shipping integrations.
+
+---
+
 ## RFC Compliance
 
 This implementation follows current OAuth standards:

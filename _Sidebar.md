@@ -33,6 +33,7 @@
 ### 🔐 Enterprise
 
 - [OAuth & Security](OAuth-and-Security)
+- [Audit Trail](Audit-Trail)
 - [Troubleshooting](Troubleshooting)
 
 ---
