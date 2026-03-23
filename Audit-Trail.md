@@ -129,13 +129,71 @@ For container deployments, `--audit-log stderr` is the recommended approach—th
 
 ---
 
+## Backup Snapshots
+
+Pre-mutation DDL snapshots automatically capture the state of database objects before destructive or write operations. This enables point-in-time recovery and schema drift detection.
+
+### Enabling
+
+```bash
+# Enable audit log + backup snapshots
+node dist/cli.js --audit-log /var/log/audit.jsonl --audit-backup --postgres "postgres://..."
+
+# Also capture sample data (up to 100 rows)
+node dist/cli.js --audit-log /var/log/audit.jsonl --audit-backup --audit-backup-data --postgres "postgres://..."
+```
+
+| Variable                | Default | Description                                |
+| ----------------------- | ------- | ------------------------------------------ |
+| `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots              |
+| `AUDIT_BACKUP_DATA`     | `false` | Include sample data rows in snapshots      |
+| `AUDIT_BACKUP_MAX_AGE`  | `30`    | Maximum snapshot age in days               |
+| `AUDIT_BACKUP_MAX_COUNT`| `100`   | Maximum number of snapshots to retain      |
+
+### Snapshotted Tools
+
+Snapshots are triggered by these tools (all others are audited but don't produce snapshots):
+
+| Tool                    | Snapshot Type        |
+| ----------------------- | -------------------- |
+| `pg_drop_table`         | Table DDL (+data)    |
+| `pg_drop_index`         | Object DDL           |
+| `pg_truncate`           | Table DDL (+data)    |
+| `pg_vacuum`             | Table DDL            |
+| `pg_reindex`            | Table DDL            |
+| `pg_cluster`            | Table DDL            |
+| `pg_copy_import`        | Table DDL (+data)    |
+| `pg_drop_schema`        | Schema object list   |
+| `pg_drop_view`          | View DDL             |
+| `pg_drop_sequence`      | Sequence DDL         |
+| `pg_detach_partition`   | Partition DDL        |
+| `pg_migration_apply`    | Migration marker     |
+| `pg_migration_rollback` | Migration marker     |
+
+### Backup Management Tools
+
+Three MCP tools provide agent access to backup snapshots:
+
+| Tool                       | Scope   | Description                                   |
+| -------------------------- | ------- | --------------------------------------------- |
+| `pg_audit_list_backups`    | `read`  | List snapshots with optional tool/target filter |
+| `pg_audit_restore_backup`  | `admin` | Restore snapshot DDL+data (supports dry run)  |
+| `pg_audit_diff_backup`     | `read`  | Compare snapshot DDL against live schema       |
+
+### Retention
+
+Snapshots are cleaned up automatically during each snapshot capture cycle based on `maxAgeDays` and `maxCount`. The oldest snapshots exceeding either limit are deleted first.
+
+---
+
 ## Implementation Details
 
-The audit system is implemented in `src/audit/` with three components:
+The audit system is implemented in `src/audit/` with four components:
 
-- **`types.ts`** — `AuditEntry` and `AuditConfig` interfaces
+- **`types.ts`** — `AuditEntry`, `AuditConfig`, `BackupConfig`, `SnapshotMetadata`, `SnapshotContent` interfaces
 - **`logger.ts`** — `AuditLogger` class with async-buffered writes (100ms flush interval, 50-entry high water mark) for zero performance impact on tool execution
-- **`interceptor.ts`** — `createAuditInterceptor()` wraps `DatabaseAdapter.registerTool()` to intercept all tool handlers without per-handler changes
+- **`interceptor.ts`** — `createAuditInterceptor()` wraps `DatabaseAdapter.registerTool()` to intercept all tool handlers without per-handler changes. Optionally captures pre-mutation snapshots via `BackupManager` before the tool's main function executes
+- **`backup-manager.ts`** — `BackupManager` class for pre-mutation DDL/data snapshot capture, retention cleanup, and stats. Non-throwing design ensures snapshot failures never block tool execution
 
 The interceptor reads OAuth identity from `AsyncLocalStorage` and determines the tool's required scope via the scope map at `src/auth/scope-map.ts`.
 
