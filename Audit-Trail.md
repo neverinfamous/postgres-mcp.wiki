@@ -88,15 +88,15 @@ Each line is a self-contained JSON object:
 
 ## Which Tools Are Logged?
 
-The audit interceptor uses the OAuth **scope map** to determine which tools to log. Only tools in groups mapped to `write` or `admin` scope are logged—read-scope tools are skipped for log manageability.
+The audit interceptor uses the OAuth **scope map** to determine which tools to log. Only tools mapped to `write` or `admin` scope are logged—read-scope tools are skipped for log manageability.
 
-| Scope   | Groups                             | Logged? |
+| Scope   | Groups / Tools                     | Logged? |
 | ------- | ---------------------------------- | ------- |
-| `read`  | core, schema, jsonb, text, stats, monitoring, performance, vector, postgis, introspection, kcache, citext, ltree, pgcrypto | ❌ No  |
-| `write` | transactions, migration            | ✅ Yes  |
-| `admin` | admin, backup, cron, partman, partitioning, codemode | ✅ Yes  |
+| `read`  | core (read-only tools), schema, jsonb, text, stats, monitoring, performance, vector, postgis, introspection, kcache, citext, ltree, pgcrypto | ❌ No  |
+| `write` | transactions, migration, **core write tools** (`pg_write_query`, `pg_create_table`, `pg_create_index`, `pg_upsert`, `pg_batch_insert`) | ✅ Yes  |
+| `admin` | admin, backup, cron, partman, partitioning, codemode, **core destructive tools** (`pg_drop_table`, `pg_drop_index`, `pg_truncate`) | ✅ Yes  |
 
-> **Note:** `pg_write_query` is in the `core` group which maps to `read` scope for OAuth purposes, so SQL writes via the core group are not audited. Use transaction tools or admin tools for audited operations.
+> **Per-tool scope overrides:** 8 core group tools have individual scope overrides (5 → write, 3 → admin) so they are properly audited and OAuth-protected despite being in the `read`-scope core group. See `TOOL_SCOPE_OVERRIDES` in `src/auth/scopes.ts`.
 
 ---
 
