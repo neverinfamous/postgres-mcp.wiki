@@ -55,7 +55,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | Category          | Count | Highlights                                           |
 | ----------------- | ----- | ---------------------------------------------------- |
 | **Tools**         | 248   | Full SQL, JSONB, transactions, performance analysis  |
-| **Resources**     | 21    | Real-time database state snapshots                   |
+| **Resources**     | 22    | Real-time database state snapshots                   |
 | **Prompts**       | 19    | Guided workflows for complex DBA tasks               |
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
 | **Introspection** | 6     | Cascade simulation, DDL ordering, schema snapshots   |

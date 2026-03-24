@@ -1,10 +1,10 @@
 # Resources and Prompts
 
-postgres-mcp provides **21 MCP Resources** for real-time database state and **19 AI-powered Prompts** for guided workflows.
+postgres-mcp provides **22 MCP Resources** for real-time database state and **19 AI-powered Prompts** for guided workflows.
 
 ---
 
-## MCP Resources (21)
+## MCP Resources (22)
 
 Resources provide instant snapshots of database state without writing queries. AI assistants read these automatically to understand your database context.
 
@@ -43,6 +43,7 @@ Resources provide instant snapshots of database state without writing queries. A
 | **Crypto**     | `postgres://crypto`     | pgcrypto availability and security tips       |
 | **Extensions** | `postgres://extensions` | Extension inventory with recommendations      |
 | **Insights**   | `postgres://insights`   | AI-appended business insight memo             |
+| **Audit**      | `postgres://audit`      | Audit trail with token summary and top tools  |
 
 ---
 
