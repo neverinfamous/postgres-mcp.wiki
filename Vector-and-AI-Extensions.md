@@ -134,23 +134,13 @@ SELECT decrypt(encrypted_column, 'encryption_key', 'aes');
 
 ## Tool Filtering for AI Workloads
 
-### Preset: `ai-vector` (50 tools)
-
-Includes Core + pgvector + transactions + partitioning:
+### Both Extensions
 
 ```bash
---tool-filter ai-vector
+--tool-filter vector,pgcrypto
 ```
 
-### Preset: `ext-ai` (26 tools)
-
-Extension-only bundle for pgvector + pgcrypto:
-
-```bash
---tool-filter ext-ai
-```
-
-### Custom: pgvector Only
+### pgvector Only
 
 ```bash
 --tool-filter vector

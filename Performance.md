@@ -104,7 +104,7 @@ Measures the combined regex fast-path optimization for SQL injection prevention.
 | Benchmark                            | Throughput    | Notes      |
 | ------------------------------------ | ------------- | ---------- |
 | parseToolFilter (no filter)          | ~50K ops/sec  |            |
-| parseToolFilter ("starter")          | ~36K ops/sec  |            |
+| parseToolFilter ("core,jsonb")       | ~36K ops/sec  |            |
 | parseToolFilter (complex expression) | ~19K ops/sec  |            |
 | getAllToolNames() (cached)           | ~4.2M ops/sec |            |
 | getAllToolNames() (cold)             | ~73K ops/sec  | Cache miss |

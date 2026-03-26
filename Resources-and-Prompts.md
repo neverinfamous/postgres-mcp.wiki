@@ -113,17 +113,7 @@ Invoke `pg_database_health_check` to:
 
 ---
 
-## Prompt Availability by Preset
 
-| Preset         | Available Prompts                                      |
-| -------------- | ------------------------------------------------------ |
-| `starter`      | Query, schema, quick-\*, migration, extension-setup    |
-| `dba-monitor`  | All + performance-analysis, health-check, index-tuning |
-| `ai-vector`    | All + setup-pgvector                                   |
-| `geo`          | All + setup-postgis                                    |
-| `ext-schedule` | All + setup-pgcron, setup-partman                      |
-
----
 
 ## Related
 

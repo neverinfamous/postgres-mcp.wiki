@@ -197,20 +197,14 @@ SELECT * FROM users WHERE email = 'User@Example.com';
 
 ## Tool Filtering
 
-### Preset: `ext-schedule` (19 tools)
-
-Extension-only bundle for pg_cron + pg_partman:
+### Combine Related Groups
 
 ```bash
---tool-filter ext-schedule
-```
+# Job Scheduling + Partitioning
+--tool-filter cron,partman
 
-### Preset: `ext-perf` (32 tools)
-
-Extension-only bundle for pg_stat_kcache + performance:
-
-```bash
---tool-filter ext-perf
+# Performance + OS-Level Metrics
+--tool-filter performance,kcache
 ```
 
 ### Custom Combinations
@@ -222,8 +216,8 @@ Extension-only bundle for pg_stat_kcache + performance:
 # pg_cron + pgcrypto
 --tool-filter cron,pgcrypto
 
-# DBA operations bundle
---tool-filter base-ops
+# Core operations
+--tool-filter core,jsonb,transactions,codemode
 ```
 
 ---

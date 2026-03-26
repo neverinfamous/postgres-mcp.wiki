@@ -35,36 +35,34 @@ postgres-mcp automatically detects installed extensions. Tools for missing exten
 
 ### AI/ML Workloads
 
-Use the `ai-vector` preset or `ext-ai` extension bundle:
+Combine the vector and crypto groups:
 
 ```bash
---tool-filter ai-vector    # 51 tools: Core + pgvector + transactions
---tool-filter ext-ai       # 26 tools: pgvector + pgcrypto only
+--tool-filter vector,pgcrypto
 ```
 
 ### Geospatial Applications
 
-Use the `geo` preset or `ext-geo` extension bundle:
+Combine the postgis and ltree groups:
 
 ```bash
---tool-filter geo          # 44 tools: Core + PostGIS + transactions
---tool-filter ext-geo      # 24 tools: PostGIS + ltree only
+--tool-filter postgis,ltree
 ```
 
 ### Scheduled Jobs & Partitioning
 
-Use the `ext-schedule` extension bundle:
+Combine the cron and partman groups:
 
 ```bash
---tool-filter ext-schedule # 19 tools: pg_cron + pg_partman
+--tool-filter cron,partman
 ```
 
 ### Performance Monitoring
 
-Use the `ext-perf` extension bundle:
+Combine the kcache and performance groups:
 
 ```bash
---tool-filter ext-perf     # 32 tools: pg_stat_kcache + performance
+--tool-filter kcache,performance
 ```
 
 ---

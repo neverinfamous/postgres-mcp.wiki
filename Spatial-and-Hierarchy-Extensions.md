@@ -156,23 +156,13 @@ WHERE path ~ '*.Astronomy';
 
 ## Tool Filtering for Spatial Workloads
 
-### Preset: `geo` (43 tools)
-
-Includes Core + PostGIS + transactions:
+### Both Extensions
 
 ```bash
---tool-filter geo
+--tool-filter postgis,ltree
 ```
 
-### Preset: `ext-geo` (24 tools)
-
-Extension-only bundle for PostGIS + ltree:
-
-```bash
---tool-filter ext-geo
-```
-
-### Custom: PostGIS Only
+### PostGIS Only
 
 ```bash
 --tool-filter postgis

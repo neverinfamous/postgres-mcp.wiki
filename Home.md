@@ -28,7 +28,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 - **[Quick-Start](Quick-Start)** - Installation, configuration, and first queries
 - **[HTTP-Transport](HTTP-Transport)** - Streamable HTTP and legacy SSE endpoints for remote access
-- **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits with 16 presets
+- **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits and build filter lists
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
 - **[Tool-Reference](Tool-Reference)** - Complete reference of all 248 tools by group
 
@@ -94,23 +94,17 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ## 🎛️ Quick Start: Tool Filtering
 
-AI IDEs have tool limits. Use presets to stay within bounds:
+AI IDEs have tool limits. Ensure Code Mode is enabled to bypass limits entirely:
 
 ```bash
-# Recommended starting point (61 tools)
---tool-filter starter
-
-# AI/ML workloads with pgvector (51 tools)
---tool-filter ai-vector
-
-# Geospatial workloads (44 tools)
---tool-filter geo
-
-# Maximum token savings: Code Mode only (1 tool)
+# Recommended starting point (access all tools via sandbox)
 --tool-filter codemode
+
+# Combine specific groups
+--tool-filter core,jsonb,performance
 ```
 
-See **[Tool-Filtering](Tool-Filtering)** for all 16 presets and customization options.
+See **[Tool-Filtering](Tool-Filtering)** for all customization options.
 
 ---
 

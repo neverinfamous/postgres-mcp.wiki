@@ -2,60 +2,38 @@
 
 AI IDEs like Cursor have tool limits. With 248 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
+> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure JavaScript sandbox providing access to all 248 tools' worth of capability with up to 90% token savings.
+
 ---
 
 ## How It Works
 
-The `--tool-filter` argument accepts **shortcuts**, **groups**, or **tool names**. Mix and match freely.
+The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match freely.
 
 ```bash
-# Use a preset
---tool-filter starter
+# Recommended
+--tool-filter codemode
 
 # Combine groups
 --tool-filter core,jsonb,transactions
 
-# Extend a preset
---tool-filter starter,+text
+# Extend a group with specific tools
+--tool-filter core,+pg_stat_statements
 
-# Remove specific tools
---tool-filter starter,-pg_drop_table
+# Remove specific tools from a group
+--tool-filter core,-pg_drop_table
 ```
-
----
-
-## Shortcuts (Predefined Bundles)
-
-All shortcuts include **Code Mode** (`pg_execute_code`) by default. You can also run with **only Code Mode** via `--tool-filter codemode` — see [Code-Mode](Code-Mode) for details.
-
-| Shortcut        | Tools  | Use Case                 | Includes                                               |
-| --------------- | ------ | ------------------------ | ------------------------------------------------------ |
-| `starter`       | **61** | 🌟 **Recommended**       | Core, transactions, JSONB, schema                      |
-| `essential`     | 49     | Minimal footprint        | Core, transactions, JSONB                              |
-| `dev-schema`    | 53     | Dev Schema & Migrations  | Core, transactions, schema, introspection, migration   |
-| `dev-analytics` | 54     | Dev Analytics            | Core, transactions, stats, partitioning                |
-| `ai-data`       | 62     | AI Data Analyst          | Core, JSONB, text, transactions                        |
-| `ai-vector`     | 51     | AI/ML with pgvector      | Core, vector, transactions, partitioning               |
-| `dba-monitor`   | 64     | DBA Monitoring           | Core, monitoring, performance, transactions            |
-| `dba-schema`    | 45     | DBA Schema & Migrations  | Core, schema, introspection, migration                 |
-| `dba-infra`     | 47     | DBA Infrastructure       | Core, admin, backup, partitioning                      |
-| `dba-stats`     | 70     | DBA Stats                | Core, admin, monitoring, transactions, stats           |
-| `geo`           | 44     | Geospatial Workloads     | Core, PostGIS, transactions                            |
-| `base-ops`      | 63     | Operations Block         | Admin, monitoring, backup, partitioning, stats, citext |
-| `ext-ai`        | 26     | Extension: AI/Security   | pgvector, pgcrypto                                     |
-| `ext-geo`       | 24     | Extension: Spatial       | PostGIS, ltree                                         |
-| `ext-schedule`  | 19     | Extension: Scheduling    | pg_cron, pg_partman                                    |
-| `ext-perf`      | 32     | Extension: Perf/Analysis | pg_stat_kcache, performance                            |
-| `codemode`      | 1      | Code Mode Only           | codemode (single tool, full API access)                |
 
 ---
 
 ## Tool Groups (22 Available)
 
-All groups include Code Mode by default.
+> [!IMPORTANT]
+> All tool groups include **Code Mode** (`pg_execute_code`) by default. To exclude it, add `-codemode` to your filter: `--tool-filter cron,pgcrypto,-codemode`
 
 | Group           | Tools | Description                                                 |
 | --------------- | ----- | ----------------------------------------------------------- |
+| `codemode`      | 1     | Code Mode (sandboxed code execution) 🌟 **Recommended**     |
 | `core`          | 21    | Read/write queries, tables, indexes, convenience/drop tools |
 | `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
 | `jsonb`         | 21    | JSONB manipulation, queries, pretty-print                   |
@@ -77,7 +55,6 @@ All groups include Code Mode by default.
 | `citext`        | 7     | citext (case-insensitive text)                              |
 | `ltree`         | 9     | ltree (hierarchical data)                                   |
 | `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                |
-| `codemode`      | 1     | Code Mode (sandboxed code execution)                        |
 
 ---
 
@@ -85,7 +62,6 @@ All groups include Code Mode by default.
 
 | Prefix   | Target   | Example          | Effect                                        |
 | -------- | -------- | ---------------- | --------------------------------------------- |
-| _(none)_ | Shortcut | `starter`        | **Whitelist Mode:** Enable ONLY this shortcut |
 | _(none)_ | Group    | `core`           | **Whitelist Mode:** Enable ONLY this group    |
 | _(none)_ | Tool     | `pg_read_query`  | **Whitelist Mode:** Enable ONLY this tool     |
 | `+`      | Group    | `+vector`        | Add tools from this group to current set      |
@@ -104,8 +80,8 @@ You can list individual tool names (without `+` prefix) to create a fully custom
 # Mix tools from different groups
 --tool-filter "pg_read_query,pg_explain,pg_vector_search"
 
-# Combine with a shortcut or group
---tool-filter "starter,+pg_vector_search,+pg_fuzzy_match"
+# Combine a group with specific tools
+--tool-filter "core,+pg_vector_search,+pg_fuzzy_match"
 ```
 
 This is useful for scripted or automated clients that need a minimal, precise set of capabilities.
@@ -114,72 +90,41 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ## Common Configurations
 
-### General Purpose (61 tools)
+### Recommended (1 tool)
+
+Code Mode connects securely to a sandbox and lets the AI use all 248 API boundaries context-free:
 
 ```json
 {
-  "args": ["--tool-filter", "starter"]
+  "args": ["--tool-filter", "codemode"]
 }
 ```
 
-### AI/ML with Vector Search (51 tools)
+### Granular AI Data Analysis (37 tools)
+
+Use JSONB and text groups exclusively along with Code Mode.
 
 ```json
 {
-  "args": ["--tool-filter", "ai-vector"]
-}
-```
-
-### Geospatial Workloads (44 tools)
-
-```json
-{
-  "args": ["--tool-filter", "geo"]
-}
-```
-
-### Starter + Full-Text Search (73 tools)
-
-```json
-{
-  "args": ["--tool-filter", "starter,+text"]
+  "args": ["--tool-filter", "jsonb,text"]
 }
 ```
 
 ### Non-Admin Users (No Code Mode)
 
-If you don't have admin access or prefer individual tool calls:
+If you don't have admin access or prefer individual tool calls (Code Mode requires `admin` scope):
 
 ```json
 {
-  "args": ["--tool-filter", "starter,-codemode"]
-}
-```
-
-### Extension-Only (pg_cron + pgcrypto)
-
-```json
-{
-  "args": ["--tool-filter", "cron,pgcrypto"]
+  "args": ["--tool-filter", "core,jsonb,transactions,-codemode"]
 }
 ```
 
 ---
 
-## Excluding Code Mode
+## Architecture Note
 
-Code Mode requires the `admin` OAuth scope. To exclude it from any configuration:
-
-```bash
---tool-filter starter,-codemode
---tool-filter cron,pgcrypto,-codemode
-```
-
----
-
-## Legacy Syntax
-
-If you start with a negative filter (e.g., `-base,-extensions`), the system assumes you want all tools enabled first, then subtracts. This is still supported but not recommended.
+If you start with a negative filter (e.g., `-base,-extensions`), the system assumes you want all tools enabled first, then subtracts. This is permitted but computationally heavier than whitelisting, and generally not recommended for LLMs.
 
 ---
 

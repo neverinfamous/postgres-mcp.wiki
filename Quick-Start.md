@@ -57,7 +57,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
       "args": [
         "C:/path/to/postgres-mcp/dist/cli.js",
         "--tool-filter",
-        "starter"
+        "codemode"
       ],
       "env": {
         "POSTGRES_HOST": "localhost",
@@ -71,7 +71,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 }
 ```
 
-> **Note:** The `starter` preset provides 61 tools including Code Mode. See [Tool-Filtering](Tool-Filtering) for other options.
+> **Note:** Code Mode provides access to all 248 tools via a secure sandbox. See [Tool-Filtering](Tool-Filtering) for other options.
 
 ### Docker Configuration
 
@@ -96,7 +96,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
         "POSTGRES_DATABASE",
         "writenotenow/postgres-mcp:latest",
         "--tool-filter",
-        "starter"
+        "codemode"
       ],
       "env": {
         "POSTGRES_HOST": "host.docker.internal",

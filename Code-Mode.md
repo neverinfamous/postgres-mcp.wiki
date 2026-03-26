@@ -175,7 +175,7 @@ Code Mode replaces multiple sequential tool calls with a single execution:
 
 ## Included by Default
 
-Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-schema`, and every other shortcut.
+Code Mode (`codemode` group) is **automatically included in all tool groups**. You never need to add it manually — it's available whenever you filter by group.
 
 ---
 
@@ -217,7 +217,7 @@ If you don't have admin access or prefer individual tool calls:
 
 ```json
 {
-  "args": ["--tool-filter", "starter,-codemode"]
+  "args": ["--tool-filter", "core,jsonb,-codemode"]
 }
 ```
 
