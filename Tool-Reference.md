@@ -393,11 +393,11 @@ pg_stat_kcache extension — OS-level CPU and I/O performance metrics.
 | Tool                          | Description                                                                                                                                                       |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pg_kcache_create_extension`  | Enable the pg_stat_kcache extension. Requires `pg_stat_statements` to be installed first. Both must be in `shared_preload_libraries`.                             |
-| `pg_kcache_query_stats`       | Get query statistics with OS-level CPU and I/O metrics. Joins `pg_stat_statements` with `pg_stat_kcache`. `orderBy`: `total_time`, `cpu_time`, `reads`, `writes`. |
-| `pg_kcache_top_cpu`           | Get top CPU-consuming queries. Shows user CPU (application code) vs system CPU (kernel operations).                                                               |
-| `pg_kcache_top_io`            | Get top I/O-consuming queries. Shows filesystem-level reads and writes (actual disk access, not just shared buffer hits).                                         |
+| `pg_kcache_query_stats`       | Get query statistics with OS-level CPU and I/O metrics. Joins `pg_stat_statements` with `pg_stat_kcache`. `orderBy`: `total_time`, `cpu_time`, `reads`, `writes`. Default limit: 50. |
+| `pg_kcache_top_cpu`           | Get top CPU-consuming queries. Shows user CPU (application code) vs system CPU (kernel operations). Default limit: 50.                                                               |
+| `pg_kcache_top_io`            | Get top I/O-consuming queries. Shows filesystem-level reads and writes (actual disk access, not just shared buffer hits). Default limit: 50.                                         |
 | `pg_kcache_database_stats`    | Get aggregated OS-level statistics for a database (total CPU time, I/O, page faults).                                                                             |
-| `pg_kcache_resource_analysis` | Analyze queries to classify them as CPU-bound, I/O-bound, or balanced. Helps identify root cause of performance issues.                                           |
+| `pg_kcache_resource_analysis` | Analyze queries to classify them as CPU-bound, I/O-bound, or balanced. Helps identify root cause of performance issues. Default limit: 50.                                           |
 | `pg_kcache_reset`             | Reset pg_stat_kcache statistics. Note: also resets `pg_stat_statements` statistics.                                                                               |
 
 ---
