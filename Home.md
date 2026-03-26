@@ -18,7 +18,7 @@ _Status: Production/Stable_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features schema introspection and migration tracking, deterministic error handling, connection pooling, dual HTTP transport (Streamable HTTP + legacy SSE), OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**248 specialized tools** · **21 resources** · **19 AI-powered prompts**
+**248 specialized tools** · **22 resources** · **20 AI-powered prompts**
 
 ---
 
@@ -41,7 +41,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ### 🤖 AI Integration
 
-- **[Resources-and-Prompts](Resources-and-Prompts)** - 21 MCP resources + 19 guided prompts
+- **[Resources-and-Prompts](Resources-and-Prompts)** - 22 MCP resources + 20 guided prompts
 
 ### 🔐 Enterprise Features
 
@@ -56,7 +56,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | ----------------- | ----- | ---------------------------------------------------- |
 | **Tools**         | 248   | Full SQL, JSONB, transactions, performance analysis  |
 | **Resources**     | 22    | Real-time database state snapshots                   |
-| **Prompts**       | 19    | Guided workflows for complex DBA tasks               |
+| **Prompts**       | 20    | Guided workflows for complex DBA tasks               |
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
 | **Introspection** | 6     | Cascade simulation, DDL ordering, schema snapshots   |
 | **Migration**     | 6     | Schema migration tracking and deployment             |
