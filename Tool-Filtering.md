@@ -41,7 +41,7 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | `performance`   | 25    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
 | `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights                          |
 | `monitoring`    | 12    | Database sizes, connections, status                         |
-| `backup`        | 10    | pg_dump, COPY, restore                                      |
+| `backup`        | 13    | pg_dump, COPY, audit backup & restore                       |
 | `schema`        | 13    | Schemas, views, sequences, functions, triggers              |
 | `introspection` | 7     | Dependency graphs, cascade simulation, schema snapshots     |
 | `migration`     | 7     | Schema migration tracking, deployment, status               |

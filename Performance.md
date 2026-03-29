@@ -114,7 +114,7 @@ Measures the combined regex fast-path optimization for SQL injection prevention.
 
 | Benchmark                            | Throughput    | Notes                     |
 | ------------------------------------ | ------------- | ------------------------- |
-| CodeModeSandbox.create() cold start  | ~863 ops/sec  | VM context initialization |
+| CodeModeSandbox.create() cold start  | ~863 ops/sec  | Worker sandbox context initialization |
 | sandbox dispose()                    | ~890 ops/sec  | Cleanup path              |
 | Pool initialization (minInstances=2) | ~340 ops/sec  |                           |
 | validateCode() (safe, 50 chars)      | ~480K ops/sec |                           |

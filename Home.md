@@ -58,8 +58,8 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | **Resources**     | 22    | Real-time database state snapshots                   |
 | **Prompts**       | 20    | Guided workflows for complex DBA tasks               |
 | **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
-| **Introspection** | 6     | Cascade simulation, DDL ordering, schema snapshots   |
-| **Migration**     | 6     | Schema migration tracking and deployment             |
+| **Introspection** | 7     | Cascade simulation, DDL ordering, schema snapshots   |
+| **Migration**     | 7     | Schema migration tracking and deployment             |
 | **Error Model**   | —     | Structured `{success, error, code, category, suggestion}` on every tool |
 | **Token Estimates** | —   | `_meta.tokenEstimate` on every response; `metrics.tokenEstimate` in Code Mode |
 
@@ -74,7 +74,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `performance`   | 25    | EXPLAIN, query analysis, optimization, anomaly detection |
 | `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights    |
 | `monitoring`    | 12    | Database sizes, connections, status   |
-| `backup`        | 12    | pg_dump, COPY, audit backup & restore |
+| `backup`        | 13    | pg_dump, COPY, audit backup & restore |
 | `schema`        | 13    | Schemas, views, sequences, functions  |
 | `introspection` | 7     | Dependency graphs, cascade simulation |
 | `migration`     | 7     | Schema migration tracking             |

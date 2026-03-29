@@ -96,7 +96,9 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
         "POSTGRES_DATABASE",
         "writenotenow/postgres-mcp:latest",
         "--tool-filter",
-        "codemode"
+        "codemode",
+        "--audit-log",
+        "/tmp/postgres-logs/audit.jsonl"
       ],
       "env": {
         "POSTGRES_HOST": "host.docker.internal",

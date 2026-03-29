@@ -1,5 +1,15 @@
 # Wiki Changelog
 
+## 2026-03-29: Wiki Parity Sync for v2.3.0
+
+The `postgres-mcp.wiki` documentation has been thoroughly audited and synchronized with the production-ready v2.3.0 architectural baseline and sources of truth. 
+
+### Key Documentation Changes
+- **Tool Count Accuracy**: Reconciled tool counts across `Home.md` and `Tool-Filtering.md` (Introspection to 7, Migration to 7, Backup to 13) to correctly reflect their groups.
+- **AI Prompts Expansion**: Added the newly implemented `pg_safe_restore_workflow` to `Resources-and-Prompts.md`, increasing the AI-powered prompt count to 20.
+- **Code Mode Architecture**: Updated `Code-Mode.md` and `Performance.md` to clarify the transition from a traditional VM context to the true V8 isolate worker thread architecture.
+- **Docker Audit Compliance**: Augmented the Docker installation blocks in `Quick-Start.md` to enforce the `--audit-log` parameter, mirroring the main repository's configuration standards.
+
 ## 2026-03-29: Audit Log Rotation Archiving
 
 The `AuditLogger` has been seamlessly updated to support a 5-tiered retention chain natively. Previously, when the active JSONL log exceeded its file size limit, it would be rotated to a single `.1` backup, strictly discarding any older data. 

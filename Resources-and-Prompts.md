@@ -1,6 +1,6 @@
 # Resources and Prompts
 
-postgres-mcp provides **22 MCP Resources** for real-time database state and **19 AI-powered Prompts** for guided workflows.
+postgres-mcp provides **22 MCP Resources** for real-time database state and **20 AI-powered Prompts** for guided workflows.
 
 ---
 
@@ -47,7 +47,7 @@ Resources provide instant snapshots of database state without writing queries. A
 
 ---
 
-## MCP Prompts (19)
+## MCP Prompts (20)
 
 Prompts provide step-by-step guidance for complex database tasks. Instead of figuring out which tools to use, invoke a prompt and follow its workflow.
 
@@ -74,6 +74,7 @@ Prompts provide step-by-step guidance for complex database tasks. Instead of fig
 | Prompt               | Description                                 | Required Groups          |
 | -------------------- | ------------------------------------------- | ------------------------ |
 | `pg_backup_strategy` | Enterprise backup planning with RTO/RPO     | core, monitoring, backup |
+| `pg_safe_restore_workflow` | 6-step safe restore playbook with `restoreAs` | backup                   |
 | `pg_tool_index`      | Lazy hydration - compact index of all tools | any                      |
 
 ### Extension Setup Guides
