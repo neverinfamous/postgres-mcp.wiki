@@ -130,7 +130,7 @@ The `summary` block gives agents session-level token consumption visibility with
 
 ## Log Rotation
 
-The audit log rotates automatically when it exceeds `AUDIT_LOG_MAX_SIZE` (default: 10MB). On rotation, the current file is renamed to `.1` and a fresh file is started. Only 1 rotated file is kept.
+The audit log rotates automatically when it exceeds `AUDIT_LOG_MAX_SIZE` (default: 10MB). On rotation, the current file cascades down a 5-tiered rotation chain (e.g., `.4` becomes `.5`, and the active log rotates to `.1`). A maximum of 5 rotated archive files are securely kept natively.
 
 For container deployments using `--audit-log stderr`, rotation is unnecessary—the orchestrator handles log management.
 

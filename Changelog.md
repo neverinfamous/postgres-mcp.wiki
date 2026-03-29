@@ -1,5 +1,13 @@
 # Wiki Changelog
 
+## 2026-03-29: Audit Log Rotation Archiving
+
+The `AuditLogger` has been seamlessly updated to support a 5-tiered retention chain natively. Previously, when the active JSONL log exceeded its file size limit, it would be rotated to a single `.1` backup, strictly discarding any older data. 
+
+### Key Documentation Changes
+- **Log Archiving Supported**: Audit log rotation now automatically cascades `.1` through `.5`, securely preserving up to 5 complete JSONL log files safely before older data is retired.
+- **Log Archiving Formal Verification**: Added deterministic Playwright E2E coverage for the `AuditLogger` file rotation boundary testing cross-file thresholds natively.
+
 ## 2026-03-26: Tool Filtering Simplification
 
 The postgres-mcp architecture has fundamentally shifted to a **Code Mode-first** and **groups-centric** model. All legacy predefined "shortcut bundles" (such as `starter`, `dev-schema`, `ai-vector`, etc.) have been completely deprecated and removed from the codebase to reduce maintenance overhead and complexity.
