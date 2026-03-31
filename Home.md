@@ -41,7 +41,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ### 🤖 AI Integration
 
-- **[Resources-and-Prompts](Resources-and-Prompts)** - 22 MCP resources + 20 guided prompts
+- **[Resources-and-Prompts](Resources-and-Prompts)** - 23 MCP resources + 20 guided prompts
 
 ### 🔐 Enterprise Features
 
@@ -50,18 +50,20 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ---
 
-## ⭐ Key Capabilities
+## 🎯 What Sets Us Apart
 
-| Category          | Count | Highlights                                           |
-| ----------------- | ----- | ---------------------------------------------------- |
-| **Tools**         | 248   | Full SQL, JSONB, transactions, performance analysis  |
-| **Resources**     | 22    | Real-time database state snapshots                   |
-| **Prompts**       | 20    | Guided workflows for complex DBA tasks               |
-| **Extensions**    | 8     | pgvector, PostGIS, pg_cron, pg_partman, and more     |
-| **Introspection** | 7     | Cascade simulation, DDL ordering, schema snapshots   |
-| **Migration**     | 7     | Schema migration tracking and deployment             |
-| **Error Model**   | —     | Structured `{success, error, code, category, suggestion}` on every tool |
-| **Token Estimates** | —   | `_meta.tokenEstimate` on every response; `metrics.tokenEstimate` in Code Mode |
+| Feature                                | Description                                                                                                                                                                                                                                                                                                  |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Code Mode (V8 Isolate)**             | **Massive Token Savings:** Execute complex, multi-step operations inside a secure, true V8 isolate (`worker_threads`). Stop burning tokens on back-and-forth tool calls and reduce your AI overhead by up to 90%.                                                                                                       |
+| **Deterministic Error Handling**       | No more cryptic database errors causing AI hallucinations. We intercept and translate raw SQL exceptions into clear, actionable advice so your agent knows exactly how to recover without guessing.                                                                                                                                            |
+| **248 Token-Optimized Tools**          | The largest PostgreSQL toolset on the MCP registry. Every query uses zero-cost token estimation and smart dataset truncation, ensuring agents always see the big picture without blowing their context windows.                                                                                                            |
+| **OAuth 2.1 + Granular Control**       | Real enterprise security. Authenticate via OAuth 2.1 and control exactly who can read, write, or administer your database with precision scopes mapped down to the specific tool layer.                                                                                                                                                           |
+| **Audit Trails & Semantic Diffing**    | Total accountability. Track exactly what your AI is doing with detailed JSON logs, automatically snapshot schemas before mutations, and confidently review semantic row-by-row diffs before restoring data.                                                                                                                                                         |
+| **23 Resources & 20 Prompts**          | Instant database meta-awareness. Agents automatically read real-time health, performance, and replication metrics, and can invoke built-in prompt workflows for query tuning and schema design.                                                                                                                                                                               |
+| **Introspection & Migrations**         | Prevent costly mistakes. Let your AI simulate the cascade impact of schema changes, safely order foreign-key updates, and track migration history automatically.                                                                                                                                                                        |
+| **8 Extension Ecosystems**             | Ready for advanced workloads. First-class API support for **pgvector** (AI search), **PostGIS** (geospatial), **pg_cron**, **pgcrypto**, and more—all strictly typed and validated out of the box.                                                                                                                                                                              |
+| **Smart Tool Filtering**               | Give your agent exactly what it needs without overflowing IDE limits. Dynamically compile your server with any combination of our 22 distinct tool groups.                                                                                                                                                                           |
+| **Enterprise Infrastructure**          | Built for production. Blazing fast (millions of ops/sec), protected against SQL injection, features high-performance connection pooling, and supports both Streamable HTTP and Legacy SSE protocols simultaneously.                                                                                                                                                                  |
 
 ### Tool Groups (22)
 
