@@ -1,5 +1,14 @@
 # Wiki Changelog
 
+## 2026-03-31: Architectural & Security Parity Sync for v3.0.0
+
+The `postgres-mcp.wiki` documentation has been comprehensively updated to reflect the architectural leap and production-readiness of the upcoming **v3.0.0** release.
+
+### Key Documentation Changes
+- **Marketing Matrix Injection**: The `Home.md` page now prominently features the "🎯 What Sets Us Apart" matrix, ensuring immediate visibility of V8 isolate token savings, 248 token-optimized tools, and deterministic error handling.
+- **Code Mode V8 Isolate Verification**: Extensively purged outdated generic "JavaScript sandbox" references across `Code-Mode.md` and `Tool-Filtering.md`, explicitly declaring the use of a secure, true V8 isolate (`worker_threads`).
+- **Resource Count Parity**: Rectified lagging resource counts across `Home.md` and `Resources-and-Prompts.md`, accurately bumping the total to 23 with the inclusion of the new `postgres://help/{group}` dynamic resource.
+- **Advanced HTTP Security Protections**: Documented critical `MCP_REQUEST_TIMEOUT` and `MCP_HEADERS_TIMEOUT` environment configurations inside `OAuth-and-Security.md` for Slowloris DoS mitigation, alongside the implementation of `validateHostHeader()` for strict DNS rebinding defense.
 ## 2026-03-29: Wiki Parity Sync for v2.3.0
 
 The `postgres-mcp.wiki` documentation has been thoroughly audited and synchronized with the production-ready v2.3.0 architectural baseline and sources of truth. 
