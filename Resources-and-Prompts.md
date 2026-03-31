@@ -4,7 +4,7 @@ postgres-mcp provides **22 MCP Resources** for real-time database state and **20
 
 ---
 
-## MCP Resources (22)
+## MCP Resources (23)
 
 Resources provide instant snapshots of database state without writing queries. AI assistants read these automatically to understand your database context.
 
@@ -44,6 +44,7 @@ Resources provide instant snapshots of database state without writing queries. A
 | **Extensions** | `postgres://extensions` | Extension inventory with recommendations      |
 | **Insights**   | `postgres://insights`   | AI-appended business insight memo             |
 | **Audit**      | `postgres://audit`      | Audit trail with token summary and top tools  |
+| **Help**       | `postgres://help/{group}`| Group-specific help and workflow documentation|
 
 ---
 

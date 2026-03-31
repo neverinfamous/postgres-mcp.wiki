@@ -18,7 +18,7 @@ _Status: Production/Stable_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol. It features schema introspection and migration tracking, deterministic error handling, connection pooling, dual HTTP transport (Streamable HTTP + legacy SSE), OAuth 2.1 authentication, Code Mode for token efficiency, flexible tool filtering, and support for 8 PostgreSQL extensions.
 
-**248 specialized tools** · **22 resources** · **20 AI-powered prompts**
+**248 specialized tools** · **23 resources** · **20 AI-powered prompts**
 
 ---
 

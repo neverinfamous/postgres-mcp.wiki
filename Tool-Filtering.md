@@ -2,7 +2,7 @@
 
 AI IDEs like Cursor have tool limits. With 248 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
-> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure JavaScript sandbox providing access to all 248 tools' worth of capability with up to 90% token savings.
+> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure, true V8 isolate providing access to all 248 tools' worth of capability with up to 90% token savings. See [Presets](#presets-by-task) for alternatives.
 
 ---
 

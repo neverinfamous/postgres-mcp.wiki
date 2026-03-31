@@ -155,7 +155,8 @@ When using [HTTP transport](HTTP-Transport), the server applies multiple layers 
 | Feature                     | Description                                                                   |
 | --------------------------- | ----------------------------------------------------------------------------- |
 | **7 Security Headers**      | X-Content-Type-Options, X-Frame-Options, CSP, Cache-Control, Referrer-Policy (no-referrer), Permissions-Policy, opt-in HSTS |
-| **Server Timeouts**         | Request (120s), keep-alive (65s), and headers (66s) timeouts prevent slowloris-style DoS |
+| **Server Timeouts**         | Configurable timeouts prevent Slowloris DoS (via `MCP_REQUEST_TIMEOUT` and `MCP_HEADERS_TIMEOUT`) |
+| **DNS Rebinding**           | Enforces `validateHostHeader` to strictly match permissible client origins    |
 | **Rate Limiting**           | 100 requests/minute per IP with Retry-After header on 429 responses           |
 | **Health Check Bypass**     | `/health` always serves regardless of rate-limit state (monitoring-safe)      |
 | **Trust Proxy**             | Opt-in `trustProxy` for correct X-Forwarded-For IP extraction behind reverse proxies |
