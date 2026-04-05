@@ -1,5 +1,13 @@
 # Wiki Changelog
 
+## 2026-04-05: Documentation Parity Sync
+
+The `postgres-mcp.wiki` documentation has been thoroughly audited and synchronized to align exactly with the latest `v3.0.0` repository source of truths.
+
+### Key Documentation Changes
+- **Tool Group Descriptions**: Synchronized the detailed descriptions within the Tool Groups table across both `Home.md` and `Tool-Filtering.md` to precisely mirror the canonical descriptions in `README.md`.
+- **Resource Count Accuracy**: Corrected a trailing typographical error in the introductory paragraph of `Resources-and-Prompts.md`, explicitly clarifying the total count as **23 MCP Resources** rather than 22.
+
 ## 2026-03-31: Architectural & Security Parity Sync for v3.0.0
 
 The `postgres-mcp.wiki` documentation has been comprehensively updated to reflect the architectural leap and production-readiness of the upcoming **v3.0.0** release.

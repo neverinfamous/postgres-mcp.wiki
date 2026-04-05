@@ -31,30 +31,30 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 > [!IMPORTANT]
 > All tool groups include **Code Mode** (`pg_execute_code`) by default. To exclude it, add `-codemode` to your filter: `--tool-filter cron,pgcrypto,-codemode`
 
-| Group           | Tools | Description                                                 |
-| --------------- | ----- | ----------------------------------------------------------- |
-| `codemode`      | 1     | Code Mode (sandboxed code execution) 🌟 **Recommended**     |
-| `core`          | 21    | Read/write queries, tables, indexes, convenience/drop tools |
-| `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints                         |
-| `jsonb`         | 21    | JSONB manipulation, queries, pretty-print                   |
-| `text`          | 14    | Full-text search, fuzzy matching                            |
+| Group           | Tools | Description                                                           |
+| --------------- | ----- | --------------------------------------------------------------------- |
+| `codemode`      | 1     | Code Mode (sandboxed code execution) 🌟 **Recommended**               |
+| `core`          | 21    | Read/write queries, tables, indexes, convenience/drop tools           |
+| `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints, status                           |
+| `jsonb`         | 21    | JSONB manipulation, queries, and pretty-print                         |
+| `text`          | 14    | Full-text search, fuzzy matching                                      |
 | `performance`   | 25    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
-| `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights                          |
-| `monitoring`    | 12    | Database sizes, connections, status                         |
-| `backup`        | 13    | pg_dump, COPY, audit backup & restore                       |
-| `schema`        | 13    | Schemas, views, sequences, functions, triggers              |
-| `introspection` | 7     | Dependency graphs, cascade simulation, schema snapshots     |
-| `migration`     | 7     | Schema migration tracking, deployment, status               |
-| `partitioning`  | 7     | Native partition management                                 |
-| `stats`         | 20    | Statistical analysis                                        |
-| `vector`        | 17    | pgvector (AI/ML similarity search)                          |
-| `postgis`       | 16    | PostGIS (geospatial)                                        |
-| `cron`          | 9     | pg_cron (job scheduling)                                    |
-| `partman`       | 11    | pg_partman (auto-partitioning)                              |
-| `kcache`        | 8     | pg_stat_kcache (OS-level stats)                             |
-| `citext`        | 7     | citext (case-insensitive text)                              |
-| `ltree`         | 9     | ltree (hierarchical data)                                   |
-| `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                |
+| `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights                                    |
+| `monitoring`    | 12    | Database sizes, connections, status                                   |
+| `backup`        | 13    | pg_dump, COPY, restore, audit backups                                 |
+| `schema`        | 13    | Schemas, views, sequences, functions, triggers                        |
+| `introspection` | 7     | Dependency graphs, cascade simulation, schema analysis                |
+| `migration`     | 7     | Schema migration tracking and management                              |
+| `partitioning`  | 7     | Native partition management                                           |
+| `stats`         | 20    | Statistical analysis, window functions, outlier detection             |
+| `vector`        | 17    | pgvector (AI/ML similarity search)                                    |
+| `postgis`       | 16    | PostGIS (geospatial)                                                  |
+| `cron`          | 9     | pg_cron (job scheduling)                                              |
+| `partman`       | 11    | pg_partman (auto-partitioning)                                        |
+| `kcache`        | 8     | pg_stat_kcache (OS-level stats)                                       |
+| `citext`        | 7     | citext (case-insensitive text)                                        |
+| `ltree`         | 9     | ltree (hierarchical data)                                             |
+| `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                          |
 
 ---
 

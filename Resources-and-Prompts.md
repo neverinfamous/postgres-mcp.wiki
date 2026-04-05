@@ -1,6 +1,6 @@
 # Resources and Prompts
 
-postgres-mcp provides **22 MCP Resources** for real-time database state and **20 AI-powered Prompts** for guided workflows.
+postgres-mcp provides **23 MCP Resources** for real-time database state and **20 AI-powered Prompts** for guided workflows.
 
 ---
 
