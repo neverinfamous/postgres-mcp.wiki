@@ -134,7 +134,7 @@ CREATE EXTENSION IF NOT EXISTS pg_stat_kcache;
 | `pg_kcache_query_stats`       | Query-level CPU/IO statistics   |
 | `pg_kcache_top_cpu`           | Queries by CPU usage            |
 | `pg_kcache_top_io`            | Queries by I/O usage            |
-| `pg_kcache_database_stats`    | Database-level resource stats   |
+| `pg_kcache_database_stats`    | Database-level resource stats (all databases if no database specified) |
 | `pg_kcache_resource_analysis` | Resource usage analysis         |
 | `pg_kcache_reset`             | Reset statistics                |
 
