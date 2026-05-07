@@ -1,5 +1,14 @@
 # Wiki Changelog
 
+## 2026-05-07: Security Tool Group Integration
+
+The `postgres-mcp.wiki` documentation has been comprehensively updated to reflect the addition of the **Security tool group** (9 tools), bringing the total to **257 tools across 23 groups**.
+
+### Key Documentation Changes
+- **Tool Count Accuracy**: Synchronized all tool (248→257) and group (22→23) references across `Home.md`, `Tool-Filtering.md`, `Tool-Reference.md`, `Code-Mode.md`, `Quick-Start.md`, `HTTP-Transport.md`, and `Troubleshooting.md`.
+- **Security Tool Group**: Added the `security` row to tool groups tables in `Home.md` and `Tool-Filtering.md`, and appended the full 9-tool reference section to `Tool-Reference.md`.
+- **Code Mode API**: Added `pg.security` API group documentation to `Code-Mode.md` with all 9 method mappings.
+
 ## 2026-04-05: Documentation Parity Sync
 
 The `postgres-mcp.wiki` documentation has been thoroughly audited and synchronized to align exactly with the latest `v3.0.0` repository source of truths.
