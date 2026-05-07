@@ -1,8 +1,8 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 257 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 269 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
-> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure, true V8 isolate providing access to all 257 tools' worth of capability with up to 90% token savings. See [Presets](#presets-by-task) for alternatives.
+> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure, true V8 isolate providing access to all 269 tools' worth of capability with up to 90% token savings. See [Presets](#presets-by-task) for alternatives.
 
 ---
 
@@ -26,7 +26,7 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 
 ---
 
-## Tool Groups (23 Available)
+## Tool Groups (24 Available)
 
 > [!IMPORTANT]
 > All tool groups include **Code Mode** (`pg_execute_code`) by default. To exclude it, add `-codemode` to your filter: `--tool-filter cron,pgcrypto,-codemode`
@@ -51,11 +51,12 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | `postgis`       | 16    | PostGIS (geospatial)                                                  |
 | `cron`          | 9     | pg_cron (job scheduling)                                              |
 | `partman`       | 11    | pg_partman (auto-partitioning)                                        |
-| `kcache`        | 8     | pg_stat_kcache (OS-level stats)                                       |
+| `kcache`        | 7     | pg_stat_kcache (OS-level stats)                                       |
 | `citext`        | 7     | citext (case-insensitive text)                                        |
 | `ltree`         | 9     | ltree (hierarchical data)                                             |
 | `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                          |
 | `security`      | 9     | Security auditing, SSL, firewall, data masking, privilege analysis    |
+| `roles`         | 12    | Role management, privileges, membership, RLS                         |
 
 ---
 
@@ -93,7 +94,7 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ### Recommended (1 tool)
 
-Code Mode connects securely to a sandbox and lets the AI use all 257 API boundaries context-free:
+Code Mode connects securely to a sandbox and lets the AI use all 269 API boundaries context-free:
 
 ```json
 {

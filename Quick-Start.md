@@ -71,7 +71,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 }
 ```
 
-> **Note:** Code Mode provides access to all 257 tools via a secure sandbox. See [Tool-Filtering](Tool-Filtering) for other options.
+> **Note:** Code Mode provides access to all 269 tools via a secure sandbox. See [Tool-Filtering](Tool-Filtering) for other options.
 
 ### Docker Configuration
 
@@ -177,4 +177,4 @@ node dist/cli.js list-tools
 - **[HTTP-Transport](HTTP-Transport)** - Remote access via Streamable HTTP or legacy SSE
 - **[Code-Mode](Code-Mode)** - Enable 70-90% token reduction
 - **[Extension-Overview](Extension-Overview)** - Explore pgvector, PostGIS, and more
-- **[Home](Home#tool-groups-23)** - Explore introspection and migration tools for schema analysis and migration tracking
+- **[Home](Home#tool-groups-24)** - Explore introspection and migration tools for schema analysis and migration tracking

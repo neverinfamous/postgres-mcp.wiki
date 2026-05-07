@@ -1,5 +1,15 @@
 # Wiki Changelog
 
+## 2026-05-07: Roles Tool Group Integration
+
+The `postgres-mcp.wiki` documentation has been updated to reflect the addition of the **Roles tool group** (12 tools), bringing the total to **269 tools across 24 groups**.
+
+### Key Documentation Changes
+- **Tool Count Accuracy**: Synchronized all tool (257→269) and group (23→24) references across `Home.md`, `Tool-Filtering.md`, `Tool-Reference.md`, `Code-Mode.md`, `Quick-Start.md`, `HTTP-Transport.md`, and `Troubleshooting.md`.
+- **Roles Tool Group**: Added the `roles` row to tool groups tables in `Home.md` and `Tool-Filtering.md`, and appended the full 12-tool reference section to `Tool-Reference.md`.
+- **Code Mode API**: Added `pg.roles` API group documentation to `Code-Mode.md` with all 12 method mappings.
+- **Bug Fix**: Corrected `kcache` tool count from 8 to 7 across all pages.
+
 ## 2026-05-07: Security Tool Group Integration
 
 The `postgres-mcp.wiki` documentation has been comprehensively updated to reflect the addition of the **Security tool group** (9 tools), bringing the total to **257 tools across 23 groups**.

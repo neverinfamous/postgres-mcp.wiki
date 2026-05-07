@@ -35,7 +35,7 @@ Every postgres-mcp tool returns a structured response — never a raw exception.
 - **No raw exceptions** — You will never see an unstructured MCP error from a tool call
 - **No silent failures** — Empty results for nonexistent objects return explicit errors instead of `{count: 0}`
 - **Actionable context** — Error messages include the object name, schema, and often a `suggestion` field
-- **Consistent contract** — The same `{success, error, code, category, suggestion, recoverable}` shape across all 257 tools
+- **Consistent contract** — The same `{success, error, code, category, suggestion, recoverable}` shape across all 269 tools
 
 ---
 
