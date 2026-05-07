@@ -1,5 +1,15 @@
 # Wiki Changelog
 
+## 2026-05-07: Document Store Tool Group Integration
+
+The `postgres-mcp.wiki` documentation has been updated to reflect the addition of the **Document Store tool group** (9 tools), bringing the total to **278 tools across 25 groups**.
+
+### Key Documentation Changes
+- **Tool Count Accuracy**: Synchronized all tool (269→278) and group (24→25) references across `Home.md`, `Tool-Filtering.md`, `Tool-Reference.md`, `Code-Mode.md`, `Quick-Start.md`, `HTTP-Transport.md`, and `Troubleshooting.md`.
+- **Document Store Tool Group**: Added the `docstore` row to tool groups tables in `Home.md` and `Tool-Filtering.md`, and appended the full 9-tool reference section to `Tool-Reference.md`.
+- **Code Mode API**: Added `pg.docstore` API group documentation to `Code-Mode.md` with all 9 method mappings.
+- **Resources & Prompts**: Added `postgres://docstore` resource and `pg_setup_docstore` prompt to `Resources-and-Prompts.md`.
+
 ## 2026-05-07: Roles Tool Group Integration
 
 The `postgres-mcp.wiki` documentation has been updated to reflect the addition of the **Roles tool group** (12 tools), bringing the total to **269 tools across 24 groups**.

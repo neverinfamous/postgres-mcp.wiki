@@ -1,10 +1,10 @@
 # Resources and Prompts
 
-postgres-mcp provides **23 MCP Resources** for real-time database state and **20 AI-powered Prompts** for guided workflows.
+postgres-mcp provides **24 MCP Resources** for real-time database state and **21 AI-powered Prompts** for guided workflows.
 
 ---
 
-## MCP Resources (23)
+## MCP Resources (24)
 
 Resources provide instant snapshots of database state without writing queries. AI assistants read these automatically to understand your database context.
 
@@ -45,10 +45,11 @@ Resources provide instant snapshots of database state without writing queries. A
 | **Insights**   | `postgres://insights`   | AI-appended business insight memo             |
 | **Audit**      | `postgres://audit`      | Audit trail with token summary and top tools  |
 | **Help**       | `postgres://help/{group}`| Group-specific help and workflow documentation|
+| **Docstore**   | `postgres://docstore`   | JSONB document collection overview            |
 
 ---
 
-## MCP Prompts (20)
+## MCP Prompts (21)
 
 Prompts provide step-by-step guidance for complex database tasks. Instead of figuring out which tools to use, invoke a prompt and follow its workflow.
 
@@ -91,6 +92,7 @@ Prompts provide step-by-step guidance for complex database tasks. Instead of fig
 | `pg_setup_citext`    | Complete citext setup for case-insensitive text    | core, citext    |
 | `pg_setup_ltree`     | Complete ltree setup for hierarchical data         | core, ltree     |
 | `pg_setup_pgcrypto`  | Complete pgcrypto setup for cryptographic funcs    | core, pgcrypto  |
+| `pg_setup_docstore`  | Complete docstore setup for document collections   | core, docstore  |
 
 ---
 

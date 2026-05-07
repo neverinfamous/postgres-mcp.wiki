@@ -1,8 +1,8 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 269 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 278 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
-> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure, true V8 isolate providing access to all 269 tools' worth of capability with up to 90% token savings. See [Presets](#presets-by-task) for alternatives.
+> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure, true V8 isolate providing access to all 278 tools' worth of capability with up to 90% token savings. See [Presets](#presets-by-task) for alternatives.
 
 ---
 
@@ -26,7 +26,7 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 
 ---
 
-## Tool Groups (24 Available)
+## Tool Groups (25 Available)
 
 > [!IMPORTANT]
 > All tool groups include **Code Mode** (`pg_execute_code`) by default. To exclude it, add `-codemode` to your filter: `--tool-filter cron,pgcrypto,-codemode`
@@ -57,6 +57,7 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                          |
 | `security`      | 9     | Security auditing, SSL, firewall, data masking, privilege analysis    |
 | `roles`         | 12    | Role management, privileges, membership, RLS                         |
+| `docstore`      | 9     | JSONB document collections (NoSQL-style CRUD, indexing)              |
 
 ---
 
@@ -94,7 +95,7 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ### Recommended (1 tool)
 
-Code Mode connects securely to a sandbox and lets the AI use all 269 API boundaries context-free:
+Code Mode connects securely to a sandbox and lets the AI use all 278 API boundaries context-free:
 
 ```json
 {

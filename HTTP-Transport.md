@@ -211,7 +211,7 @@ Because the E2E server runs in an isolated Node process, its execution paths do 
 - Referrer-Policy enforcement (no-referrer)
 - trustProxy X-Forwarded-For handling
 - Live tool dispatching through the active socket
-- Payload contract validation (response shapes for all 24 tool groups)
+- Payload contract validation (response shapes for all 25 tool groups)
 - Bearer token authentication (`--auth-token`) with public path exemptions
 - Stateless mode (`--stateless`) endpoint restrictions
 

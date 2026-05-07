@@ -1,6 +1,6 @@
 # Code Mode
 
-**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 269 tools through a secure, true V8 isolate (`worker_threads`), eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
+**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 278 tools through a secure, true V8 isolate (`worker_threads`), eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **production-ready V8 isolate sandbox** (worker thread) using MessagePort RPC with multiple layers of security. All `pg.*` API calls execute against the database within the sandbox, providing:
 
@@ -8,7 +8,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **Resource Limits** — strict V8 heap allocations and isolated event loops
 - **Rate limiting** — 60 executions per minute per client
 - **Hard timeouts** — configurable execution limit (default 30s)
-- **Full API access** — all 24 tool groups are available via `pg.*` (e.g., `pg.core.readQuery()`, `pg.jsonb.extract()`, `pg.introspection.dependencyGraph()`)
+- **Full API access** — all 25 tool groups are available via `pg.*` (e.g., `pg.core.readQuery()`, `pg.jsonb.extract()`, `pg.introspection.dependencyGraph()`)
 - **Requires `admin` OAuth scope** — execution is logged for audit
 
 ---
@@ -80,6 +80,7 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 | `pg.pgcrypto`      | `hash`, `encrypt`, `decrypt`, `genRandomUuid`, etc.                                                                                    | `pg.pgcrypto.hash({data, algorithm})`            |
 | `pg.security`      | `audit`, `firewallStatus`, `firewallRules`, `sslStatus`, `encryptionStatus`, `passwordValidate`, `maskData`, `userPrivileges`, `sensitiveTables` | `pg.security.audit()`                            |
 | `pg.roles`         | `list`, `create`, `drop`, `attributes`, `grants`, `grant`, `assign`, `revoke`, `userRoles`, `set`, `rlsEnable`, `rlsPolicies`                    | `pg.roles.list()`                                |
+| `pg.docstore`      | `listCollections`, `createCollection`, `dropCollection`, `collectionInfo`, `find`, `add`, `modify`, `remove`, `createIndex`                       | `pg.docstore.find({collection, filter})`         |
 
 ### Naming Convention
 
@@ -184,7 +185,7 @@ Code Mode (`codemode` group) is **automatically included in all tool groups**. Y
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 269 tools' worth of capability through the `pg.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 278 tools' worth of capability through the `pg.*` API:
 
 ```json
 {
@@ -210,7 +211,7 @@ If you control your own setup, you can run with **only Code Mode enabled** — a
 }
 ```
 
-This exposes just `pg_execute_code`. The agent writes JavaScript against the typed `pg.*` SDK — composing queries, chaining operations across all 24 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
+This exposes just `pg_execute_code`. The agent writes JavaScript against the typed `pg.*` SDK — composing queries, chaining operations across all 25 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
 
 ---
 
