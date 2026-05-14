@@ -1,5 +1,13 @@
 # Wiki Changelog
 
+## 2026-05-14: Documentation Parity & Tool Count Synchronization
+
+The `postgres-mcp.wiki` documentation has been updated to fix an inconsistency in the reported tool counts for specific groups, and to accurately map the new groups to the Audit Trail scopes.
+
+### Key Documentation Changes
+- **Tool Count Accuracy**: Synchronized the tool counts for `kcache` (7?8), `security` (9?10), `roles` (12?13), and `docstore` (9?10) in the Tool Groups tables across `Home.md` and `Tool-Filtering.md` to properly include the Code Mode modifier.
+- **Audit Trail Updates**: Integrated `security`, `roles`, and `docstore` into the OAuth scopes mapping in `Audit-Trail.md`.
+
 ## 2026-05-07: Document Store Tool Group Integration
 
 The `postgres-mcp.wiki` documentation has been updated to reflect the addition of the **Document Store tool group** (9 tools), bringing the total to **278 tools across 25 groups**.

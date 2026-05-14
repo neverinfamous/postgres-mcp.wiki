@@ -96,9 +96,9 @@ Write and admin tools are **always** logged. Read-scoped tools are logged only w
 
 | Scope   | Groups / Tools                     | Logged? |
 | ------- | ---------------------------------- | ------- |
-| `read`  | core (read-only tools), schema, jsonb, text, stats, monitoring, performance, vector, postgis, introspection, kcache, citext, ltree, pgcrypto | ⚡ Opt-in (`--audit-reads`) |
-| `write` | transactions, migration, **core write tools** (`pg_write_query`, `pg_create_table`, `pg_create_index`, `pg_upsert`, `pg_batch_insert`) | ✅ Always |
-| `admin` | admin, backup, cron, partman, partitioning, codemode, **core destructive tools** (`pg_drop_table`, `pg_drop_index`, `pg_truncate`) | ✅ Always |
+| `read`  | core (read-only tools), schema, jsonb, text, stats, monitoring, performance, vector, postgis, introspection, kcache, citext, ltree, pgcrypto, security, docstore | ⚡ Opt-in (`--audit-reads`) |
+| `write` | transactions, migration, **core write tools** (`pg_write_query`, `pg_create_table`, `pg_create_index`, `pg_upsert`, `pg_batch_insert`), **docstore write tools** | ✅ Always |
+| `admin` | admin, backup, cron, partman, partitioning, roles, codemode, **core destructive tools** (`pg_drop_table`, `pg_drop_index`, `pg_truncate`), **docstore admin tools** | ✅ Always |
 
 Read entries are **compact** — `args`, `user`, and `scopes` are omitted to keep per-entry size around ~100 bytes.
 
