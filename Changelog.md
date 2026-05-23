@@ -1,5 +1,13 @@
 # Wiki Changelog
 
+## 2026-05-23: Fleet-Standard Code Mode Security Hardening
+
+The `postgres-mcp.wiki` documentation has been updated to reflect the fleet-standard security hardening applied to the Code Mode sandbox.
+
+### Key Documentation Changes
+- **Code Mode Security** (`Code-Mode.md`): Replaced brief security bullet list with comprehensive defense-in-depth breakdown — V8 `codeGeneration` restrictions, frozen prototypes (30 builtins), Proxy nullification, 18 static blocked patterns (including bracket-notation constructor), streaming egress boundary enforcement (`CODE_MODE_MAX_RESULT_SIZE`), RPC allowlist validation, and `CODEMODE_ISOLATION`/`CODE_MODE_MAX_RESULT_SIZE` configuration table.
+- **OAuth & Security** (`OAuth-and-Security.md`): Expanded Code Mode Security section with full fleet-standard protection list matching `Code-Mode.md`.
+
 ## 2026-05-14: Documentation Parity & Tool Count Synchronization
 
 The `postgres-mcp.wiki` documentation has been updated to fix an inconsistency in the reported tool counts for specific groups, and to accurately map the new groups to the Audit Trail scopes.

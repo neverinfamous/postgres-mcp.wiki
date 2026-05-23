@@ -100,13 +100,19 @@ Access control is managed through OAuth scopes in the token:
 
 ## Code Mode Security
 
-Code Mode (`pg_execute_code`) requires the `admin` scope and enforces:
+Code Mode (`pg_execute_code`) requires the `admin` scope and enforces defense-in-depth security:
 
+- **V8 `codeGeneration` disabled** — `strings: false, wasm: false` blocks `eval()` and `Function()` at the engine level
+- **Frozen prototypes** — all built-in prototypes frozen to prevent dynamic constructor chain escapes
+- **18 blocked patterns** — static regex rules reject `require()`, `import()`, `eval()`, `Function()`, `constructor.constructor`, `['constructor']`, `__proto__`, `Reflect.*`, `Symbol.*`, `new Proxy()`, filesystem, and network access
+- **Proxy nullified** — `Proxy` constructor set to `undefined`
+- **RPC allowlist** — host-side validation rejects any worker RPC call not in the original serialized bindings
+- **Streaming egress boundary** — result serialization aborted mid-flight above `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
 - **Rate limiting:** 60 executions/minute
-- **Blocked operations:** `require()`, `process`, `eval()`, filesystem, network
-- **Isolation:** Sandboxed V8 context
+- **Hard timeout:** 30s (configurable)
+- **Isolation:** True V8 isolate (`worker_threads`) or in-process `vm` module (via `CODEMODE_ISOLATION`)
 
-See [Code-Mode](Code-Mode) for full documentation.
+See [Code-Mode](Code-Mode#security-constraints) for full documentation.
 
 ---
 

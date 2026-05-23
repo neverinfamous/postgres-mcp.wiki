@@ -137,20 +137,47 @@ const coreApi = pg.core.help(); // Group-specific methods and examples
 
 ## Security Constraints
 
-Code Mode enforces strict security:
+Code Mode enforces strict, defense-in-depth security across multiple layers:
 
-### Blocked Operations
+### V8 Engine Restrictions
 
-- `require()` - No module imports
-- `process` - No process access
-- `eval()` - No dynamic code execution
-- Filesystem access - No file operations
-- Network requests - No external HTTP calls
+- **`codeGeneration: { strings: false, wasm: false }`** — V8 engine-level flag that prevents `eval()` and `Function()` construction from strings, blocking dynamic code generation entirely
+- **Frozen prototypes** — all built-in prototypes (Object, Function, Array, Error, Map, Set, Promise, Date, ArrayBuffer, DataView, typed arrays, JSON, Math) frozen inside the vm context to prevent dynamic constructor chain escapes (e.g., `Error()['con'+'structor']['con'+'structor']('return process')()`)
+- **Proxy nullified** — `Proxy` constructor set to `undefined` in the sandbox to prevent meta-object protocol abuse
+
+### Blocked Operations (18 Static Patterns)
+
+- `require()`, `import()` — No module imports
+- `eval()`, `Function()` — No dynamic code execution (also blocked at V8 level)
+- `process`, `global`, `globalThis` — No runtime access
+- `constructor.constructor`, `['constructor']` — No constructor chain traversal
+- `__proto__` — No prototype pollution
+- `Reflect.*`, `Symbol.*`, `new Proxy()` — No meta-programming
+- `child_process`, `fs.*`, `net.*`, `http.*`, `https.*` — No filesystem/network access
+
+### Egress Boundary
+
+- **Streaming enforcement** — result serialization is aborted mid-flight when the output exceeds the configurable `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB), preventing OOM from materializing oversized payloads before checking their size
+- Configure via `CODE_MODE_MAX_RESULT_SIZE` env var (bytes)
+
+### RPC Allowlist
+
+- **Host-side validation** — every RPC call from the worker is validated against the serialized method bindings, rejecting any `group.method` that wasn't in the original API surface
 
 ### Access Control
 
 - Requires `admin` OAuth scope
 - Rate limited: **60 executions/minute**
+- Hard timeout: **30s** (configurable)
+
+### Configuration
+
+| Variable                    | Default    | Description                                          |
+| --------------------------- | ---------- | ---------------------------------------------------- |
+| `CODEMODE_ISOLATION`        | `worker`   | Isolation mode: `worker` (V8 isolate) or `vm`       |
+| `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max result payload in bytes (cap: 50MB)              |
+
+Set `CODEMODE_ISOLATION=vm` to fall back to the in-process `vm` module sandbox if needed.
 
 ---
 
