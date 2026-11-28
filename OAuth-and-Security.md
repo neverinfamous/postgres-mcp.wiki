@@ -140,7 +140,7 @@ The server exposes metadata at `/.well-known/oauth-protected-resource`.
 
 ## Keycloak Integration
 
-When using Keycloak as your OAuth provider:
+When using Keycloak as your OAuth provider (steps reviewed against Keycloak 26.8.2, the current stable release):
 
 1. Create a realm for postgres-mcp
 2. Create a client with the appropriate scopes
@@ -151,6 +151,8 @@ When using Keycloak as your OAuth provider:
 1. Go to Client → Client Scopes → Dedicated Scope
 2. Add Mapper → Audience
 3. Set the audience value to match `OAUTH_AUDIENCE`
+
+> **Note (Keycloak 26.6+):** `start-dev` binds to `localhost` by default; add `--http-host=0.0.0.0` when running in a container. Keycloak 26.8 no longer adds disabled clients to the token audience, and compares redirect URI/web-origin hostnames case-insensitively.
 
 ---
 
