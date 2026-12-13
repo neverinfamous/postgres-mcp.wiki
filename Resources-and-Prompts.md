@@ -89,13 +89,13 @@ Stateful transports (`stdio` and stateful Streamable HTTP `/mcp`) advertise the 
 
 ### Resource `cacheHint` Metadata (SEP-2549)
 
-Resource definitions and read payloads include `_meta.cacheHint` (`visibility` and `maxAgeMs`) so MCP clients can cache responses safely:
+Resource definitions carry a `cacheHint` (`ttlMs`, `cacheScope`) and read results echo `ttlMs` and `cacheScope` so MCP clients can cache responses safely. Scope is fail-closed (`private` unless explicitly `public`):
 
-| Resource / Template                            | Visibility | `maxAgeMs` | Rationale                                              |
-| ---------------------------------------------- | ---------- | ---------- | ------------------------------------------------------ |
-| `postgres://help`, `postgres://help/{group}`   | `public`   | `3600000` (1h) | Static documentation & group workflow guides           |
-| `postgres://table/{name}`                      | `private`  | `60000` (60s)  | Schema metadata scoped to caller's OAuth authorization |
-| `postgres://audit`, `postgres://metrics`       | `private`  | `0` (0ms)      | Live telemetry and audit streams — never cache         |
+| Resource / Template                            | `cacheScope` | `ttlMs`        | Rationale                                              |
+| ---------------------------------------------- | ------------ | -------------- | ------------------------------------------------------ |
+| `postgres://help`, `postgres://help/{group}`   | `public`     | `3600000` (1h) | Static documentation & group workflow guides           |
+| `postgres://table/{name}`                      | `private`    | `60000` (60s)  | Schema metadata scoped to caller's OAuth authorization |
+| `postgres://audit`, `postgres://metrics`       | `private`    | `0`            | Live telemetry and audit streams — never cache         |
 
 ---
 
