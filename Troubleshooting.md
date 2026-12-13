@@ -165,11 +165,11 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 
 2. **Verify audience claim:**
    - Token must contain the correct `aud` claim
-   - Keycloak: Add Audience mapper to client
+   - Keycloak: Add Audience mapper to client (Client → Client scopes → dedicated scope → Add mapper → Audience) matching `OAUTH_AUDIENCE`
 
-3. **Check issuer URL:**
-   - Must exactly match `OAUTH_ISSUER`
-   - Include trailing `/` if your provider requires it
+3. **Check issuer URL & SSRF/HTTPS guard (v4.0.0+):**
+   - Must exactly match `OAUTH_ISSUER` (include trailing `/` if your provider requires it)
+   - `Disallowed outbound URL protocol: http:` or `resolved to disallowed IP`: non-loopback `OAUTH_ISSUER` / `OAUTH_JWKS_URI` must use `https://` on a non-private IP (e.g., `http://keycloak:8080/...` is blocked). For local Docker dev with Keycloak 26.8.2, share Keycloak's loopback namespace (`network_mode: service:keycloak` with `http://localhost:8080/...`) and pass `--http-host=0.0.0.0` to `start-dev` (Keycloak 26.6+ defaults dev mode to `localhost`).
 
 4. **Clock skew:** Increase tolerance:
    ```bash

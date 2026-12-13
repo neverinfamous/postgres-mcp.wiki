@@ -60,10 +60,17 @@ node dist/cli.js \
 
 **Environment Variables (Optional - auto-discovered):**
 
-| Variable                | Description                          |
-| ----------------------- | ------------------------------------ |
-| `OAUTH_JWKS_URI`        | JSON Web Key Set endpoint            |
-| `OAUTH_CLOCK_TOLERANCE` | Token clock skew tolerance (seconds) |
+| Variable                | Description                                                 |
+| ----------------------- | ----------------------------------------------------------- |
+| `OAUTH_JWKS_URI`        | JSON Web Key Set endpoint (auto-discovered via RFC 8414)    |
+| `OAUTH_CLOCK_TOLERANCE` | Token clock skew tolerance in seconds (default: `60`)       |
+| `OAUTH_RESOURCE_URI`    | Explicit resource identifier advertised in RFC 9728 metadata |
+
+### OAuth 2.1 Security Invariants (v4.0.0+)
+
+- **Fail-closed startup:** When `OAUTH_ENABLED=true`, the server refuses to start if `OAUTH_ISSUER`, `OAUTH_AUDIENCE`, or a reachable `OAUTH_JWKS_URI` is missing.
+- **HTTPS + DNS-pinned SSRF protection:** Outbound RFC 8414 discovery and JWKS fetches reject non-loopback `http://` URLs, redirects, embedded credentials, and private/reserved IP addresses (with 64 KB response caps). Plaintext `http://localhost:...` / `127.0.0.1` / `[::1]` is allowed automatically for local development.
+- **Strict JWT validation:** Enforces finite `exp`, allowed `typ` headers (`jwt`, `at+jwt`, `application/at+jwt`), issuer/audience equality, and supports `sub`-less service-account (`client_credentials`) tokens via `client_id` fallback.
 
 ---
 
@@ -152,7 +159,7 @@ When using Keycloak as your OAuth provider (steps reviewed against Keycloak 26.8
 2. Add Mapper → Audience
 3. Set the audience value to match `OAUTH_AUDIENCE`
 
-> **Note (Keycloak 26.6+):** `start-dev` binds to `localhost` by default; add `--http-host=0.0.0.0` when running in a container. Keycloak 26.8 no longer adds disabled clients to the token audience, and compares redirect URI/web-origin hostnames case-insensitively.
+> **Note (Keycloak 26.6+ & v4.0.0 Docker networking):** `start-dev` binds to `localhost` by default; add `--http-host=0.0.0.0` when running in a container. Because `postgres-mcp` v4.0.0 enforces HTTPS + SSRF protection on non-loopback OAuth URLs, container-bridge URLs like `http://keycloak:8080/...` are rejected — use TLS (`https://auth.example.com/...`) in production, or share Keycloak's loopback namespace (`network_mode: service:keycloak` with `http://localhost:8080/realms/postgres-mcp`) in local Docker dev. See [`examples/oauth-keycloak/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/oauth-keycloak) for a turnkey Keycloak 26.8.2 Compose stack. Keycloak 26.8 also no longer adds disabled clients to the token audience, and compares redirect URI/web-origin hostnames case-insensitively.
 
 ---
 
