@@ -197,26 +197,40 @@ SELECT * FROM users WHERE email = 'User@Example.com';
 
 ## Tool Filtering
 
-### Combine Related Groups
+### Curated Meta-Groups (Includes `core` + `codemode`)
 
 ```bash
-# Job Scheduling + Partitioning
---tool-filter cron,partman
+# Maintenance, scheduling & native partitioning: core, admin, backup, partitioning, cron, codemode (64 tools)
+--tool-filter dba-manage
 
-# Performance + OS-Level Metrics
---tool-filter performance,kcache
+# Schema, migrations & pg_partman lifecycle: core, schema, introspection, migration, partman, codemode (59 tools)
+--tool-filter dba-schema
+
+# Monitoring, query performance & OS metrics: core, monitoring, performance, kcache, codemode (67 tools)
+--tool-filter dba-monitor
+
+# All extension groups (includes kcache + citext; cron & partman via dba-manage / dba-schema) + codemode (62 tools)
+--tool-filter extensions
 ```
 
-### Custom Combinations
+### Raw Group Combinations
+
+Raw group whitelists do not auto-inject `codemode`; append `,codemode` if `pg_execute_code` is needed:
 
 ```bash
-# Just pg_cron
+# Job Scheduling + Partitioning (18 tools; add ,codemode for 19)
+--tool-filter cron,partman
+
+# Performance + OS-Level Metrics (31 tools; add ,codemode for 32)
+--tool-filter performance,kcache
+
+# Just pg_cron (8 tools)
 --tool-filter cron
 
-# pg_cron + pgcrypto
+# pg_cron + pgcrypto (17 tools)
 --tool-filter cron,pgcrypto
 
-# Core operations
+# Core operations + Code Mode (53 tools)
 --tool-filter core,jsonb,transactions,codemode
 ```
 

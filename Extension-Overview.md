@@ -2,7 +2,7 @@
 
 postgres-mcp supports 8 PostgreSQL extensions, providing 79 specialized tools for advanced database operations.
 
-> **Note:** Extension tool counts include `create_extension` helpers but exclude Code Mode; the Tool Groups table adds +1 per group for Code Mode.
+> **Note:** Extension tool counts include `create_extension` helpers and exclude Code Mode (`pg_execute_code`). Raw group whitelists (e.g., `--tool-filter vector`) do **not** auto-inject Code Mode — append `,codemode` explicitly if desired — whereas all 12 curated `META_GROUPS` include `codemode` automatically.
 
 ---
 
@@ -33,35 +33,59 @@ postgres-mcp automatically detects installed extensions. Tools for missing exten
 
 ## Quick Reference by Use Case
 
-### AI/ML Workloads
-
-Combine the vector and crypto groups:
+### All Extensions Bundle
 
 ```bash
+# Curated meta-group: vector, postgis, kcache, citext, ltree, pgcrypto, codemode (62 tools)
+--tool-filter extensions
+```
+
+### AI/ML Workloads
+
+```bash
+# Curated meta-group: core, vector, text, codemode (54 tools)
+--tool-filter ai-vector
+
+# AI meta-group + pgcrypto (63 tools)
+--tool-filter ai-vector,+pgcrypto
+
+# Raw extension groups only (25 tools; add ,codemode for 26)
 --tool-filter vector,pgcrypto
 ```
 
 ### Geospatial Applications
 
-Combine the postgis and ltree groups:
-
 ```bash
+# Curated meta-group: core, postgis, transactions, codemode (48 tools)
+--tool-filter ai-spatial
+
+# Spatial meta-group + ltree (56 tools)
+--tool-filter ai-spatial,+ltree
+
+# Raw extension groups only (23 tools; add ,codemode for 24)
 --tool-filter postgis,ltree
 ```
 
 ### Scheduled Jobs & Partitioning
 
-Combine the cron and partman groups:
-
 ```bash
+# Curated DBA management meta-group: core, admin, backup, partitioning, cron, codemode (64 tools)
+--tool-filter dba-manage
+
+# Curated DBA schema meta-group: core, schema, introspection, migration, partman, codemode (59 tools)
+--tool-filter dba-schema
+
+# Raw extension groups only (18 tools; add ,codemode for 19)
 --tool-filter cron,partman
 ```
 
 ### Performance Monitoring
 
-Combine the kcache and performance groups:
-
 ```bash
+# Curated DBA monitoring meta-group: core, monitoring, performance, kcache, codemode (67 tools)
+--tool-filter dba-monitor
+
+# Raw groups only (31 tools; add ,codemode for 32)
 --tool-filter kcache,performance
 ```
 

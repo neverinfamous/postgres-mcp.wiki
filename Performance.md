@@ -5,8 +5,8 @@ postgres-mcp includes a **93+ scenario benchmark suite** across 10 domains, powe
 ## Running Benchmarks
 
 ```bash
-npm run bench           # Standard run
-npm run bench:verbose   # Detailed table output
+pnpm run bench           # Standard run
+pnpm run bench:verbose   # Detailed table output
 ```
 
 ## Benchmark Domains
@@ -42,16 +42,16 @@ Measures schema validation throughput for common tool input patterns using Zod.
 
 ### WHERE Clause Validation
 
-Measures the combined regex fast-path optimization for SQL injection prevention.
+Measures the O(N) PostgreSQL lexical scanner (`classifyWhereClause` via `pg-sql-lexer.ts`) for context-aware SQL injection and stacked-statement prevention.
 
-| Benchmark                             | Throughput        | Notes                        |
-| ------------------------------------- | ----------------- | ---------------------------- |
-| Simple clause (safe — fast-path exit) | **~3.7M ops/sec** | Single regex test            |
-| Complex clause (~110 chars, safe)     | ~976K ops/sec     |                              |
-| sanitizeWhereClause()                 | ~1.8M ops/sec     |                              |
-| Blocked clause (early rejection)      | ~26K ops/sec      | Iterates individual patterns |
+| Benchmark                             | Throughput        | Notes                                  |
+| ------------------------------------- | ----------------- | -------------------------------------- |
+| Simple clause (safe — fast-path exit) | **~3.7M ops/sec** | Single-pass O(N) lexical scan          |
+| Complex clause (~110 chars, safe)     | ~976K ops/sec     |                                        |
+| sanitizeWhereClause()                 | ~1.8M ops/sec     |                                        |
+| Blocked clause (early rejection)      | ~26K ops/sec      | Detects unsafe tokens outside literals |
 
-> The fast-path optimization uses a pre-compiled combined regex. Safe queries (99%+ of real traffic) exit after a single test instead of evaluating 20 individual patterns.
+> `classifyWhereClause` uses a dedicated O(N) PostgreSQL lexer (`pg-sql-lexer.ts`) that tracks dollar-quoted strings, nested block comments (`/* ... */`), standard strings, and quoted identifiers so literals containing semicolons or keywords are safely distinguished from injected statements or dangerous functions.
 
 ### Identifier Sanitization
 
@@ -114,7 +114,7 @@ Measures the combined regex fast-path optimization for SQL injection prevention.
 
 | Benchmark                            | Throughput    | Notes                     |
 | ------------------------------------ | ------------- | ------------------------- |
-| CodeModeSandbox.create() cold start  | ~863 ops/sec  | Worker sandbox context initialization |
+| CodeModeSandbox.create() cold start  | ~863 ops/sec  | V8 C++ isolate initialization (isolated-vm) |
 | sandbox dispose()                    | ~890 ops/sec  | Cleanup path              |
 | Pool initialization (minInstances=2) | ~340 ops/sec  |                           |
 | validateCode() (safe, 50 chars)      | ~480K ops/sec |                           |
@@ -152,9 +152,31 @@ Five hot-path optimizations were implemented:
 
 1. **Logger `writeToStderr`** — Replaced O(n) char-by-char taint-breaking loop with `slice(0)`
 2. **Logger `sanitizeContext`** — Eliminated `[...Set]` spread allocation; uses direct `for...of` iteration
-3. **WHERE clause validation** — Pre-compiled 20 patterns into a single combined regex for fast-path rejection
+3. **WHERE clause validation** — Context-aware O(N) PostgreSQL lexical scanner (`classifyWhereClause` via `pg-sql-lexer.ts`) replacing fragile multi-pattern regex passes
 4. **HTTP body-size enforcement** — Consolidated duplicate request body data listeners into a single stream
 5. **Code Mode `createSandboxBindings`** — Data-driven `TOP_LEVEL_ALIASES` constant replaces ~600 lines of manual if-checks
+
+## v4.0.0 Runtime Performance & Observability Features
+
+### Content-Type-Aware Token Estimation
+
+Audit trail records (`postgres://audit`), `postgres://metrics`, and Code Mode (`metrics.tokenEstimate`) compute token usage without `JSON.stringify` heap spikes using content-type-specific divisors:
+
+- **Structured JSON (`/ 3`):** Cycle-safe object graph walker measuring serialized byte/character weight without materializing giant strings
+- **SQL Payloads (`/ 3.5`):** Calibrated for SQL keywords, identifiers, and punctuation density
+- **Natural-Language Prose (`/ 4`):** Standard ~4 characters-per-token heuristic for markdown and plain text
+
+### Cursor Pagination & MCP Progress Streaming
+
+Large result sets avoid payload truncation and memory pressure through built-in pagination and incremental MCP progress notifications:
+
+- **`pg_read_query` Pagination & Streaming:** Supports keyset/offset `limit` + opaque `cursor` (`nextCursor`) pagination, plus `stream: true` with configurable `chunkSize` to emit incremental MCP progress notifications while rows stream.
+- **Full-Text Search Cursors & Facets:** `pg_text_search`, `pg_text_rank`, and `pg_text_headline` accept `limit`/`cursor` pagination (`nextCursor`) and optional `includeFacets` match counts.
+
+### Metrics Observability (`postgres://metrics` & Prometheus)
+
+- **In-Process Percentiles (`postgres://metrics`):** Tracks per-tool latency percentiles (`p50`, `p95`, `p99`), error categories, estimated tokens, and resource read bytes with bounded ring buffers.
+- **Prometheus `/metrics` & OpenTelemetry:** Pass `--metrics-export prometheus` to expose `/metrics` (on the HTTP server in `--transport http` mode, or via a dedicated sidecar listener on `--metrics-port`, default `9464`, in `stdio` mode) alongside `--opentelemetry` OTLP tracing and metrics export.
 
 ## Environment
 
@@ -162,4 +184,4 @@ Benchmarks were measured on:
 
 - **Node.js** 24.x (V8 engine)
 - **OS**: Windows 11
-- **Vitest**: 4.0.x with `@vitest/runner` bench mode
+- **Vitest**: 5.1.x with `@vitest/runner` bench mode

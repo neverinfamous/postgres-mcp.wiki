@@ -71,7 +71,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 }
 ```
 
-> **Note:** Code Mode provides access to all 278 tools via a secure sandbox. See [Tool-Filtering](Tool-Filtering) for other options.
+> **Note:** Code Mode provides access to all 284 tools via a hardware-isolated `isolated-vm` V8 isolate. See [Tool-Filtering](Tool-Filtering) for other options.
 
 ### Docker Configuration
 
@@ -94,6 +94,8 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
         "POSTGRES_PASSWORD",
         "-e",
         "POSTGRES_DATABASE",
+        "-e",
+        "ALLOWED_IO_ROOTS",
         "writenotenow/postgres-mcp:latest",
         "--tool-filter",
         "codemode",
@@ -105,14 +107,15 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
         "POSTGRES_PORT": "5432",
         "POSTGRES_USER": "your_username",
         "POSTGRES_PASSWORD": "your_password",
-        "POSTGRES_DATABASE": "your_database"
+        "POSTGRES_DATABASE": "your_database",
+        "ALLOWED_IO_ROOTS": "/tmp/postgres-logs"
       }
     }
   }
 }
 ```
 
-> **Docker Note:** Use `host.docker.internal` to connect to PostgreSQL running on your host machine.
+> **Docker & Filesystem Sandbox Note:** Use `host.docker.internal` to connect to PostgreSQL running on your host machine. Confine host filesystem I/O (such as `--audit-log` and `pg_copy_import`) with `ALLOWED_IO_ROOTS` / `--allowed-io-roots`; note that `--transport http` **requires** `--allowed-io-roots` / `ALLOWED_IO_ROOTS` at startup.
 
 ---
 
@@ -126,14 +129,16 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 
 ### Environment Variables
 
-| Variable            | Description                       |
-| ------------------- | --------------------------------- |
-| `POSTGRES_HOST`     | Database hostname                 |
-| `POSTGRES_PORT`     | Database port (default: 5432)     |
-| `POSTGRES_USER`     | Username                          |
-| `POSTGRES_PASSWORD` | Password                          |
-| `POSTGRES_DATABASE` | Database name                     |
-| `POSTGRES_URL`      | Full connection URL (alternative) |
+| Variable            | Description                                                                                                                   |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `POSTGRES_HOST`     | Database hostname                                                                                                             |
+| `POSTGRES_PORT`     | Database port (default: 5432)                                                                                                 |
+| `POSTGRES_USER`     | Username                                                                                                                      |
+| `POSTGRES_PASSWORD` | Password                                                                                                                      |
+| `POSTGRES_DATABASE` | Database name                                                                                                                 |
+| `POSTGRES_URL`      | Full connection URL (alternative)                                                                                             |
+| `ALLOWED_IO_ROOTS`  | Allowed host directory roots (`--allowed-io-roots`) for audit logs, `SystemDb` SQLite, backups, and `COPY` (**required** for `--transport http`) |
+| `MCP_CONFIG_FILE`   | Path to `.yaml`/`.yml`/`.json` config file (`--config <path>`, precedence `CLI > env > file > defaults`; inspect with `--dump-config`) |
 
 ---
 
@@ -174,7 +179,7 @@ node dist/cli.js list-tools
 ## Next Steps
 
 - **[Tool-Filtering](Tool-Filtering)** - Configure tool presets for your IDE
-- **[HTTP-Transport](HTTP-Transport)** - Remote access via Streamable HTTP or legacy SSE
+- **[HTTP-Transport](HTTP-Transport)** - Remote access via Streamable HTTP
 - **[Code-Mode](Code-Mode)** - Enable 70-90% token reduction
 - **[Extension-Overview](Extension-Overview)** - Explore pgvector, PostGIS, and more
 - **[Home](Home#tool-groups-25)** - Explore introspection and migration tools for schema analysis and migration tracking

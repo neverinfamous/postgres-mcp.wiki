@@ -1,15 +1,15 @@
 # Code Mode
 
-**Code Mode** (`pg_execute_code`) is a revolutionary approach that provides access to all 278 tools through a secure, true V8 isolate (`worker_threads`), eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
+**Code Mode** (`pg_execute_code`) provides access to all 284 tools through a single-use, hardware-isolated **`isolated-vm` C++ V8 isolate**, eliminating the massive token overhead of multi-step tool calls. It reduces token usage by up to 90% and is included automatically in all 12 workload meta-groups and negative blacklist filters (append `,codemode` to raw group whitelists, or run `--tool-filter codemode`).
 
-Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **production-ready V8 isolate sandbox** (worker thread) using MessagePort RPC with multiple layers of security. All `pg.*` API calls execute against the database within the sandbox, providing:
+Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to compose queries and reason faster. Every invocation compiles and runs inside a fresh **single-use C++ V8 isolate** (`ivm.Isolate`) gated by an **Acorn strict-mode AST validator** and strict RPC quotas:
 
-- **Static & Runtime Isolation** — blocked patterns include `require()`, `process`, `eval()`, and filesystem access
-- **Resource Limits** — strict V8 heap allocations and isolated event loops
+- **AST & V8 Hardware Isolation** — Acorn strict-mode AST validation + fresh `isolated-vm` V8 isolate (`128 MB` heap, zero Node.js globals, frozen prototypes, `isolate.dispose()` on exit)
+- **Resource & RPC Quotas** — `128 MB` V8 heap limit, `200` max RPC calls (`16` concurrent), and `2 MiB` max serialized RPC arguments
 - **Rate limiting** — 60 executions per minute per client
-- **Hard timeouts** — configurable execution limit (default 30s)
-- **Full API access** — all 25 tool groups are available via `pg.*` (e.g., `pg.core.readQuery()`, `pg.jsonb.extract()`, `pg.introspection.dependencyGraph()`)
-- **Requires `admin` OAuth scope** — execution is logged for audit
+- **Dual timeouts** — 10s CPU timeout and 30s hard wall-clock timeout (`isolate.dispose()`)
+- **Full API access with filter & scope parity** — enabled tool groups are exposed via `pg.*` (e.g., `pg.core.readQuery()`, `pg.jsonb.extract()`, `pg.introspection.dependencyGraph()`), honoring `--tool-filter` and caller OAuth scopes
+- **Requires `admin` OAuth scope** (or `readonly,+codemode` with `readonly: true` enforced) — executions and inner calls are logged for audit
 
 ---
 
@@ -26,7 +26,7 @@ Prefer Code Mode when a task requires:
 
 ## Basic Usage
 
-Code Mode is included in all tool filtering presets by default. To use it, call `pg_execute_code` with your JavaScript code:
+Code Mode is included automatically in all 12 [Workload Meta-Groups](Tool-Filtering#workload-meta-groups) and negative blacklist filters (append `,codemode` when using raw group whitelists, or use `--tool-filter codemode`). Call `pg_execute_code` with your JavaScript code:
 
 ```javascript
 // Example: Get table stats with row counts
@@ -137,47 +137,44 @@ const coreApi = pg.core.help(); // Group-specific methods and examples
 
 ## Security Constraints
 
-Code Mode enforces strict, defense-in-depth security across multiple layers:
+Code Mode enforces strict, defense-in-depth security across multiple independent layers:
 
-### V8 Engine Restrictions
+### Single-Use V8 Isolate (`isolated-vm`)
 
-- **`codeGeneration: { strings: false, wasm: false }`** — V8 engine-level flag that prevents `eval()` and `Function()` construction from strings, blocking dynamic code generation entirely
-- **Frozen prototypes** — all built-in prototypes (Object, Function, Array, Error, Map, Set, Promise, Date, ArrayBuffer, DataView, typed arrays, JSON, Math) frozen inside the vm context to prevent dynamic constructor chain escapes (e.g., `Error()['con'+'structor']['con'+'structor']('return process')()`)
-- **Proxy nullified** — `Proxy` constructor set to `undefined` in the sandbox to prevent meta-object protocol abuse
+- **Fresh hardware-backed V8 isolate per call** — every execution creates a dedicated `new ivm.Isolate({ memoryLimit: 128 })` (`128 MB` V8 heap cap) and disposes it unconditionally via `isolate.dispose()` in a `finally` block so zero state persists across calls.
+- **Zero Node.js or host globals** — `process`, `require`, `fs`, `child_process`, `net`, `http`, `fetch`, and `WebAssembly` do not exist inside the isolate context.
+- **Frozen prototypes & no dynamic codegen** — built-in JavaScript intrinsics are frozen before user code executes, dynamic string/WASM code generation is disabled, and `Proxy` meta-programming escapes are neutralized.
+- **Dual CPU & wall-clock timeouts** — enforces a **10s CPU execution budget** alongside a **30s wall-clock hard timeout** that calls `isolate.dispose()` to preempt infinite synchronous loops or stalled async promises.
 
-### Blocked Operations (18 Static Patterns)
+### Acorn Strict-Mode AST Validator
 
-- `require()`, `import()` — No module imports
-- `eval()`, `Function()` — No dynamic code execution (also blocked at V8 level)
-- `process`, `global`, `globalThis` — No runtime access
-- `constructor.constructor`, `['constructor']` — No constructor chain traversal
-- `__proto__` — No prototype pollution
-- `Reflect.*`, `Symbol.*`, `new Proxy()` — No meta-programming
-- `child_process`, `fs.*`, `net.*`, `http.*`, `https.*` — No filesystem/network access
+Before code ever reaches V8 compilation, an **Acorn** strict-mode AST parser (`ecmaVersion: "latest"`) validates the syntax tree and rejects:
+
+- Dynamic `import()` expressions and `import.meta`
+- `eval()`, `Function()`, and constructor-chain traversal (`constructor.constructor`)
+- Forbidden host identifiers (`process`, `require`, `global`, `globalThis`, `__proto__`)
+- Dynamic computed property access/destructuring targeting restricted prototypes
+
+### RPC Quotas & Tool-Filter / OAuth Scope Parity
+
+- **RPC call & payload caps** — enforces at most **`200` RPC calls** per execution, **`16` concurrent in-flight RPC calls**, and a **`2 MiB` serialized argument limit** per RPC call.
+- **Tool-filter & OAuth scope parity** — `PgApi` binds only the methods permitted by `--tool-filter` (and forces `readonly: true` when paired with `--tool-filter readonly,+codemode`). Every bridged `pg.*` call re-validates `authorizeToolCall()` against the caller's `AsyncLocalStorage` OAuth scopes on the host and records `caller: "pg_execute_code"` in the audit trail.
 
 ### Egress Boundary
 
-- **Streaming enforcement** — result serialization is aborted mid-flight when the output exceeds the configurable `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB), preventing OOM from materializing oversized payloads before checking their size
-- Configure via `CODE_MODE_MAX_RESULT_SIZE` env var (bytes)
-
-### RPC Allowlist
-
-- **Host-side validation** — every RPC call from the worker is validated against the serialized method bindings, rejecting any `group.method` that wasn't in the original API surface
+- **Serialized payload cap** — result serialization is capped by `CODE_MODE_MAX_RESULT_SIZE` (default `102400` bytes / 100 KB, maximum `50 MB`), preventing OOM from oversized return payloads.
 
 ### Access Control
 
-- Requires `admin` OAuth scope
-- Rate limited: **60 executions/minute**
-- Hard timeout: **30s** (configurable)
+- Requires `admin` OAuth scope (unless constrained via `--tool-filter readonly,+codemode`, which forces `readonly: true`)
+- Rate limited: **60 executions/minute** per client
+- Timeouts: **10s CPU / 30s wall-clock** (`isolate.dispose()`)
 
 ### Configuration
 
-| Variable                    | Default    | Description                                          |
-| --------------------------- | ---------- | ---------------------------------------------------- |
-| `CODEMODE_ISOLATION`        | `worker`   | Isolation mode: `worker` (V8 isolate) or `vm`       |
-| `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max result payload in bytes (cap: 50MB)              |
-
-Set `CODEMODE_ISOLATION=vm` to fall back to the in-process `vm` module sandbox if needed.
+| Variable                    | Default  | Description                             |
+| --------------------------- | -------- | --------------------------------------- |
+| `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max result payload in bytes (cap: 50MB) |
 
 ---
 
@@ -190,7 +187,7 @@ Code Mode replaces multiple sequential tool calls with a single execution:
 | Individual tools | 5-10+ calls | ~5,000-15,000  |
 | Code Mode        | 1 call      | ~500-1,500     |
 
-> **Burn-rate visibility**: Every tool response includes `_meta.tokenEstimate` in its `content[].text` payload (byte length ÷ 4, rounded). Code Mode responses include `metrics.tokenEstimate` in the returned object instead. Both are injected automatically — zero configuration required.
+> **Burn-rate visibility**: Every tool response includes `_meta.tokenEstimate` using calibrated content-type-aware token estimation (`~3 bytes/token` for JSON, `~3.5 bytes/token` for SQL, and `~4 bytes/token` for prose). Code Mode responses include `metrics.tokenEstimate` in the returned object instead. Both are injected automatically — zero configuration required.
 
 > [!TIP]
 > **Maximize Token Savings:** Instruct your AI agent to prefer Code Mode over individual tool calls:
@@ -200,19 +197,20 @@ Code Mode replaces multiple sequential tool calls with a single execution:
 > For maximum savings, use `--tool-filter codemode` to run with Code Mode as your only tool. See the section below for configuration.
 
 > [!NOTE]
-> **AntiGravity Users:** Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, manually provide the contents of [`ServerInstructions.ts`](https://github.com/neverinfamous/postgres-mcp/blob/main/src/constants/ServerInstructions.ts) to the agent in your prompt or user rules.
+> **AntiGravity Users & Progressive Help Resources:** Server instructions are automatically sent to MCP clients during initialization, and agents can read on-demand guidance via `postgres://help`, `postgres://help/{group}`, and the bundled skill `skill://postgres/SKILL.md`. For clients that do not surface MCP server instructions automatically, reference [`src/constants/server-instructions.ts`](https://github.com/neverinfamous/postgres-mcp/blob/main/src/constants/server-instructions.ts) in your user rules.
 
 ---
 
-## Included by Default
+## Code Mode & Tool Filtering
 
-Code Mode (`codemode` group) is **automatically included in all tool groups**. You never need to add it manually — it's available whenever you filter by group.
+- **Workload Meta-Groups & Blacklists:** All 12 [Workload Meta-Groups](Tool-Filtering#workload-meta-groups) (`starter`, `essential`, `dev-power`, etc.) and negative blacklist filters (`-vector`) **include `codemode` automatically**.
+- **Raw Group Whitelists:** Raw group whitelists (e.g., `--tool-filter core,jsonb`) are fail-closed and expose only those groups' native tools — append `,codemode` explicitly (e.g., `--tool-filter core,jsonb,codemode`) to include `pg_execute_code`.
 
 ---
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 278 tools' worth of capability through the `pg.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 284 tools' worth of capability through the `pg.*` API:
 
 ```json
 {
@@ -244,11 +242,11 @@ This exposes just `pg_execute_code`. The agent writes JavaScript against the typ
 
 ## Disabling Code Mode
 
-If you don't have admin access or prefer individual tool calls:
+When using a Workload Meta-Group without `admin` access (or if you prefer individual tool calls only), subtract `codemode` with `,-codemode` (raw group whitelists like `core,jsonb` already omit `codemode` unless explicitly added):
 
 ```json
 {
-  "args": ["--tool-filter", "core,jsonb,-codemode"]
+  "args": ["--tool-filter", "starter,-codemode"]
 }
 ```
 
@@ -256,11 +254,9 @@ If you don't have admin access or prefer individual tool calls:
 
 ## AntiGravity Users
 
-> **Important:** AntiGravity does not currently support automatic MCP server instructions.
+> **Important:** For clients that do not inject automatic MCP server instructions at handshake time, agents can read `postgres://help`, `postgres://help/{group}`, and `skill://postgres/SKILL.md` on demand, or you can include [`src/constants/server-instructions.ts`](https://github.com/neverinfamous/postgres-mcp/blob/main/src/constants/server-instructions.ts) in your prompt or user rules.
 
-For optimal Code Mode usage in AntiGravity, manually provide the contents of [`src/constants/ServerInstructions.ts`](https://github.com/neverinfamous/postgres-mcp/blob/main/src/constants/ServerInstructions.ts) to the agent in your prompt or user rules.
-
-This ensures the AI understands the full `pg.{group}.{method}()` API, response structures, and tool-specific gotchas available in Code Mode.
+This ensures the AI understands the full `pg.{group}.{method}()` API, response structures, and tool-specific conventions available in Code Mode.
 
 ---
 

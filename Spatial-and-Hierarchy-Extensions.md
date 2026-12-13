@@ -156,21 +156,31 @@ WHERE path ~ '*.Astronomy';
 
 ## Tool Filtering for Spatial Workloads
 
-### Both Extensions
+### Curated Meta-Groups (Includes `core` + `codemode`)
 
 ```bash
+# Geospatial applications: core, postgis, transactions, codemode (48 tools)
+--tool-filter ai-spatial
+
+# Geospatial + hierarchical tree queries (56 tools)
+--tool-filter ai-spatial,+ltree
+
+# All extension groups + codemode (62 tools)
+--tool-filter extensions
+```
+
+### Raw Extension Groups
+
+Raw group whitelists do not auto-inject `codemode`; append `,codemode` if `pg_execute_code` is needed:
+
+```bash
+# Both extensions (23 tools; add ,codemode for 24)
 --tool-filter postgis,ltree
-```
 
-### PostGIS Only
-
-```bash
+# PostGIS only (15 tools; add ,codemode for 16)
 --tool-filter postgis
-```
 
-### Custom: ltree Only
-
-```bash
+# ltree only (8 tools; add ,codemode for 9)
 --tool-filter ltree
 ```
 

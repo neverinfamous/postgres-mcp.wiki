@@ -1,6 +1,6 @@
 # Audit Trail
 
-postgres-mcp includes a built-in JSONL audit trail with per-call token estimates, OAuth identity, timing, and outcome. Write/admin tools are always logged; read-scoped tools can be opted in via `--audit-reads`. Size-based log rotation prevents unbounded growth.
+postgres-mcp includes a built-in forensic audit trail combining an append-only **JSONL log**, a hardened **`SystemDb` SQLite sidecar** (`<auditLogPath>.sqlite`, queryable via the `pg_audit_search` tool), and pre-mutation DDL/data snapshots. Entries record calibrated content-type-aware token estimates, OAuth identity, Code Mode `caller` lineage, snapshot `backup` paths, timing, and outcome. Write/admin tools are always logged; read-scoped tools can be opted in via `--audit-reads`. Size-based JSONL rotation and automatic SQLite retention pruning prevent unbounded disk growth.
 
 ---
 
@@ -9,31 +9,54 @@ postgres-mcp includes a built-in JSONL audit trail with per-call token estimates
 **CLI flags:**
 
 ```bash
-node dist/cli.js --audit-log /var/log/audit.jsonl --postgres "postgres://..."
+# Stdio or HTTP (--allowed-io-roots is required for --transport http and recommended for stdio)
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /var/log --audit-log /var/log/audit.jsonl --postgres "postgres://..."
 
 # Omit tool arguments from entries
-node dist/cli.js --audit-log /var/log/audit.jsonl --audit-redact --postgres "postgres://..."
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /var/log --audit-log /var/log/audit.jsonl --audit-redact --postgres "postgres://..."
 ```
 
 **Environment variables:**
 
-| Variable             | Default      | Description                                           |
-| -------------------- | ------------ | ----------------------------------------------------- |
-| `AUDIT_LOG_PATH`     | —            | File path or `stderr` to enable audit logging         |
-| `AUDIT_REDACT`       | `false`      | Omit tool arguments from entries (privacy/compliance) |
-| `AUDIT_READS`        | `false`      | Log read-scoped tool calls (compact entries)          |
-| `AUDIT_LOG_MAX_SIZE` | `10485760`   | Max log file size in bytes before rotation (10MB)     |
+| Variable             | Default      | Description                                                                 |
+| -------------------- | ------------ | --------------------------------------------------------------------------- |
+| `ALLOWED_IO_ROOTS`   | —            | Allowed host directory roots (`--allowed-io-roots`, **required** for HTTP)  |
+| `AUDIT_LOG_PATH`     | —            | File path (creates `.jsonl` + `.jsonl.sqlite` sidecar) or `stderr`          |
+| `AUDIT_REDACT`       | `false`      | Omit tool arguments from entries (privacy/compliance)                       |
+| `AUDIT_READS`        | `false`      | Log read-scoped tool calls (compact entries)                                |
+| `AUDIT_LOG_MAX_SIZE` | `10485760`   | Max JSONL log file size in bytes before rotation (10MB)                     |
 
-**Docker:**
+**Docker (HTTP mode):**
 
 ```bash
 docker run --rm -p 3000:3000 \
-  -e POSTGRES_URL=postgres://user:pass@host:5432/db \
+  -e POSTGRES_URL=postgres://user:pass@host.docker.internal:5432/db \
+  -e ALLOWED_IO_ROOTS=/var/log \
+  -e MCP_HOST=0.0.0.0 \
+  -e MCP_AUTH_TOKEN=my-secret-token \
   -e AUDIT_LOG_PATH=/var/log/audit.jsonl \
   -v /host/logs:/var/log \
   writenotenow/postgres-mcp:latest \
   --transport http --port 3000
 ```
+
+---
+
+## `SystemDb` SQLite Sidecar & `pg_audit_search` Tool
+
+When `--audit-log <path>` points to a file (rather than `stderr`), postgres-mcp automatically maintains a hardened `better-sqlite3` observability database at **`<auditLogPath>.sqlite`** (verified against `ALLOWED_IO_ROOTS`):
+
+- **Hardened SQLite Bootstrap:** Enforces strict PRAGMA ordering on open — `PRAGMA trusted_schema = OFF` first, followed by `busy_timeout = 5000`, `journal_mode = WAL`, and `synchronous = NORMAL`.
+- **Atomic `.immediate()` Writes:** Buffered audit entries and telemetry metric rollups are flushed inside `.immediate()` write transactions so concurrent readers never block or encounter partial batches.
+- **Background Retention Pruning:** A `setImmediate`-sliced background job prunes every 5 minutes in bounded batches, retaining up to **`100,000` audit log rows** and **`10,000` telemetry metric snapshots** without blocking the Node.js event loop.
+- **`pg_audit_search` Tool (`admin` group, `admin` OAuth scope):** Queries `SystemDb` using deferred-join pagination (or falls back to JSONL tail scanning in `stderr` mode). Supports structured filters:
+  - `tool` — exact MCP tool name (e.g., `"pg_write_query"`)
+  - `category` — `"read"`, `"write"`, `"admin"`, `"auth"`, or `"error"`
+  - `success` — boolean outcome filter (`true` / `false`)
+  - `requestId` — correlation UUID
+  - `fromTimestamp` / `toTimestamp` — ISO 8601 UTC window bounds
+  - `search` — wildcard-safe substring match (`ESCAPE '\'` so literal `%` and `_` in SQL/identifiers cannot cause wildcard injection)
+  - `limit` / `offset` — paginated result window, returning `{ success, entries, count, totalCount, source }`
 
 ---
 
@@ -73,20 +96,22 @@ Each line is a self-contained JSON object:
 
 ### Field Reference
 
-| Field            | Type                       | Description                                        |
-| ---------------- | -------------------------- | -------------------------------------------------- |
-| `timestamp`      | ISO 8601 string            | UTC timestamp of the invocation                    |
-| `requestId`      | UUID string                | Correlation ID for the MCP request                 |
-| `tool`           | string                     | MCP tool name (e.g., `pg_transaction_begin`)       |
-| `category`       | `read`/`write`/`admin`     | Derived from the tool's OAuth scope group          |
-| `scope`          | string                     | Required OAuth scope for this tool                 |
-| `user`           | string or null             | OAuth `sub` claim (null for reads and no-OAuth)    |
-| `scopes`         | string[]                   | OAuth scopes granted to the caller                 |
-| `durationMs`     | number                     | Execution time in milliseconds                     |
-| `success`        | boolean                    | Whether the tool completed without error           |
-| `error`          | string?                    | Error message (present only on failure)            |
-| `args`           | object?                    | Tool input arguments (omitted for reads and `--audit-redact`) |
-| `tokenEstimate`  | number?                    | Estimated token count of the tool response (~4 bytes/token) |
+| Field            | Type                                    | Description                                                                                      |
+| ---------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `timestamp`      | ISO 8601 string                         | UTC timestamp of the invocation                                                                  |
+| `requestId`      | UUID string                             | Correlation ID for the MCP request                                                               |
+| `tool`           | string                                  | MCP tool name (e.g., `pg_transaction_begin`)                                                     |
+| `caller`         | string?                                 | Parent wrapper tool when invoked indirectly (e.g., `pg_execute_code` inside Code Mode)           |
+| `category`       | `read`/`write`/`admin`/`auth`/`error`   | Derived from the tool's OAuth scope group or auth/error event                                    |
+| `scope`          | string                                  | Required OAuth scope for this tool                                                               |
+| `user`           | string or null                          | OAuth `sub` / `client_id` claim (null when OAuth is not configured; omitted for compact reads)   |
+| `scopes`         | string[]                                | OAuth scopes granted to the caller (omitted for compact reads)                                   |
+| `durationMs`     | number                                  | Execution time in milliseconds                                                                   |
+| `success`        | boolean                                 | Whether the tool completed without error                                                         |
+| `error`          | string?                                 | Error message (present only on failure)                                                          |
+| `args`           | object?                                 | Tool input arguments (omitted for reads and `--audit-redact`)                                    |
+| `backup`         | string?                                 | Relative path to the pre-mutation snapshot file when `--audit-backup` captured a snapshot        |
+| `tokenEstimate`  | number?                                 | Calibrated content-type-aware token estimate (`~3` bytes/token JSON, `~3.5` SQL, `~4` prose)     |
 
 ---
 
@@ -96,13 +121,13 @@ Write and admin tools are **always** logged. Read-scoped tools are logged only w
 
 | Scope   | Groups / Tools                     | Logged? |
 | ------- | ---------------------------------- | ------- |
-| `read`  | core (read-only tools), schema, jsonb, text, stats, monitoring, performance, vector, postgis, introspection, kcache, citext, ltree, pgcrypto, security, docstore | ⚡ Opt-in (`--audit-reads`) |
-| `write` | transactions, migration, **core write tools** (`pg_write_query`, `pg_create_table`, `pg_create_index`, `pg_upsert`, `pg_batch_insert`), **docstore write tools** | ✅ Always |
-| `admin` | admin, backup, cron, partman, partitioning, roles, codemode, **core destructive tools** (`pg_drop_table`, `pg_drop_index`, `pg_truncate`), **docstore admin tools** | ✅ Always |
+| `read`  | core (read-only tools), schema (read tools), jsonb (read tools), text (read tools), stats, monitoring (read tools), performance, vector (read tools), postgis (read tools), introspection, kcache (read tools), citext (read tools), ltree (read tools), pgcrypto (read tools), security (read tools), docstore (read tools) | ⚡ Opt-in (`--audit-reads`) |
+| `write` | transactions, migration (`init`, `record`), **core write tools** (`pg_write_query`, `pg_create_table`, `pg_create_index`, `pg_upsert`, `pg_batch_insert`, `pg_enable_versioning`, `pg_conditional_update`), mutating schema/jsonb/text/vector/postgis/citext/ltree/monitoring/docstore tools | ✅ Always |
+| `admin` | admin, backup (mutating tools), cron, partman, partitioning, roles (mutating tools), codemode, **core destructive tools** (`pg_drop_table`, `pg_drop_index`, `pg_truncate`, `pg_disable_versioning`), extension DDL, `pg_migration_apply`/`rollback`, `pg_doc_drop_collection`, privileged security tools | ✅ Always |
 
 Read entries are **compact** — `args`, `user`, and `scopes` are omitted to keep per-entry size around ~100 bytes.
 
-> **Per-tool scope overrides:** 8 core group tools have individual scope overrides (5 → write, 3 → admin) so they are properly audited and OAuth-protected despite being in the `read`-scope core group. See `TOOL_SCOPE_OVERRIDES` in `src/auth/scopes.ts`.
+> **Per-tool scope overrides:** 11 `core` group tools have individual scope overrides (`7 → write`, `4 → admin`), out of **49 total per-tool overrides** across all groups in `TOOL_SCOPE_OVERRIDES` (`src/auth/scopes.ts`), ensuring every mutating or destructive operation is properly audited and OAuth-protected regardless of its base group default.
 
 ---
 
@@ -160,11 +185,11 @@ Pre-mutation DDL snapshots automatically capture the state of database objects b
 ### Enabling
 
 ```bash
-# Enable audit log + backup snapshots
-node dist/cli.js --audit-log /var/log/audit.jsonl --audit-backup --postgres "postgres://..."
+# Enable audit log + backup snapshots (--allowed-io-roots required for --transport http)
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /var/log --audit-log /var/log/audit.jsonl --audit-backup --postgres "postgres://..."
 
 # Also capture sample data (up to 100 rows)
-node dist/cli.js --audit-log /var/log/audit.jsonl --audit-backup --audit-backup-data --postgres "postgres://..."
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /var/log --audit-log /var/log/audit.jsonl --audit-backup --audit-backup-data --postgres "postgres://..."
 ```
 
 | Variable                     | Default      | Description                                |
@@ -172,7 +197,7 @@ node dist/cli.js --audit-log /var/log/audit.jsonl --audit-backup --audit-backup-
 | `AUDIT_BACKUP`               | `false`      | Enable pre-mutation snapshots              |
 | `AUDIT_BACKUP_DATA`          | `false`      | Include sample data rows in snapshots      |
 | `AUDIT_BACKUP_MAX_AGE`       | `30`         | Maximum snapshot age in days               |
-| `AUDIT_BACKUP_MAX_COUNT`     | `100`        | Maximum number of snapshots to retain      |
+| `AUDIT_BACKUP_MAX_COUNT`     | `1000`       | Maximum number of snapshots to retain      |
 | `AUDIT_BACKUP_MAX_DATA_SIZE` | `52428800`   | Max table size for data capture (50MB)     |
 
 ### Snapshotted Tools
@@ -215,14 +240,15 @@ Snapshots are cleaned up automatically during each snapshot capture cycle based 
 
 ## Implementation Details
 
-The audit system is implemented in `src/audit/` with four components:
+The audit system is implemented across `src/audit/` and `src/observability/system-db.ts`:
 
-- **`types.ts`** — `AuditEntry` (with `tokenEstimate`), `AuditConfig` (with `auditReads`, `maxSizeBytes`), `BackupConfig`, `SnapshotMetadata`, `SnapshotContent` interfaces
-- **`logger.ts`** — `AuditLogger` class with async-buffered writes (100ms flush interval, 50-entry high water mark) and size-based log rotation. Zero performance impact on tool execution
-- **`interceptor.ts`** — `createAuditInterceptor()` wraps `DatabaseAdapter.registerTool()` to intercept all tool handlers. Computes `tokenEstimate` from `JSON.stringify(result)` byte length (~4 bytes per token). Gates read-scope logging behind `auditReads` config. Optionally captures pre-mutation snapshots via `BackupManager`
-- **`backup-manager.ts`** — `BackupManager` class for pre-mutation DDL/data snapshot capture, retention cleanup, and stats. Non-throwing design ensures snapshot failures never block tool execution
+- **`src/audit/types.ts`** — `AuditEntry` (with `caller`, `backup`, `tokenEstimate`), `AuditConfig` (with `auditReads`, `maxSizeBytes`), `BackupConfig`, `SnapshotMetadata`, `SnapshotContent` interfaces
+- **`src/audit/logger.ts`** — `AuditLogger` class with async-buffered JSONL + `SystemDb` dual writes (100ms flush interval, 50-entry high water mark), symlink-safe `ALLOWED_IO_ROOTS` validation, and 5-tier size-based JSONL rotation
+- **`src/observability/system-db.ts`** — `SystemDb` SQLite sidecar (`better-sqlite3`, `trusted_schema = OFF`, `WAL`, `.immediate()`, wildcard-escaped `pg_audit_search` queries, and `100,000` audit / `10,000` metric snapshot pruning)
+- **`src/audit/interceptor.ts`** — `createAuditInterceptor()` wraps `DatabaseAdapter.registerTool()` to intercept all tool handlers. Computes calibrated content-type-aware `tokenEstimate` (`~3` bytes/token JSON, `~3.5` bytes/token SQL, `~4` bytes/token prose), gates read-scope logging behind `auditReads`, and captures pre-mutation snapshots via `BackupManager`
+- **`src/audit/backup-manager.ts`** — `BackupManager` class for pre-mutation DDL/data snapshot capture, retention cleanup (`maxCount: 1000`, `maxAgeDays: 30`), and stats. Non-throwing design ensures snapshot failures never block tool execution
 
-The interceptor reads OAuth identity from `AsyncLocalStorage` and determines the tool's required scope via the scope map at `src/auth/scope-map.ts`.
+The interceptor reads OAuth identity from `AsyncLocalStorage` and determines the tool's required scope via `src/auth/scopes.ts`.
 
 ---
 

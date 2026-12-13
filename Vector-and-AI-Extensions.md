@@ -134,15 +134,31 @@ SELECT decrypt(encrypted_column, 'encryption_key', 'aes');
 
 ## Tool Filtering for AI Workloads
 
-### Both Extensions
+### Curated Meta-Groups (Includes `core` + `codemode`)
 
 ```bash
---tool-filter vector,pgcrypto
+# AI & semantic search: core, vector, text, codemode (54 tools)
+--tool-filter ai-vector
+
+# AI & semantic search + pgcrypto (63 tools)
+--tool-filter ai-vector,+pgcrypto
+
+# Security & crypto administration: core, security, roles, pgcrypto, codemode (55 tools)
+--tool-filter dba-secure
+
+# All extension groups + codemode (62 tools)
+--tool-filter extensions
 ```
 
-### pgvector Only
+### Raw Extension Groups
+
+Raw group whitelists do not auto-inject `codemode`; append `,codemode` if `pg_execute_code` is needed:
 
 ```bash
+# Both extensions (25 tools; add ,codemode for 26)
+--tool-filter vector,pgcrypto
+
+# pgvector only (16 tools; add ,codemode for 17)
 --tool-filter vector
 ```
 

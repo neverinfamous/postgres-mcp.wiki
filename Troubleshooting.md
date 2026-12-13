@@ -35,7 +35,7 @@ Every postgres-mcp tool returns a structured response — never a raw exception.
 - **No raw exceptions** — You will never see an unstructured MCP error from a tool call
 - **No silent failures** — Empty results for nonexistent objects return explicit errors instead of `{count: 0}`
 - **Actionable context** — Error messages include the object name, schema, and often a `suggestion` field
-- **Consistent contract** — The same `{success, error, code, category, suggestion, recoverable}` shape across all 278 tools
+- **Consistent contract** — The same `{success, error, code, category, suggestion, recoverable}` shape across all 284 tools
 
 ---
 
@@ -111,11 +111,17 @@ Every postgres-mcp tool returns a structured response — never a raw exception.
 Use a restrictive preset:
 
 ```bash
-# Most restrictive general-purpose preset
---tool-filter essential   # 48 tools
+# Single-tool Code Mode sandbox exposing all 25 groups via pg.*
+--tool-filter codemode     # 1 tool
 
-# Or extension-only
---tool-filter ext-ai      # 26 tools
+# Minimal general-purpose preset (core + transactions + codemode)
+--tool-filter essential    # 33 tools
+
+# AI/vector workload preset (core + vector + text + codemode)
+--tool-filter ai-vector    # 54 tools
+
+# All extension groups + codemode
+--tool-filter extensions   # 62 tools
 ```
 
 See [Tool-Filtering](Tool-Filtering) for all options.
@@ -218,22 +224,21 @@ See [Tool-Filtering](Tool-Filtering) for all options.
 
 **Solutions:**
 
-1. **Check syntax:** Use async/await properly
+1. **Check syntax and `pg.*` method names:** Code is validated up front with an Acorn AST check and executed inside an `isolated-vm` V8 isolate. Use `async`/`await` with canonical `pg.*` bindings (e.g., `pg.readQuery` / `pg.core.readQuery`, not `pg.query`):
 
    ```javascript
    // Correct
-   const result = await pg.query("SELECT 1");
+   const result = await pg.readQuery({ sql: "SELECT 1 AS ok" });
    return result.rows;
 
-   // Incorrect - missing await
-   const result = pg.query("SELECT 1");
+   // Incorrect - missing await or non-existent pg.query()
+   const result = pg.readQuery({ sql: "SELECT 1 AS ok" });
    ```
 
-2. **Avoid blocked operations:**
-   - No `require()`
-   - No `process` access
-   - No `eval()`
-   - No filesystem or network access
+2. **Avoid AST-blocked and isolated operations:**
+   - No `require()` or dynamic `import()`
+   - No `process`, `globalThis` host escape, `eval()`, or `Function()`
+   - No direct filesystem or network access inside the `isolated-vm` sandbox
 
 3. **Return a value:** Code must return something
    ```javascript
@@ -320,34 +325,67 @@ curl http://localhost:3000/health
 
 ---
 
-## HTTP Transport Issues
+## Concurrency Issues
 
-### SSE Connection Not Initializing
+### Optimistic Concurrency `VERSION_CONFLICT` (`pg_conditional_update`)
 
 **Symptoms:**
 
-- Legacy SSE client connects but never receives tools
-- Python `mcp.client.sse` hangs after connecting
+- `pg_conditional_update` returns `code: "VERSION_CONFLICT"` (`category: "conflict"`, `recoverable: true`) with `expectedVersion` and `currentVersion`
 
 **Solutions:**
 
-1. **Verify the server is running with HTTP transport:**
+1. **Re-read the latest version and state:** Call `pg_check_version` (or `pg_read_query`) on the target row to inspect concurrent changes and retrieve the new `_version`.
+2. **Retry with updated `expectedVersion`:** Re-submit `pg_conditional_update` passing the latest `currentVersion` as `expectedVersion`.
+
+---
+
+## HTTP Transport Issues
+
+### `ALLOWED_IO_ROOTS` HTTP Startup Block & `SECURITY_ERROR`
+
+**Symptoms:**
+
+- Server refuses to start in `--transport http` mode with `ConfigurationError` mentioning `ALLOWED_IO_ROOTS`
+- File export/backup tools (`pg_copy_export`, audit backups) return `code: "SECURITY_ERROR"` (`category: "validation"`, `recoverable: false`)
+
+**Solutions:**
+
+1. **Configure explicit I/O roots for HTTP mode:** `--transport http` requires at least one allowed directory via `--allowed-io-roots /abs/path` or `ALLOWED_IO_ROOTS=/abs/path1,/abs/path2` (startup throws `ConfigurationError` if omitted).
+2. **Stay within canonical root paths:** `IoPathError` rejects relative traversal (`..`), paths outside `ALLOWED_IO_ROOTS`, and symlinks escaping configured roots with `code: "SECURITY_ERROR"`.
+
+---
+
+### Non-Loopback Unauthenticated HTTP Bind Block (`--server-host 0.0.0.0`)
+
+**Symptoms:**
+
+- Server refuses to bind to `0.0.0.0` or a LAN IP when starting `--transport http` without authentication
+- Passing `--host 0.0.0.0` changes the PostgreSQL database host instead of the HTTP bind address
+
+**Solutions:**
+
+1. **Use `--server-host` for HTTP bind address:** `--server-host` (`MCP_HOST` / `HOST`, default `127.0.0.1`) controls the HTTP listener; `--host` (`PGHOST` / `POSTGRES_HOST`) is strictly for PostgreSQL.
+2. **Enable authentication on non-loopback interfaces:** Configure `--oauth-enabled` or `--auth-token <secret>`. Only pass `--allow-unauthenticated-network` inside isolated private networks or test containers.
+
+---
+
+### Retired Legacy SSE (`/sse`, `/messages`) Endpoints
+
+**Symptoms:**
+
+- `404 Not Found` on `GET /sse` or `POST /messages`
+- Legacy MCP SSE client fails to connect in v4.0.0+
+
+**Solutions:**
+
+1. **Migrate to Streamable HTTP (`/mcp`):** Legacy SSE (`/sse` and `/messages`) was retired in v4.0.0 (MCP SDK v2). Connect all HTTP clients to `http://localhost:3000/mcp`:
 
    ```bash
-   node dist/cli.js --transport http --port 3000
+   node dist/cli.js --transport http --port 3000 --allowed-io-roots /tmp/pg-exports
    ```
 
-2. **Use the correct endpoint:** Legacy SSE clients should connect to `/sse`, not `/mcp`:
-
-   ```python
-   # Correct
-   async with sse_client("http://localhost:3000/sse") as (read, write):
-
-   # Incorrect — /mcp uses Streamable HTTP protocol
-   async with sse_client("http://localhost:3000/mcp") as (read, write):
-   ```
-
-3. **Check health endpoint:** `curl http://localhost:3000/health`
+2. **Check health endpoint:** `curl http://localhost:3000/health`
 
 ---
 
@@ -360,7 +398,7 @@ curl http://localhost:3000/health
 
 **Solutions:**
 
-1. **Include the session header** on all requests after initialize:
+1. **Include the session header** on all requests after initialize (unless running `--stateless`):
 
    ```bash
    -H "Mcp-Session-Id: <id-from-initialize-response>"
@@ -374,18 +412,22 @@ curl http://localhost:3000/health
 
 ---
 
-### Session ID Not Found
+### `StreamableSessionManager` Session Expiration & Quotas
 
 **Symptoms:**
 
-- 404 on `POST /messages?sessionId=...`
-- 400 on `POST /mcp` with `Mcp-Session-Id` header
+- `400` (`Session expired or unknown`) on `POST /mcp` with `Mcp-Session-Id`
+- `401` (`Session maximum lifetime exceeded`), `403` (`Principal mismatch`), `429` (`Per-principal session limit`), or `503` (`Global session capacity`)
 
 **Solutions:**
 
-1. **Session may have expired** — SSE sessions close when the client disconnects
-2. **Re-initialize** — Create a new session by connecting to `GET /sse` or `POST /mcp` without a session header
-3. **Check server logs** — Enable `LOG_LEVEL=debug` to see session lifecycle events
+1. **Understand `StreamableSessionManager` lifecycle & quotas:**
+   - **Idle timeout (`30m`):** Inactive sessions expire after 30 minutes (`400`); active streaming calls are protected from eviction via `inFlightRequests` tracking.
+   - **Absolute TTL (`24h`):** Sessions expire 24 hours after creation regardless of activity (`401`).
+   - **Principal binding (`403`):** Each `Mcp-Session-Id` is bound to the authenticated OAuth/Bearer principal that initialized it; cross-principal reuse returns `403`.
+   - **Session quotas (`429` / `503`):** Capped at **50** concurrent sessions per principal (`429`) and **1,000** global sessions (`503`).
+2. **Re-initialize cleanly:** Send a fresh `initialize` request to `POST /mcp` **without** an `Mcp-Session-Id` header (or explicitly close finished sessions via `DELETE /mcp`).
+3. **Use stateless mode for serverless/ephemeral clients:** Start the server with `--stateless` to disable server-side session state altogether.
 
 See [HTTP-Transport](HTTP-Transport) for full endpoint documentation.
 
@@ -404,6 +446,6 @@ If you're still stuck:
 ## Related
 
 - **[Quick-Start](Quick-Start)** - Installation and configuration
-- **[HTTP-Transport](HTTP-Transport)** - HTTP/SSE endpoint details
+- **[HTTP-Transport](HTTP-Transport)** - Streamable HTTP `/mcp` endpoint details
 - **[OAuth-and-Security](OAuth-and-Security)** - Authentication setup
 - **[Tool-Filtering](Tool-Filtering)** - Reducing tool count

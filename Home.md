@@ -30,6 +30,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 - **[HTTP-Transport](HTTP-Transport)** - Streamable HTTP endpoints for remote access
 - **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits and build filter lists
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
+- **[Performance](Performance)** - Benchmarks, token estimation, streaming, and metrics
 - **[Tool-Reference](Tool-Reference)** - Complete reference of all 284 tools by group
 
 ### 🔌 PostgreSQL Extensions
@@ -46,6 +47,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 ### 🔐 Enterprise Features
 
 - **[OAuth-and-Security](OAuth-and-Security)** - OAuth 2.1, scopes, supply chain security
+- **[Audit-Trail](Audit-Trail)** - SystemDb SQLite sidecar, pg_audit_search, JSONL logs, and DDL/data snapshots
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ---
@@ -63,37 +65,39 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | **Introspection & Migrations**         | Prevent costly mistakes. Let your AI simulate the cascade impact of schema changes, safely order foreign-key updates, and track migration history automatically.                                                                                                                                                                        |
 | **8 Extension Ecosystems**             | Ready for advanced workloads. First-class API support for **pgvector** (AI search), **PostGIS** (geospatial), **pg_cron**, **pgcrypto**, and more—all strictly typed and validated out of the box.                                                                                                                                                                              |
 | **Smart Tool Filtering**               | Give your agent exactly what it needs without overflowing IDE limits. Dynamically compile your server with any combination of our 25 distinct tool groups.                                                                                                                                                                           |
-| **Enterprise Infrastructure**          | Built for production. Blazing fast (millions of ops/sec), protected against SQL injection, features high-performance connection pooling, and supports both Streamable HTTP and Legacy SSE protocols simultaneously.                                                                                                                                                                  |
+| **Enterprise Infrastructure**          | Built for production. Blazing fast (millions of ops/sec), protected against SQL injection, features high-performance connection pooling, and supports Streamable HTTP (`MCP 2025-11-25`, stateful & stateless), Prometheus `/metrics`, and OpenTelemetry.                                                                                                                                      |
 
 ### Tool Groups (25)
+
+> **Native Group Counts (284 tools total):** Raw group whitelists (e.g., `--tool-filter core`) include only that group's native tools — append `,codemode` for `+1` (`pg_execute_code`), or use a curated [Workload Meta-Group](Tool-Filtering#workload-meta-groups).
 
 | Group           | Tools | Description                                                           |
 | --------------- | ----- | --------------------------------------------------------------------- |
 | `codemode`      | 1     | Code Mode (sandboxed code execution) 🌟 **Recommended**               |
-| `core`          | 25    | Read/write queries, cursor/streaming, OCC versioning, tables, indexes |
-| `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints, status                           |
-| `jsonb`         | 21    | JSONB manipulation, queries, and pretty-print                         |
-| `text`          | 14    | Full-text search, fuzzy matching                                      |
-| `performance`   | 25    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
-| `admin`         | 14    | VACUUM, ANALYZE, REINDEX, insights, server_config, audit_search       |
-| `monitoring`    | 12    | Database sizes, connections, status                                   |
-| `backup`        | 13    | pg_dump, COPY, restore, audit backups                                 |
-| `schema`        | 13    | Schemas, views, sequences, functions, triggers                        |
-| `introspection` | 7     | Dependency graphs, cascade simulation, schema analysis                |
-| `migration`     | 7     | Schema migration tracking and management                              |
-| `partitioning`  | 7     | Native partition management                                           |
-| `stats`         | 20    | Statistical analysis, window functions, outlier detection             |
-| `vector`        | 17    | pgvector (AI/ML similarity search)                                    |
-| `postgis`       | 16    | PostGIS (geospatial)                                                  |
-| `cron`          | 9     | pg_cron (job scheduling)                                              |
-| `partman`       | 11    | pg_partman (auto-partitioning)                                        |
-| `kcache`        | 8     | pg_stat_kcache (OS-level stats)                                       |
-| `citext`        | 7     | citext (case-insensitive text)                                        |
-| `ltree`         | 9     | ltree (hierarchical data)                                             |
-| `pgcrypto`      | 10    | pgcrypto (encryption, UUIDs)                                          |
-| `security`      | 10    | Security auditing, SSL, firewall, data masking, privilege analysis    |
-| `roles`         | 13    | Role management, privileges, membership, RLS                         |
-| `docstore`      | 10    | JSONB document collections (NoSQL-style CRUD, indexing)              |
+| `core`          | 24    | Read/write queries, cursor/streaming, OCC versioning, tables, indexes |
+| `transactions`  | 8     | BEGIN, COMMIT, ROLLBACK, savepoints, status                           |
+| `jsonb`         | 20    | JSONB manipulation, queries, and pretty-print                         |
+| `text`          | 13    | Full-text search, fuzzy matching                                      |
+| `performance`   | 24    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
+| `admin`         | 13    | VACUUM, ANALYZE, REINDEX, insights, server_config, audit_search       |
+| `monitoring`    | 11    | Database sizes, connections, status                                   |
+| `backup`        | 12    | pg_dump, COPY, restore, audit backups                                 |
+| `schema`        | 12    | Schemas, views, sequences, functions, triggers                        |
+| `introspection` | 6     | Dependency graphs, cascade simulation, schema analysis                |
+| `migration`     | 6     | Schema migration tracking and management                              |
+| `partitioning`  | 6     | Native partition management                                           |
+| `stats`         | 19    | Statistical analysis, window functions, outlier detection             |
+| `vector`        | 16    | pgvector (AI/ML similarity search)                                    |
+| `postgis`       | 15    | PostGIS (geospatial)                                                  |
+| `cron`          | 8     | pg_cron (job scheduling)                                              |
+| `partman`       | 10    | pg_partman (auto-partitioning)                                        |
+| `kcache`        | 7     | pg_stat_kcache (OS-level stats)                                       |
+| `citext`        | 6     | citext (case-insensitive text)                                        |
+| `ltree`         | 8     | ltree (hierarchical data)                                             |
+| `pgcrypto`      | 9     | pgcrypto (encryption, UUIDs)                                          |
+| `security`      | 9     | Security auditing, SSL, firewall, data masking, privilege analysis    |
+| `roles`         | 12    | Role management, privileges, membership, RLS                         |
+| `docstore`      | 9     | JSONB document collections (NoSQL-style CRUD, indexing)              |
 
 ---
 

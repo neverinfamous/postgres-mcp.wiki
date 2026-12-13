@@ -42,11 +42,60 @@ Resources provide instant snapshots of database state without writing queries. A
 | **PostGIS**    | `postgres://postgis`    | PostGIS spatial columns and index status      |
 | **Crypto**     | `postgres://crypto`     | pgcrypto availability and security tips       |
 | **Extensions** | `postgres://extensions` | Extension inventory with recommendations      |
-| **Insights**   | `postgres://insights`   | AI-appended business insight memo             |
-| **Audit**      | `postgres://audit`      | Audit trail with token summary and top tools  |
-| **Metrics**    | `postgres://metrics`    | Per-tool latency percentiles (p50/p95/p99), error categories, token estimates, and resource read bytes |
-| **Help**       | `postgres://help/{group}`| Group-specific help and workflow documentation|
-| **Docstore**   | `postgres://docstore`   | JSONB document collection overview            |
+
+### Server, Observability & Data Resources
+
+| Resource     | URI                  | Description                                                                             |
+| ------------ | -------------------- | --------------------------------------------------------------------------------------- |
+| **Insights** | `postgres://insights`| AI-appended business insight memo                                                       |
+| **Audit**    | `postgres://audit`   | Audit trail with token summary and top tools                                            |
+| **Metrics**  | `postgres://metrics` | Per-tool latency percentiles (p50/p95/p99), error categories, token estimates, and resource read bytes |
+| **Help**     | `postgres://help`    | Static filter-aware JSON directory of enabled tool groups, help topics, and workflows   |
+| **Docstore** | `postgres://docstore`| JSONB document collection overview                                                      |
+
+---
+
+## Dynamic Resource Templates (2)
+
+Parameterized `ResourceTemplate` URIs allow on-demand inspection of specific tool groups or tables without exposing bulky static payloads up front.
+
+| Template     | URI Template              | Description                                                                                                                                           |
+| ------------ | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Group Help** | `postgres://help/{group}` | Group-specific help, workflow examples, and common pitfalls (including `postgres://help/gotchas` across all enabled groups).                          |
+| **Table Info** | `postgres://table/{name}` | On-demand table metadata (`<table>` or `<schema>.<table>`), enforcing the same granular OAuth scopes (`read`, `db:<name>`, `schema:<name>`, `table:<schema>:<table>`) as `pg_describe_table`. |
+
+---
+
+## Bundled Agent Skills (SEP-2640)
+
+postgres-mcp bundles **3 curated agent skills** exposed via MCP `skills/list`, `skills/get`, and `skill://<name>/SKILL.md` resources (requiring OAuth `read` scope when authentication is enabled):
+
+| Skill           | Resource URI                        | Description                                                                 |
+| --------------- | ----------------------------------- | --------------------------------------------------------------------------- |
+| `postgres`      | `skill://postgres/SKILL.md`         | Production PostgreSQL 17–19 query, indexing, JSONB, pgvector, and safety guidelines |
+| `opentelemetry` | `skill://opentelemetry/SKILL.md`    | OpenTelemetry distributed tracing, metrics, and OTLP observability patterns |
+| `datadog`       | `skill://datadog/SKILL.md`          | Datadog APM, metrics, log correlation, and PostgreSQL integration workflows |
+
+---
+
+## Resource Subscriptions & Caching Hints (SEP-2549)
+
+### Live Subscriptions (`resources/subscribe`)
+
+Stateful transports (`stdio` and stateful Streamable HTTP `/mcp`) advertise the `resources.subscribe` capability and emit `notifications/resources/updated` on state changes (omitted when running with `--stateless`):
+
+- **Periodic Polling (`60s`):** `postgres://health` polls health state every 60 seconds and notifies subscribers when health indicators change.
+- **DDL-Triggered Notifications:** `postgres://schema`, `postgres://tables`, and `postgres://table/{name}` emit update notifications immediately after schema-mutating DDL tool calls (`pg_create_table`, `pg_drop_table`, `pg_create_index`, `pg_migration_apply`, etc.).
+
+### Resource `cacheHint` Metadata (SEP-2549)
+
+Resource definitions and read payloads include `_meta.cacheHint` (`visibility` and `maxAgeMs`) so MCP clients can cache responses safely:
+
+| Resource / Template                            | Visibility | `maxAgeMs` | Rationale                                              |
+| ---------------------------------------------- | ---------- | ---------- | ------------------------------------------------------ |
+| `postgres://help`, `postgres://help/{group}`   | `public`   | `3600000` (1h) | Static documentation & group workflow guides           |
+| `postgres://table/{name}`                      | `private`  | `60000` (60s)  | Schema metadata scoped to caller's OAuth authorization |
+| `postgres://audit`, `postgres://metrics`       | `private`  | `0` (0ms)      | Live telemetry and audit streams — never cache         |
 
 ---
 

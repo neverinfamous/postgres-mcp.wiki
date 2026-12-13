@@ -9,24 +9,26 @@ postgres-mcp provides enterprise-grade security through simple bearer token auth
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-node dist/cli.js --transport http --port 3000 --auth-token my-secret --postgres "postgres://..."
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /tmp --auth-token my-secret --postgres "postgres://..."
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret
-node dist/cli.js --transport http --port 3000 --postgres "postgres://..."
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /tmp --postgres "postgres://..."
 ```
 
 **Docker:**
 
 ```bash
 docker run --rm -p 3000:3000 \
-  -e POSTGRES_URL=postgres://user:pass@host:5432/db \
+  -e POSTGRES_URL=postgres://user:pass@host.docker.internal:5432/db \
+  -e ALLOWED_IO_ROOTS=/tmp \
+  -e MCP_HOST=0.0.0.0 \
   -e MCP_AUTH_TOKEN=my-secret-token \
   writenotenow/postgres-mcp:latest \
   --transport http --port 3000
 ```
 
-Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
+Clients must include `Authorization: Bearer <token>` on all requests. `/health`, `/`, and `/.well-known/oauth-protected-resource` are public (exempt from authentication). Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
 
 > **Priority:** When both `--auth-token` and `--oauth-enabled` are set, OAuth 2.1 takes precedence. The bearer token middleware is skipped when OAuth is active.
 
@@ -44,6 +46,7 @@ When using [HTTP transport](HTTP-Transport), OAuth 2.1 protects your MCP endpoin
 node dist/cli.js \
   --transport http \
   --port 3000 \
+  --allowed-io-roots /tmp \
   --postgres "postgres://user:pass@localhost:5432/db" \
   --oauth-enabled \
   --oauth-issuer http://localhost:8080/realms/postgres-mcp \
@@ -118,9 +121,13 @@ See [Code-Mode](Code-Mode#security-constraints) for full documentation.
 
 ---
 
-## Filesystem Boundary (`ALLOWED_IO_ROOTS`) & Session Timeouts
+## Filesystem, Network & Configuration Hardening
 
 - **`ALLOWED_IO_ROOTS` Sandbox:** HTTP transport requires `--allowed-io-roots <dirs>` or `ALLOWED_IO_ROOTS` at startup. All host-side file operations (`--audit-log`, `SystemDb` SQLite sidecar, snapshot `backupDir`, and `pg_copy_import` local `filePath`) enforce symlink-aware `realpath` root containment.
+- **Non-Loopback Unauthenticated Bind Guard (`--allow-unauthenticated-network` / `MCP_ALLOW_UNAUTHENTICATED_NETWORK`):** `--server-host` / `MCP_HOST` defaults to loopback (`127.0.0.1`). Binding `--transport http` to a non-loopback address (e.g., `0.0.0.0`) without OAuth 2.1 or `--auth-token` / `MCP_AUTH_TOKEN` fails closed at startup unless `--allow-unauthenticated-network` (`MCP_ALLOW_UNAUTHENTICATED_NETWORK=true`) is explicitly passed.
+- **DNS Rebinding Allowlist (`--allowed-hosts` / `MCP_ALLOWED_HOSTS`):** Validates the HTTP `Host` header against loopback addresses and the configured bind host by default, or against an explicit comma-separated allowlist supplied via `--allowed-hosts` / `MCP_ALLOWED_HOSTS`.
+- **`COPY ... PROGRAM` Shell Guard (`--allow-copy-program` / `ALLOW_COPY_PROGRAM`):** Server-side `COPY ... PROGRAM` shell execution is disabled by default to prevent OS command execution on the PostgreSQL host; enabling it requires explicit `--allow-copy-program` (`ALLOW_COPY_PROGRAM=true`) startup opt-in alongside `admin` scope.
+- **Declarative Config & Redacted Inspection (`--config` / `--dump-config`):** Supports `.yaml`, `.yml`, and `.json` config files via `--config <path>` (`MCP_CONFIG_FILE`) with deterministic `CLI > env > file > defaults` precedence, plus `--dump-config` to print the resolved configuration with credentials and tokens redacted.
 - **Session Lifecycle (`StreamableSessionManager`):** Stateful HTTP sessions enforce principal binding (`403` on cross-principal reuse), a `30-minute` idle timeout (`1-minute` sweep), a `24-hour` absolute TTL, `inFlightRequests` eviction protection for long-running streaming calls, and `1,000` global / `50` per-principal caps.
 
 ---
@@ -179,7 +186,7 @@ When using [HTTP transport](HTTP-Transport), the server applies multiple layers 
 | **Trust Proxy**             | Opt-in `trustProxy` for correct X-Forwarded-For IP extraction behind reverse proxies |
 | **Wildcard Subdomain CORS** | Pattern-based origin matching (e.g., `*.example.com`)                         |
 | **Body Size Limit**         | Configurable max request body size (default: 1 MB)                            |
-| **Cross-Protocol Guard**    | SSE session IDs rejected on `/mcp` and vice versa                             |
+| **Principal-Bound Sessions & Non-Loopback Guard** | Binds stateful `Mcp-Session-Id` sessions to the caller principal (`403` on cross-principal reuse) and blocks unauthenticated non-loopback binds unless `--allow-unauthenticated-network` is set |
 
 ---
 
