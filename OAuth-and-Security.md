@@ -109,23 +109,25 @@ Access control is managed through OAuth scopes in the token:
 
 Code Mode (`pg_execute_code`) requires the `admin` scope and enforces defense-in-depth security:
 
-- **V8 `codeGeneration` disabled** — `strings: false, wasm: false` blocks `eval()` and `Function()` at the engine level
-- **Frozen prototypes** — all built-in prototypes frozen to prevent dynamic constructor chain escapes
-- **18 blocked patterns** — static regex rules reject `require()`, `import()`, `eval()`, `Function()`, `constructor.constructor`, `['constructor']`, `__proto__`, `Reflect.*`, `Symbol.*`, `new Proxy()`, filesystem, and network access
-- **Proxy nullified** — `Proxy` constructor set to `undefined`
-- **RPC allowlist** — host-side validation rejects any worker RPC call not in the original serialized bindings
-- **Streaming egress boundary** — result serialization aborted mid-flight above `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
-- **Rate limiting:** 60 executions/minute
-- **Hard timeout:** 30s (configurable)
-- **Isolation:** True V8 isolate (`worker_threads`) or in-process `vm` module (via `CODEMODE_ISOLATION`)
+- **True V8 Isolate (`isolated-vm`)** — each execution runs in a fresh `ivm.Isolate({ memoryLimit: 128 })` with zero Node.js globals (`process`, `fs`, `child_process`, `fetch`, `WebAssembly` absent)
+- **Acorn AST Gate** — parses user scripts before isolate compilation to reject dynamic `import()`, `import.meta`, forbidden identifiers, and dynamic computed destructuring
+- **Filter & Scope Parity** — `PgApi` only binds tools enabled by `--tool-filter` and re-runs `authorizeToolCall()` against the caller's `AsyncLocalStorage` OAuth context
+- **Rate limiting & hard timeout:** 60 executions/minute, 30s hard timeout (`isolate.dispose()`), 200 RPC call quota, and 100 KB default serialized result cap (`CODE_MODE_MAX_RESULT_SIZE`)
 
 See [Code-Mode](Code-Mode#security-constraints) for full documentation.
 
 ---
 
-## Audit Trail
+## Filesystem Boundary (`ALLOWED_IO_ROOTS`) & Session Timeouts
 
-Write and admin tool invocations are logged to a structured JSONL audit trail with OAuth identity, timing, and outcome. Enable with `--audit-log <path>` or `AUDIT_LOG_PATH` (use `stderr` for containers). Use `--audit-redact` to omit tool arguments.
+- **`ALLOWED_IO_ROOTS` Sandbox:** HTTP transport requires `--allowed-io-roots <dirs>` or `ALLOWED_IO_ROOTS` at startup. All host-side file operations (`--audit-log`, `SystemDb` SQLite sidecar, snapshot `backupDir`, and `pg_copy_import` local `filePath`) enforce symlink-aware `realpath` root containment.
+- **Session Lifecycle (`StreamableSessionManager`):** Stateful HTTP sessions enforce principal binding (`403` on cross-principal reuse), a `30-minute` idle timeout (`1-minute` sweep), a `24-hour` absolute TTL, `inFlightRequests` eviction protection for long-running streaming calls, and `1,000` global / `50` per-principal caps.
+
+---
+
+## Audit Trail & `SystemDb` SQLite Sidecar
+
+Write and admin tool invocations (plus reads when `--audit-reads` is active) are logged to both a structured JSONL audit trail and a hardened `SystemDb` SQLite sidecar (`<auditLogPath>.sqlite`, queryable via `pg_audit_search` with `admin` scope). Enable with `--audit-log <path>` or `AUDIT_LOG_PATH` (use `stderr` for containers). Use `--audit-redact` to omit tool arguments.
 
 See **[Audit Trail](Audit-Trail)** for full documentation including JSONL format, scope mapping, container mode, and log shipping integrations.
 

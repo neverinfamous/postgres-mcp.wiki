@@ -1,8 +1,8 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 278 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 284 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
-> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure, true V8 isolate providing access to all 278 tools' worth of capability with up to 90% token savings. See [Presets](#presets-by-task) for alternatives.
+> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure `isolated-vm` V8 isolate providing access to all 284 tools' worth of capability with up to 90% token savings. See [Workload Meta-Groups](#workload-meta-groups) for curated bundles.
 
 ---
 
@@ -34,12 +34,12 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | Group           | Tools | Description                                                           |
 | --------------- | ----- | --------------------------------------------------------------------- |
 | `codemode`      | 1     | Code Mode (sandboxed code execution) 🌟 **Recommended**               |
-| `core`          | 21    | Read/write queries, tables, indexes, convenience/drop tools           |
+| `core`          | 25    | Read/write queries, cursor/streaming, OCC versioning, tables, indexes |
 | `transactions`  | 9     | BEGIN, COMMIT, ROLLBACK, savepoints, status                           |
 | `jsonb`         | 21    | JSONB manipulation, queries, and pretty-print                         |
 | `text`          | 14    | Full-text search, fuzzy matching                                      |
 | `performance`   | 25    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
-| `admin`         | 12    | VACUUM, ANALYZE, REINDEX, insights                                    |
+| `admin`         | 14    | VACUUM, ANALYZE, REINDEX, insights, server_config, audit_search       |
 | `monitoring`    | 12    | Database sizes, connections, status                                   |
 | `backup`        | 13    | pg_dump, COPY, restore, audit backups                                 |
 | `schema`        | 13    | Schemas, views, sequences, functions, triggers                        |
@@ -58,6 +58,32 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | `security`      | 10    | Security auditing, SSL, firewall, data masking, privilege analysis    |
 | `roles`         | 13    | Role management, privileges, membership, RLS                         |
 | `docstore`      | 10    | JSONB document collections (NoSQL-style CRUD, indexing)              |
+
+---
+
+## Workload Meta-Groups
+
+Meta-groups expand into curated multi-group bundles (each `<= 70` tools including `codemode`) tailored to common workflows:
+
+| Meta-Group | Included Groups | Tools |
+| :--- | :--- | :--- |
+| `starter` | `core`, `transactions`, `jsonb`, `schema`, `codemode` | 65 |
+| `essential` | `core`, `transactions`, `codemode` | 33 |
+| `dev-power` | `core`, `schema`, `introspection`, `migration`, `transactions`, `codemode` | 57 |
+| `dev-analytics` | `core`, `stats`, `performance`, `codemode` | 68 |
+| `ai-data` | `core`, `jsonb`, `docstore`, `text`, `codemode` | 67 |
+| `ai-vector` | `core`, `vector`, `text`, `pgcrypto`, `codemode` | 63 |
+| `ai-spatial` | `core`, `postgis`, `ltree`, `codemode` | 48 |
+| `dba-monitor` | `core`, `monitoring`, `performance`, `kcache`, `codemode` | 67 |
+| `dba-manage` | `core`, `admin`, `backup`, `partitioning`, `partman`, `cron`, `codemode` | 68 |
+| `dba-secure` | `core`, `security`, `roles`, `pgcrypto`, `backup`, `codemode` | 67 |
+| `dba-schema` | `schema`, `introspection`, `migration`, `partitioning`, `partman`, `codemode` | 41 |
+| `extensions` | `vector`, `postgis`, `cron`, `partman`, `kcache`, `citext`, `ltree`, `pgcrypto`, `codemode` | 69 |
+
+```bash
+# Example: enable AI vector bundle without pgcrypto
+--tool-filter ai-vector,-pgcrypto
+```
 
 ---
 
