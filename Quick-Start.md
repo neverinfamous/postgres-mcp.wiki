@@ -136,7 +136,7 @@ Add to your MCP configuration file (`~/.cursor/mcp.json` or equivalent):
 | `POSTGRES_USER`     | Username                                                                                                                      |
 | `POSTGRES_PASSWORD` | Password                                                                                                                      |
 | `POSTGRES_DATABASE` | Database name                                                                                                                 |
-| `POSTGRES_URL`      | Full connection URL (alternative)                                                                                             |
+| `POSTGRES_URL`      | Full connection URL (overrides the individual `PG*` / `POSTGRES_*` variables; `--postgres` and explicit connection flags take precedence)                      |
 | `ALLOWED_IO_ROOTS`  | Allowed host directory roots (`--allowed-io-roots`) for audit logs, `SystemDb` SQLite, backups, and `COPY` (**required** for `--transport http`) |
 | `MCP_CONFIG_FILE`   | Path to `.yaml`/`.yml`/`.json` config file (`--config <path>`, precedence `CLI > env > file > defaults`; inspect with `--dump-config`) |
 
