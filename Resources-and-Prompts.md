@@ -84,8 +84,9 @@ postgres-mcp bundles **3 curated agent skills** exposed via MCP `skills/list`, `
 
 Stateful transports (`stdio` and stateful Streamable HTTP `/mcp`) advertise the `resources.subscribe` capability and emit `notifications/resources/updated` on state changes (omitted when running with `--stateless`):
 
-- **Periodic Polling (`60s`):** `postgres://health` polls health state every 60 seconds and notifies subscribers when health indicators change.
-- **DDL-Triggered Notifications:** `postgres://schema`, `postgres://tables`, and `postgres://table/{name}` emit update notifications immediately after schema-mutating DDL tool calls (`pg_create_table`, `pg_drop_table`, `pg_create_index`, `pg_migration_apply`, etc.).
+- **Periodic Polling (`60s`):** `postgres://health` polls health state every 60 seconds when subscribed and notifies subscribers when health indicators change.
+- **DDL-Triggered Notifications:** `postgres://schema`, `postgres://tables`, and `postgres://table/{name}` emit targeted, debounced update notifications immediately after schema-mutating DDL tool calls (`pg_create_table`, `pg_drop_table`, `pg_create_index`, `pg_migration_apply`, etc.).
+- **Insights Notifications:** `postgres://insights` emits event-driven notifications whenever `pg_append_insight` updates the insights memo.
 
 ### Resource `cacheHint` Metadata (SEP-2549)
 
