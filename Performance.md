@@ -175,8 +175,8 @@ Large result sets avoid payload truncation and memory pressure through built-in 
 
 ### Metrics Observability (`postgres://metrics` & Prometheus)
 
-- **In-Process Percentiles (`postgres://metrics`):** Tracks per-tool latency percentiles (`p50`, `p95`, `p99`), error categories, estimated tokens, and resource read bytes with bounded ring buffers.
-- **Prometheus `/metrics` & OpenTelemetry:** Pass `--metrics-export prometheus` to expose `/metrics` (on the HTTP server in `--transport http` mode, or via a dedicated sidecar listener on `--metrics-port`, default `9464`, in `stdio` mode) alongside `--opentelemetry` OTLP tracing and metrics export.
+- **In-Process Percentiles (`postgres://metrics`):** Tracks per-tool latency percentiles (`p50`, `p95`, `p99`), error categories, estimated tokens, `pg.Pool` stats, schema cache metrics, and resource read bytes with bounded ring buffers.
+- **Prometheus `/metrics` & OpenTelemetry:** Pass `--metrics-export prometheus` to expose all 35 metric families on `/metrics` (HTTP server or stdio listener on `--metrics-port`, default `9464`). `@opentelemetry/api` `gen_ai.server.*` instruments and opt-in `--opentelemetry` MCP SDK spans activate automatically when you preload an OTel Node SDK. See [Observability](Observability).
 
 ## Environment
 

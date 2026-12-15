@@ -49,7 +49,7 @@ When `--audit-log <path>` points to a file (rather than `stderr`), postgres-mcp 
 - **Hardened SQLite Bootstrap:** Enforces strict PRAGMA ordering on open — `PRAGMA trusted_schema = OFF` first, followed by `busy_timeout = 5000`, `journal_mode = WAL`, and `synchronous = NORMAL`.
 - **Atomic `.immediate()` Writes:** Buffered audit entries and telemetry metric rollups are flushed inside `.immediate()` write transactions so concurrent readers never block or encounter partial batches.
 - **Background Retention Pruning:** A `setImmediate`-sliced background job prunes every 5 minutes in bounded batches, retaining up to **`100,000` audit log rows** and **`10,000` telemetry metric snapshots** without blocking the Node.js event loop.
-- **`pg_audit_search` Tool (`admin` group, `admin` OAuth scope):** Queries `SystemDb` using deferred-join pagination (or falls back to JSONL tail scanning in `stderr` mode). Supports structured filters:
+- **`pg_audit_search` Tool (`admin` group, `admin` OAuth scope):** Queries `SystemDb` using deferred-join pagination (falling back to JSONL tail scanning in file mode before `SystemDb` initializes; `stderr` mode does not retain searchable history). Supports structured filters:
   - `tool` — exact MCP tool name (e.g., `"pg_write_query"`)
   - `category` — `"read"`, `"write"`, `"admin"`, `"auth"`, or `"error"`
   - `success` — boolean outcome filter (`true` / `false`)
@@ -127,7 +127,7 @@ Write and admin tools are **always** logged. Read-scoped tools are logged only w
 
 Read entries are **compact** — `args`, `user`, and `scopes` are omitted to keep per-entry size around ~100 bytes.
 
-> **Per-tool scope overrides:** 11 `core` group tools have individual scope overrides (`7 → write`, `4 → admin`), out of **49 total per-tool overrides** across all groups in `TOOL_SCOPE_OVERRIDES` (`src/auth/scopes.ts`), ensuring every mutating or destructive operation is properly audited and OAuth-protected regardless of its base group default.
+> **Per-tool scope overrides:** 11 `core` group tools have individual scope overrides (`7 → write`, `4 → admin`), out of **57 total per-tool overrides** across all groups in `TOOL_SCOPE_OVERRIDES` (`src/auth/scopes.ts`), ensuring every mutating or destructive operation is properly audited and OAuth-protected regardless of its base group default.
 
 ---
 
@@ -168,7 +168,7 @@ JSONL format is directly compatible with log aggregation platforms:
 | Platform               | Method                                            |
 | ---------------------- | ------------------------------------------------- |
 | **Datadog**            | File tailing agent or stderr → Docker log driver  |
-| **Grafana Loki**       | Promtail file/journal source                      |
+| **Grafana Loki**       | Grafana Alloy file/journal source (`loki.source.file`) |
 | **Elastic/ELK**        | Filebeat JSONL input                              |
 | **Splunk**             | Universal Forwarder or HEC (JSON)                 |
 | **CloudWatch Logs**    | `awslogs` Docker log driver (stderr mode)         |
@@ -212,7 +212,7 @@ Snapshots are triggered by these tools (all others are audited but don't produce
 | `pg_vacuum`             | Table DDL            |
 | `pg_reindex`            | Table DDL            |
 | `pg_cluster`            | Table DDL            |
-| `pg_copy_import`        | Table DDL (+data)    |
+| `pg_disable_versioning` | Table DDL (+data)    |
 | `pg_drop_schema`        | Schema object list   |
 | `pg_drop_view`          | View DDL             |
 | `pg_drop_sequence`      | Sequence DDL         |

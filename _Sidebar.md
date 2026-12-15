@@ -38,6 +38,8 @@
 
 ### 🔐 Enterprise
 
+- [Configuration](Configuration)
+- [Observability](Observability)
 - [OAuth & Security](OAuth-and-Security)
 - [Audit Trail](Audit-Trail)
 - [Troubleshooting](Troubleshooting)

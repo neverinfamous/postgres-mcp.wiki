@@ -144,9 +144,9 @@ curl http://localhost:3000/health
 ## Prometheus `/metrics` & OpenTelemetry
 
 - **Prometheus `/metrics` (`--metrics-export prometheus` / `MCP_METRICS_EXPORT=prometheus`):**
-  - In **HTTP mode** (`--transport http`), exposes `GET /metrics` in Prometheus text exposition format on the main HTTP server port (protected by bearer token or OAuth 2.1 when authentication is configured).
-  - In **stdio mode** (`--transport stdio`), starts a dedicated metrics HTTP listener bound to `--server-host` / `MCP_HOST` (default `127.0.0.1`) on `--metrics-port` / `MCP_METRICS_PORT` (default `9464`).
-- **OpenTelemetry (`--opentelemetry` / `MCP_OPENTELEMETRY=true`):** Enables OpenTelemetry distributed tracing and metric spans (configured via standard `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_SERVICE_NAME` environment variables).
+  - In **HTTP mode** (`--transport http`), exposes `GET|HEAD /metrics` in Prometheus v0.0.4 text exposition format (`35` metric families) on the main HTTP server port (protected by bearer token or OAuth 2.1 `read` scope when authentication is configured; exempt from per-IP rate limiting).
+  - In **stdio mode** (`--transport stdio`), starts a dedicated metrics HTTP listener bound to `--server-host` / `MCP_HOST` (default `127.0.0.1`) on `--metrics-port` / `MCP_METRICS_PORT` (default `9464`), honoring `MCP_ALLOWED_HOSTS` / `ALLOWED_HOSTS`.
+- **OpenTelemetry (`--opentelemetry` / `MCP_OPENTELEMETRY=true`):** Enables `@modelcontextprotocol/server` v2.5.0 OTel spans/metrics alongside `@opentelemetry/api` `gen_ai.server.*` instruments (`src/observability/otel-instruments.ts`). Because `postgres-mcp` ships only `@opentelemetry/api`, preload your own OTel Node SDK via `NODE_OPTIONS="--import ./otel-register.mjs"` to export via OTLP. See [Observability](Observability).
 
 ---
 
@@ -165,7 +165,7 @@ curl http://localhost:3000/health
 | `MCP_ALLOW_UNAUTHENTICATED_NETWORK` | `false`     | Explicit opt-in (`--allow-unauthenticated-network`) required to bind non-loopback `MCP_HOST` without OAuth or bearer auth     |
 | `MCP_ALLOWED_HOSTS`                 | Loopback    | Comma-separated `Host` header allowlist (`--allowed-hosts`) for DNS rebinding protection                                      |
 | `MCP_ENABLE_HSTS`                   | `false`     | Enable `Strict-Transport-Security` header (`--enable-hsts`) when running behind HTTPS                                         |
-| `TRUST_PROXY`                       | `false`     | Trust leftmost `X-Forwarded-For` client IP (`--trust-proxy`) behind trusted reverse proxies                                   |
+| `TRUST_PROXY`                       | `false`     | Trust `X-Forwarded-For` client IP (`--trust-proxy`, walks right-to-left choosing rightmost non-private IP)                    |
 | `MCP_METRICS_EXPORT`                | —           | Set to `prometheus` (`--metrics-export prometheus`) to expose Prometheus `/metrics`                                           |
 | `MCP_METRICS_PORT`                  | `9464`      | Prometheus `/metrics` listener port in `stdio` mode (`--metrics-port`, binds to `MCP_HOST`)                                   |
 | `MCP_OPENTELEMETRY`                 | `false`     | Enable OpenTelemetry tracing and metrics instrumentation (`--opentelemetry`)                                                  |
