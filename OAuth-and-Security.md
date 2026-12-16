@@ -156,7 +156,7 @@ The server exposes metadata at `/.well-known/oauth-protected-resource`.
 
 ## Keycloak Integration
 
-When using Keycloak as your OAuth provider (steps reviewed against Keycloak 26.8.2, the current stable release):
+When using Keycloak as your OAuth provider (steps reviewed against Keycloak 26.8.3, the current stable release):
 
 1. Create a realm for postgres-mcp
 2. Create a client with the appropriate scopes
@@ -168,7 +168,7 @@ When using Keycloak as your OAuth provider (steps reviewed against Keycloak 26.8
 2. Add Mapper → Audience
 3. Set the audience value to match `OAUTH_AUDIENCE`
 
-> **Note (Keycloak 26.6+ & v4.0.0 Docker networking):** `start-dev` binds to `localhost` by default; add `--http-host=0.0.0.0` when running in a container. Because `postgres-mcp` v4.0.0 enforces HTTPS + SSRF protection on non-loopback OAuth URLs, container-bridge URLs like `http://keycloak:8080/...` are rejected — use TLS (`https://auth.example.com/...`) in production, or share Keycloak's loopback namespace (`network_mode: service:keycloak` with `http://localhost:8080/realms/postgres-mcp`) in local Docker dev. See [`examples/oauth-keycloak/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/oauth-keycloak) for a turnkey Keycloak 26.8.2 Compose stack. Keycloak 26.8 also no longer adds disabled clients to the token audience, and compares redirect URI/web-origin hostnames case-insensitively.
+> **Note (Keycloak 26.6+ & v4.0.0 Docker networking):** `start-dev` binds to `localhost` by default; add `--http-host=0.0.0.0` when running in a container. Because `postgres-mcp` v4.0.0 enforces HTTPS + SSRF protection on non-loopback OAuth URLs, container-bridge URLs like `http://keycloak:8080/...` are rejected — use TLS (`https://auth.example.com/...`) in production, or share Keycloak's loopback namespace (`network_mode: service:keycloak` with `http://localhost:8080/realms/postgres-mcp`) in local Docker dev. See [`examples/oauth-keycloak/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/oauth-keycloak) for a turnkey Keycloak 26.8.3 Compose stack. Keycloak 26.8 also no longer adds disabled clients to the token audience, and compares redirect URI/web-origin hostnames case-insensitively.
 
 ---
 
