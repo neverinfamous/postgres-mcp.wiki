@@ -1,8 +1,8 @@
 # Tool Filtering
 
-AI IDEs like Cursor have tool limits. With 284 tools available, you **must** use tool filtering to stay within your IDE's limits.
+AI IDEs like Cursor have tool limits. With 320 tools available, you **must** use tool filtering to stay within your IDE's limits.
 
-> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure `isolated-vm` V8 isolate providing access to all 284 tools' worth of capability with up to 90% token savings. See [Workload Meta-Groups](#workload-meta-groups) for curated bundles.
+> **⭐ Code Mode** (`--tool-filter codemode`) is the recommended configuration — it exposes `pg_execute_code`, a secure `isolated-vm` V8 isolate providing access to all 320 tools' worth of capability with up to 90% token savings. See [Workload Meta-Groups](#workload-meta-groups) for curated bundles.
 
 ---
 
@@ -26,10 +26,10 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 
 ---
 
-## Tool Groups (25 Available)
+## Tool Groups (29 Available)
 
 > [!IMPORTANT]
-> **Fail-Closed Whitelist Behavior (v4.0.0+):** Raw group whitelists (e.g., `--tool-filter core` or `--tool-filter core,jsonb`) include **only** their native member tools — append `,codemode` explicitly to include `pg_execute_code`. All 12 [Workload Meta-Groups](#workload-meta-groups) and negative blacklist filters (e.g., `--tool-filter -vector`) include `codemode` by default (append `,-codemode` to exclude it).
+> **Fail-Closed Whitelist Behavior (v4.0.0+):** Raw group whitelists (e.g., `--tool-filter core` or `--tool-filter core,jsonb`) include **only** their native member tools — append `,codemode` explicitly to include `pg_execute_code`. All 13 [Workload Meta-Groups](#workload-meta-groups) and negative blacklist filters (e.g., `--tool-filter -vector`) include `codemode` by default (append `,-codemode` to exclude it).
 
 | Group           | Tools | Description                                                           |
 | --------------- | ----- | --------------------------------------------------------------------- |
@@ -40,7 +40,8 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | `text`          | 13    | Full-text search, fuzzy matching                                      |
 | `performance`   | 24    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
 | `admin`         | 13    | VACUUM, ANALYZE, REINDEX, insights, server_config, audit_search       |
-| `monitoring`    | 11    | Database sizes, connections, status                                   |
+| `monitoring`    | 9     | Database sizes, connections, settings, health, capacity planning      |
+| `replication`   | 7     | Physical & logical replication status, lag, slots, WAL, WAL receiver  |
 | `backup`        | 12    | pg_dump, COPY, restore, audit backups                                 |
 | `schema`        | 12    | Schemas, views, sequences, functions, triggers                        |
 | `introspection` | 6     | Dependency graphs, cascade simulation, schema analysis                |
@@ -57,7 +58,10 @@ The `--tool-filter` argument accepts **groups** or **tool names**. Mix and match
 | `pgcrypto`      | 9     | pgcrypto (encryption, UUIDs)                                          |
 | `security`      | 9     | Security auditing, SSL, firewall, data masking, privilege analysis    |
 | `roles`         | 12    | Role management, privileges, membership, RLS                         |
-| `docstore`      | 9     | JSONB document collections (NoSQL-style CRUD, indexing)              |
+| `docstore`      | 9     | JSONB document collections (NoSQL-style CRUD, indexing)               |
+| `pgbouncer`     | 11    | Opt-in PgBouncer admin console inspection & graceful pool control     |
+| `patroni`       | 10    | Opt-in Patroni HA REST API status, health, switchover & failover      |
+| `pgbackrest`    | 10    | Opt-in pgBackRest CLI backup info, check, verify & guarded restore    |
 
 ---
 
@@ -74,11 +78,12 @@ Meta-groups expand into curated multi-group bundles (each `<= 70` tools includin
 | `ai-data` | `core`, `jsonb`, `docstore`, `text`, `codemode` | 67 |
 | `ai-vector` | `core`, `vector`, `text`, `codemode` | 54 |
 | `ai-spatial` | `core`, `postgis`, `transactions`, `codemode` | 48 |
-| `dba-monitor` | `core`, `monitoring`, `performance`, `kcache`, `codemode` | 67 |
+| `dba-monitor` | `core`, `monitoring`, `performance`, `kcache`, `codemode` | 65 |
 | `dba-manage` | `core`, `admin`, `backup`, `partitioning`, `cron`, `codemode` | 64 |
 | `dba-secure` | `core`, `security`, `roles`, `pgcrypto`, `codemode` | 55 |
 | `dba-schema` | `core`, `schema`, `introspection`, `migration`, `partman`, `codemode` | 59 |
 | `extensions` | `vector`, `postgis`, `kcache`, `citext`, `ltree`, `pgcrypto`, `codemode` | 62 |
+| `ecosystem` | `pgbouncer`, `patroni`, `pgbackrest`, `replication`, `codemode` | 39 |
 
 ```bash
 # Example: enable DBA security bundle without pgcrypto
@@ -93,8 +98,8 @@ Meta-groups expand into curated multi-group bundles (each `<= 70` tools includin
 | -------- | ---------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
 | _(none)_ | Group      | `core`           | **Whitelist Mode:** Enable ONLY this group's native tools (append `,codemode` to include Code Mode)     |
 | _(none)_ | Meta-Group | `starter`        | **Meta-Group Mode:** Enable all groups in the bundle (includes `codemode` automatically)                |
-| _(none)_ | Preset     | `readonly`       | **Built-in Preset (`168` tools):** Enable all read-scoped tools (forces `readonly: true` in Code Mode if paired with `+codemode`) |
-| _(none)_ | Preset     | `all`            | **Built-in Preset (`284` tools):** Enable all 284 tools across all 25 groups                            |
+| _(none)_ | Preset     | `readonly`       | **Built-in Preset (`190` tools):** Enable all read-scoped tools (forces `readonly: true` in Code Mode if paired with `+codemode`) |
+| _(none)_ | Preset     | `all`            | **Built-in Preset (`320` tools):** Enable all 320 tools across all 29 groups                            |
 | _(none)_ | Tool       | `pg_read_query`  | **Whitelist Mode:** Enable ONLY this tool                                                               |
 | `+`      | Group      | `+vector`        | Add tools from this group to current set                                                                |
 | `-`      | Group      | `-admin`         | Remove tools in this group from current set                                                             |

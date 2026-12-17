@@ -1,6 +1,6 @@
 # Resources and Prompts
 
-postgres-mcp provides **25 MCP Resources** (plus `ResourceTemplate` URIs and SEP-2640 `skill://` skills) for real-time database and server state, and **21 AI-powered Prompts** for guided workflows.
+postgres-mcp provides **25 MCP Resources** (plus `ResourceTemplate` URIs and SEP-2640 `skill://` skills) for real-time database and server state, and **25 AI-powered Prompts** for guided workflows.
 
 ---
 
@@ -100,7 +100,7 @@ Resource definitions carry a `cacheHint` (`ttlMs`, `cacheScope`) and read result
 
 ---
 
-## MCP Prompts (21)
+## MCP Prompts (25)
 
 Prompts provide step-by-step guidance for complex database tasks. Instead of figuring out which tools to use, invoke a prompt and follow its workflow.
 
@@ -144,6 +144,10 @@ Prompts provide step-by-step guidance for complex database tasks. Instead of fig
 | `pg_setup_ltree`     | Complete ltree setup for hierarchical data         | core, ltree     |
 | `pg_setup_pgcrypto`  | Complete pgcrypto setup for cryptographic funcs    | core, pgcrypto  |
 | `pg_setup_docstore`  | Complete docstore setup for document collections   | core, docstore  |
+| `pg_setup_replication` | Streaming & logical replication inspection guide | core, replication |
+| `pg_setup_pgbouncer` | Opt-in PgBouncer admin console configuration guide | core, pgbouncer |
+| `pg_setup_patroni`   | Opt-in Patroni HA REST API configuration guide     | core, patroni   |
+| `pg_setup_pgbackrest`| Opt-in pgBackRest CLI backup & PITR setup guide    | core, pgbackrest|
 
 ---
 

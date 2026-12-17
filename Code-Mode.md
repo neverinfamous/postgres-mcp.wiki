@@ -1,6 +1,6 @@
 # Code Mode
 
-**Code Mode** (`pg_execute_code`) provides access to all 284 tools through a single-use, hardware-isolated **`isolated-vm` C++ V8 isolate**, eliminating the massive token overhead of multi-step tool calls. It reduces token usage by up to 90% and is included automatically in all 12 workload meta-groups and negative blacklist filters (append `,codemode` to raw group whitelists, or run `--tool-filter codemode`).
+**Code Mode** (`pg_execute_code`) provides access to all 320 tools through a single-use, hardware-isolated **`isolated-vm` C++ V8 isolate**, eliminating the massive token overhead of multi-step tool calls. It reduces token usage by up to 90% and is included automatically in all 13 workload meta-groups and negative blacklist filters (append `,codemode` to raw group whitelists, or run `--tool-filter codemode`).
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to compose queries and reason faster. Every invocation compiles and runs inside a fresh **single-use C++ V8 isolate** (`ivm.Isolate`) gated by an **Acorn strict-mode AST validator** and strict RPC quotas:
 
@@ -26,7 +26,7 @@ Prefer Code Mode when a task requires:
 
 ## Basic Usage
 
-Code Mode is included automatically in all 12 [Workload Meta-Groups](Tool-Filtering#workload-meta-groups) and negative blacklist filters (append `,codemode` when using raw group whitelists, or use `--tool-filter codemode`). Call `pg_execute_code` with your JavaScript code:
+Code Mode is included automatically in all 13 [Workload Meta-Groups](Tool-Filtering#workload-meta-groups) and negative blacklist filters (append `,codemode` when using raw group whitelists, or use `--tool-filter codemode`). Call `pg_execute_code` with your JavaScript code:
 
 ```javascript
 // Example: Get table stats with row counts
@@ -63,7 +63,11 @@ Inside Code Mode, every tool is accessible through the `pg` API using the patter
 | `pg.transactions`  | `begin`, `commit`, `rollback`, `savepoint`, `release`, `rollbackTo`, `execute`, `status`                                              | `pg.transactions.execute({statements})`          |
 | `pg.performance`   | `explain`, `tableStats`, `indexStats`, `baseline`, etc.                                                                                | `pg.performance.explain({sql})`                  |
 | `pg.admin`         | `vacuum`, `analyze`, `reindex`, `cancelBackend`, etc.                                                                                  | `pg.admin.analyze({table})`                      |
-| `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc.                                                                                  | `pg.monitoring.databaseSize()`                   |
+| `pg.monitoring`    | `databaseSize`, `tableSizes`, `connectionStats`, etc. (plus backward-compatible `replicationStatus`/`recoveryStatus` aliases)          | `pg.monitoring.databaseSize()`                   |
+| `pg.replication`   | `replicationStatus`, `recoveryStatus`, `replicationLag`, `replicationSlots`, `walStatus`, `walReceiver`, `logicalReplication`          | `pg.replication.replicationLag()`                |
+| `pg.pgbouncer`     | `pools`, `stats`, `clients`, `servers`, `databases`, `lists`, `config`, `reload`, `pause`, `resume`, `reconnect`                       | `pg.pgbouncer.pools()`                           |
+| `pg.patroni`       | `status`, `cluster`, `health`, `config`, `history`, `switchover`, `failover`, `reinitialize`, `pause`, `resume`                        | `pg.patroni.cluster()`                           |
+| `pg.pgbackrest`    | `version`, `info`, `check`, `verify`, `archiveStatus`, `backup`, `expire`, `stanzaCreate`, `stanzaUpgrade`, `restore`                  | `pg.pgbackrest.info()`                           |
 | `pg.backup`        | `dumpTable`, `dumpSchema`, `copyExport`, `copyImport`, etc.                                                                            | `pg.backup.copyExport({table})`                  |
 | `pg.schema`        | `createSchema`, `createView`, `createSequence`, `listViews`, etc.                                                                      | `pg.schema.listViews()`                          |
 | `pg.introspection` | `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`, `constraintAnalysis`, `migrationRisks` | `pg.introspection.dependencyGraph({schema})`     |

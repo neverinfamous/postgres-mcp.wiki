@@ -18,7 +18,7 @@ _Status: Production/Stable_
 
 The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor, etc.) to interact with PostgreSQL databases through the Model Context Protocol (MCP SDK v2.5.0). It features schema introspection and migration tracking, deterministic error handling, connection pooling, Streamable HTTP transport (stateful & stateless), OAuth 2.1 authentication, `isolated-vm` Code Mode for token efficiency, flexible tool filtering with workload meta-groups, Prometheus & `SystemDb` SQLite observability, and support for 8 PostgreSQL extensions.
 
-**284 specialized tools** · **25 resources + templates & bundled skills** · **21 AI-powered prompts**
+**320 specialized tools** · **25 resources + templates & bundled skills** · **25 AI-powered prompts**
 
 ---
 
@@ -31,7 +31,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 - **[Tool-Filtering](Tool-Filtering)** - Stay within AI IDE tool limits and build filter lists
 - **[Code-Mode](Code-Mode)** - 70-90% token reduction for multi-step operations
 - **[Performance](Performance)** - Benchmarks, token estimation, streaming, and metrics
-- **[Tool-Reference](Tool-Reference)** - Complete reference of all 284 tools by group
+- **[Tool-Reference](Tool-Reference)** - Complete reference of all 320 tools by group
 
 ### 🔌 PostgreSQL Extensions
 
@@ -42,7 +42,7 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 
 ### 🤖 AI Integration
 
-- **[Resources-and-Prompts](Resources-and-Prompts)** - 25 MCP resources + 21 guided prompts
+- **[Resources-and-Prompts](Resources-and-Prompts)** - 25 MCP resources + 25 guided prompts
 
 ### 🔐 Enterprise Features
 
@@ -67,9 +67,9 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | **Smart Tool Filtering**               | Give your agent exactly what it needs without overflowing IDE limits. Dynamically compile your server with any combination of our 25 distinct tool groups.                                                                                                                                                                           |
 | **Enterprise Infrastructure**          | Built for production. Blazing fast (millions of ops/sec), protected against SQL injection, features high-performance connection pooling, and supports Streamable HTTP (`MCP 2025-11-25`, stateful & stateless), Prometheus `/metrics`, and OpenTelemetry.                                                                                                                                      |
 
-### Tool Groups (25)
+### Tool Groups (29)
 
-> **Native Group Counts (284 tools total):** Raw group whitelists (e.g., `--tool-filter core`) include only that group's native tools — append `,codemode` for `+1` (`pg_execute_code`), or use a curated [Workload Meta-Group](Tool-Filtering#workload-meta-groups).
+> **Native Group Counts (320 tools total):** Raw group whitelists (e.g., `--tool-filter core`) include only that group's native tools — append `,codemode` for `+1` (`pg_execute_code`), or use a curated [Workload Meta-Group](Tool-Filtering#workload-meta-groups).
 
 | Group           | Tools | Description                                                           |
 | --------------- | ----- | --------------------------------------------------------------------- |
@@ -80,7 +80,8 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `text`          | 13    | Full-text search, fuzzy matching                                      |
 | `performance`   | 24    | EXPLAIN, query analysis, optimization, diagnostics, anomaly detection |
 | `admin`         | 13    | VACUUM, ANALYZE, REINDEX, insights, server_config, audit_search       |
-| `monitoring`    | 11    | Database sizes, connections, status                                   |
+| `monitoring`    | 9     | Database sizes, connections, settings, health, capacity planning      |
+| `replication`   | 7     | Physical & logical replication status, lag, slots, WAL, WAL receiver  |
 | `backup`        | 12    | pg_dump, COPY, restore, audit backups                                 |
 | `schema`        | 12    | Schemas, views, sequences, functions, triggers                        |
 | `introspection` | 6     | Dependency graphs, cascade simulation, schema analysis                |
@@ -97,7 +98,10 @@ The **PostgreSQL MCP Server** enables AI assistants (AntiGravity, Claude, Cursor
 | `pgcrypto`      | 9     | pgcrypto (encryption, UUIDs)                                          |
 | `security`      | 9     | Security auditing, SSL, firewall, data masking, privilege analysis    |
 | `roles`         | 12    | Role management, privileges, membership, RLS                         |
-| `docstore`      | 9     | JSONB document collections (NoSQL-style CRUD, indexing)              |
+| `docstore`      | 9     | JSONB document collections (NoSQL-style CRUD, indexing)               |
+| `pgbouncer`     | 11    | Opt-in PgBouncer admin console inspection & graceful pool control     |
+| `patroni`       | 10    | Opt-in Patroni HA REST API status, health, switchover & failover      |
+| `pgbackrest`    | 10    | Opt-in pgBackRest CLI backup info, check, verify & guarded restore    |
 
 ---
 

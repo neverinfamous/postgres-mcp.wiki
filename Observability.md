@@ -22,7 +22,7 @@ postgres-mcp Server
  └── MCP Diagnostic Resources (postgres://metrics, postgres://audit, postgres://health, postgres://pool)
         │
         ▼
-Prometheus / Grafana (3 Dashboards) / Loki + Alloy (9p hardened) / Datadog (4 Dashboards + PG 18 DBM)
+Prometheus / Grafana (3 Dashboards) / Loki + Alloy (9p hardened) / Datadog (5 Dashboards + PG 18 DBM + HA Ecosystem)
 ```
 
 ---
@@ -111,8 +111,8 @@ Emitted whenever `total > 0 || totalQueries > 0`:
 ## Turnkey Examples & Portable Dashboards
 
 - **Basic PostgreSQL + Datadog**: [`examples/basic-postgres-datadog/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/basic-postgres-datadog)
-- **Enterprise HA Streaming Replication**: [`examples/enterprise-ha-postgres/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/enterprise-ha-postgres)
+- **Enterprise HA & Ecosystem Stack**: [`examples/enterprise-ha-postgres/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/enterprise-ha-postgres) (PG 18 streaming replication + PgBouncer AD v2 + `postgres-mcp-exporter`)
 - **Full Observability Ecosystem** (Prometheus `:9092`, Grafana `:3003`, Loki `:3103`, Alloy, Dozzle `:8083`, Adminer `:8084`, Datadog): [`examples/full-observability-ecosystem/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/full-observability-ecosystem)
-- **Portable Datadog Dashboards (`4`)**: [`examples/dashboards/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/dashboards) (`datadog-tool-performance.json`, `datadog-ai-efficiency.json`, `datadog-postgresql.json`, `datadog-logs.json`). Note: OpenMetrics v2 translates Prometheus `_total` counters to `.count` in Datadog, while gauges keep their base name.
+- **Portable Datadog Dashboards (`5`)**: [`examples/dashboards/`](https://github.com/neverinfamous/postgres-mcp/tree/main/examples/dashboards) (`datadog-tool-performance.json`, `datadog-ai-efficiency.json`, `datadog-postgresql.json`, `datadog-logs.json`, `datadog-ha-ecosystem.json`). Note: OpenMetrics v2 translates Prometheus `_total` counters to `.count` in Datadog, while gauges keep their base name.
 
 See also: [Configuration](Configuration) · [Audit Trail](Audit-Trail) · [HTTP Transport](HTTP-Transport) · [Resources and Prompts](Resources-and-Prompts)

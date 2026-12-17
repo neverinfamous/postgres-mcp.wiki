@@ -56,4 +56,16 @@ postgres-mcp --config ./postgres-mcp.yaml --dump-config
 | `--audit-redact` | `AUDIT_REDACT` | `auditRedact` | `false` | Omit tool arguments from audit entries (SQL literals are always scrubbed by default) |
 | `--audit-backup` | `AUDIT_BACKUP` | `auditBackup` | `false` | Capture pre-mutation DDL snapshots before destructive tools (auto-pruned on capture) |
 
+## Opt-In Ecosystem Integrations (`pgbouncer`, `patroni`, `pgbackrest`)
+
+| CLI Flag | Environment Variable | Config Key | Default | Description |
+|---|---|---|---|---|
+| `--pgbouncer <url>` | `PGBOUNCER_URL` | `pgbouncer` | — | PgBouncer admin console URL (`postgres://.../pgbouncer`) |
+| `--pgbouncer-host <host>` | `PGBOUNCER_HOST` | `pgbouncerHost` | — | PgBouncer admin host (pairs with `--pgbouncer-port`/`--pgbouncer-user`/`--pgbouncer-password`/`--pgbouncer-ssl`) |
+| `--patroni-url <url>` | `PATRONI_URL` | `patroniUrl` | — | Patroni REST API origin (or `--patroni-urls` / `PATRONI_URLS` CSV for multi-node) |
+| `--patroni-auth-token <tok>` | `PATRONI_AUTH_TOKEN` | `patroniAuthToken` | — | Bearer token for Patroni REST API (or `--patroni-username`/`--patroni-password` + mTLS `--patroni-tls-{ca,cert,key}`) |
+| `--patroni-allow-private-ips` | `PATRONI_ALLOW_PRIVATE_IPS` | `patroniAllowPrivateIps` | `false` | Opt in to RFC1918/ULA cluster IPs (cloud metadata `169.254.0.0/16` is always blocked) |
+| `--pgbackrest-stanza <name>` | `PGBACKREST_STANZA` | `pgbackrestStanza` | — | Default pgBackRest stanza (pairs with `--pgbackrest-path`, `--pgbackrest-config`, `--pgbackrest-repo-path`, `--pgbackrest-docker-container`) |
+| `--allow-pgbackrest-restore` | `ALLOW_PGBACKREST_RESTORE` | `allowPgbackrestRestore` | `false` | Explicitly permit live (`dryRun: false`) `pg_backrest_restore` into `ALLOWED_IO_ROOTS` |
+
 See also: [Observability](Observability) · [Audit Trail](Audit-Trail) · [HTTP Transport](HTTP-Transport) · [OAuth and Security](OAuth-and-Security)
